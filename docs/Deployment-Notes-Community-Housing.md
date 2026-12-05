@@ -3,7 +3,7 @@
 Solution: **Community Housing Inspection** (`CommunityHousingInspection`), unmanaged export in
 [`solutions/CommunityHousingInspection/`](../solutions/CommunityHousingInspection/). Built and
 tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
-[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §8–§10.
+[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §8–§11.
 
 ## What's new
 
@@ -26,6 +26,18 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    - Rows with no HMIS ID ("Alpha House" placeholder units) get a record with no client.
    - **Row limit** input: process only the first N rows (blank = all). Use a small number for a
      first test in each environment.
+4. **Street Address from Community Housing** (inspection form script) — on the Community
+   Housing Inspection main form, choosing a client in **Name of Participant** copies the
+   client's **Building Address** from Community Housing into **Street Address**.
+   - Uses the client's active Community Housing record with the latest move-in date (then the
+     most recently created).
+   - If the client has no Community Housing record with an address, Street Address is left
+     unchanged and the form shows an information message.
+   - Runs only when the participant is changed, never on load, so saved inspections keep their
+     address.
+   - Web resource `cp_community_housing_inspection_javascript_code`, handler
+     `setStreetAddressFromCommunityHousing` on the `cp_nameofparticipant` OnChange event. Source:
+     [`webresources/`](../webresources/cp_community_housing_inspection_javascript_code.js).
 
 ## Before importing
 
@@ -44,6 +56,9 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
 3. Turn on **Community Housing - Set Name** and **Update Community Housing and Client Records**.
 4. In the maker portal, open Community Housing → Views → **Quick Find** and add Building Address,
    Unit #, Landlord and Main Contact under *Find by* (the API could not set these).
+5. Check the inspection form script: open a new Community Housing Inspection, pick a client who
+   has a Community Housing record and confirm Street Address fills in. If it doesn't, hard-refresh
+   the browser (Ctrl+F5) to load the new web resource.
 
 ## Things to know
 
@@ -77,9 +92,18 @@ Runs started from Power Automate via Playwright as Data@alphahousecalgary.com; a
 
 All test clients and housing records were deleted afterwards.
 
+**Inspection form script (2026-12-05)**, tested in the app via Playwright with temporary clients
+(deleted afterwards; the test inspection was not saved):
+
+| Test | Result |
+|---|---|
+| Client with two housing records (moved in 2023 and 2025) | Street Address filled with the 2025 address |
+| Client with no housing record | Information message shown; Street Address unchanged |
+
 ## Rollback
 
-Turn off both flows. Records created by the import can be removed by deleting Community Housing
+To stop the address auto-fill, remove the `setStreetAddressFromCommunityHousing` OnChange handler
+from Name of Participant on the inspection main form and publish. Turn off both flows. Records created by the import can be removed by deleting Community Housing
 records and the contacts created on the import date with an HMIS ID from the sheet. The
 `CommunityHousingClients` table in the workbook can be left in place (or converted back to a
 range in Excel).

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebResource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <WebResourceId>{7cc9a795-d8f0-f111-a5ed-7c1e5253ff0a}</WebResourceId>
+  <Name>cp_community_housing_inspection_javascript_code</Name>
+  <DisplayName>Community Housing Inspection – Form script library</DisplayName>
+  <WebResourceType>3</WebResourceType>
+  <IntroducedVersion>1.0.0.9</IntroducedVersion>
+  <IsEnabledForMobileClient>0</IsEnabledForMobileClient>
+  <IsAvailableForMobileOffline>0</IsAvailableForMobileOffline>
+  <IsCustomizable>1</IsCustomizable>
+  <CanBeDeleted>1</CanBeDeleted>
+  <IsHidden>0</IsHidden>
+  <FileName>/WebResources/cp_community_housing_inspection_javascript_code7CC9A795-D8F0-F111-A5ED-7C1E5253FF0A</FileName>
+</WebResource>

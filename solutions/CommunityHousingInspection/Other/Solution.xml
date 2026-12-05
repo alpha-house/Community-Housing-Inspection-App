@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26112.137" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.137" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00135">
+<ImportExportXml version="9.2.26113.135" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.135" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26113.00148">
   <SolutionManifest>
     <UniqueName>CommunityHousingInspection</UniqueName>
     <LocalizedNames>
       <LocalizedName description="Community Housing Inspection" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.8</Version>
+    <Version>1.0.0.9</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>Charles_Paulinus</UniqueName>
@@ -106,6 +106,7 @@
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage2" behavior="0" />
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage3" behavior="0" />
       <RootComponent type="432" schemaName="cp_communityservicerequest" behavior="0" />
+      <RootComponent type="61" schemaName="cp_community_housing_inspection_javascript_code" behavior="0" />
       <RootComponent type="62" schemaName="cp_CommunityHousingInspection" behavior="0" />
       <RootComponent type="66" schemaName="cp_AlphaHouse.InspectionChecklist" behavior="0" />
       <RootComponent type="80" schemaName="cp_CommunityHousingInspection" behavior="0" />
@@ -212,32 +213,32 @@
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
         </Required>
         <Dependent type="26" schemaName="Community Service Requests" displayName="Community Service Requests" parentSchemaName="cp_communityservicerequest" parentDisplayName="Community Service Request" id="{ab3d87c1-4f61-4c66-831a-a0149a962779}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
         </Required>
         <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
         </Required>
         <Dependent type="60" displayName="Service Request Details" parentDisplayName="Community Service Request" id="{711feeb4-f156-4bb5-b12e-6280110f795b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.2006)">
-          <package appName="Base Custom Controls" version="9.0.2611.2006">BaseCustomControlsCore (9.0.2611.2006)</package>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
         </Required>
         <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.26112.00137)">
-          <package appName="Custom Controls Package" version="9.2.26112.00137">CustomControlsCore (9.2.26112.00137)</package>
+        <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.26113.00135)">
+          <package appName="Custom Controls Package" version="9.2.26113.00135">CustomControlsCore (9.2.26113.00135)</package>
         </Required>
         <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>

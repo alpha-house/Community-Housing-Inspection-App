@@ -698,6 +698,16 @@
           </customControl>
         </controlDescription>
       </controlDescriptions>
+      <events>
+        <event name="onchange" application="false" active="true" attribute="cp_nameofparticipant">
+          <Handlers>
+            <Handler functionName="setStreetAddressFromCommunityHousing" libraryName="cp_community_housing_inspection_javascript_code" handlerUniqueId="{3573d50b-93b7-4202-b6bc-e144071960e5}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <formLibraries>
+        <Library name="cp_community_housing_inspection_javascript_code" libraryUniqueId="{f0baedf0-df52-42fb-b22b-64cf981b3f8d}" />
+      </formLibraries>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

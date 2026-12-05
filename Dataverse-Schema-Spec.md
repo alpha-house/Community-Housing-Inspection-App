@@ -241,3 +241,17 @@ Instant (manual) flow that loads `community_housing_clients.xlsx` into Dataverse
 - **Run time:** ~5 minutes for the full sheet (rows processed sequentially).
 - **Summary:** the `Compose_summary` action reports rows processed, clients created and housing
   records created/updated.
+
+## 11. Street Address from Community Housing (inspection form script)
+
+Web resource `cp_community_housing_inspection_javascript_code` (source:
+[`webresources/cp_community_housing_inspection_javascript_code.js`](webresources/cp_community_housing_inspection_javascript_code.js)),
+registered on the `cp_communityhousinginspection` main form as the OnChange handler
+`setStreetAddressFromCommunityHousing` of **Name of Participant** (`cp_nameofparticipant`).
+
+- Looks up the participant's active `cp_communityhousing` records that have a building address,
+  newest `cp_moveindate` first (then newest `createdon`), and copies `cp_buildingaddress` into
+  **Street Address** (`cp_streetaddress`).
+- If the client has no such record, Street Address is left as it is and the form shows an
+  information notification.
+- Runs only when the participant changes, not on load, so saved inspections keep their address.

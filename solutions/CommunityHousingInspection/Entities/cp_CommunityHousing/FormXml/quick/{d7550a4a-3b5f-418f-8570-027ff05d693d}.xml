@@ -28,11 +28,19 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{75B10BD5-1C85-4DFA-8A9D-1401C30690F1}">
+                      <cell id="{75B10BD5-1C85-4DFA-8A9D-1401C30690F1}" colspan="1" rowspan="1" visible="false">
                         <labels>
                           <label description="Owner" languagecode="1033" />
                         </labels>
                         <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8f330156-c778-4718-b6b7-75b5f6efc2a2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Building Address" languagecode="1033" />
+                        </labels>
+                        <control id="cp_buildingaddress" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_buildingaddress" disabled="false" />
                       </cell>
                     </row>
                   </rows>
@@ -42,6 +50,9 @@
           </columns>
         </tab>
       </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>
