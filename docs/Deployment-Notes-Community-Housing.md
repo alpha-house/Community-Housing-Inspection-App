@@ -58,6 +58,15 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
      try again, and the run ends as Cancelled.
    - Needs Review / Approved / Rejected handling and **Approved By** are unchanged.
    - The Service Request Approvers table is no longer used by the flow (its data is untouched).
+7. **Approved notification email** — when the Service Request Approval flow sets
+   **SR Approval Status = Approved** (`cp_srapprovalstatus` 121570002), it emails
+   DalalS@, Housinglocator@ and Housingliaison@alphahousecalgary.com.
+   - Subject "Service Request Approved - <request name>"; body lists the request, participant,
+     participant address/phone, caseworker/phone, date submitted, nature of damage, who approved
+     it, approver's comments and a link to the request.
+   - Sent from the flow's Office 365 connection (`ahb_sharedoffice365_75361`), in the Approved
+     branch right after the status update (action `Email_housing_team_approved`).
+   - Recipients are fixed in the flow. To change them, edit that action's **To** field.
 
 ## Before importing
 
@@ -65,6 +74,9 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
       `cp_hmisfilenumber`, `cp_dateofbirth`, `cp_dateofbirthunknown` (they come from other solutions).
 - [ ] Make sure every Staff record that can be chosen as **Team Lead or Manager** has an email
       address — that is where the approval is sent.
+- [ ] Confirm the three approval-notification mailboxes (DalalS@, Housinglocator@,
+      Housingliaison@alphahousecalgary.com) exist and should receive Prod notifications. Note that
+      approving a request while testing in UAT also emails them.
 - [ ] Make sure the account that will own the flows has access to the SharePoint site
       **AHCDocuments** → library **Community Housing Inspection** → `community_housing_clients.xlsx`.
 
@@ -87,7 +99,8 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    *Things to know*.
 7. Check the approval flow: confirm **Service Request Approval** is on, then submit a test request
    with a Team Lead or Manager selected and Request Approval = Yes, and confirm only that person
-   receives the approval.
+   receives the approval. Approving it also sends the approved notification to the three
+   housing mailboxes. Warn them first, or test the approval path in Prod only.
 
 ## Things to know
 
@@ -155,6 +168,13 @@ D.Se (Data@'s email) as team lead; test requests deleted afterwards:
 | Request with Team Lead or Manager | One approval, assigned only to the team lead; approved → status Approved, Approved By = D.Se, Request Approval reset |
 | Request with no Team Lead or Manager | No approval; Request Approval reset to No, requester emailed, run Cancelled |
 
+**Approved notification email (2026-12-06)**, tested in Sandbox as Data@ with the recipient
+temporarily set to Data@ only (real recipients restored afterwards; test request deleted):
+
+| Test | Result |
+|---|---|
+| Request approved in Power Automate approvals | Status Approved, Approved By set; "Service Request Approved" email received with request details and link |
+
 ## Rollback
 
 To stop the address auto-fill, remove the `setStreetAddressFromCommunityHousing` OnChange handler
@@ -165,3 +185,8 @@ and publish. Turn off both flows. Records created by the import can be removed b
 records and the contacts created on the import date with an HMIS ID from the sheet. The
 `CommunityHousingClients` table in the workbook can be left in place (or converted back to a
 range in Excel).
+
+To go back to sending approvals to every Service Request Approver, import the previous version of
+the Service Request Approval flow (`flows/cp-service-request-approval.json` at commit `fa720c5`).
+To stop only the approved notification, delete the `Email_housing_team_approved` action from the
+flow's Approved branch.
