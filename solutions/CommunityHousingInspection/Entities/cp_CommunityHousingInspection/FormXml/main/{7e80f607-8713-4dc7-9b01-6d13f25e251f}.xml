@@ -300,6 +300,49 @@
             </column>
           </columns>
         </tab>
+        <tab name="review" id="12d435cf-01b8-44ac-b191-568505316278" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Review" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="review" id="a56ff2cf-0d04-46c7-b6de-0caedd654a9b" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Review" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell locklevel="0" id="{33f4903d-c9c0-4ee7-addf-603971af6fb9}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell locklevel="0" id="{9b437171-8d49-4dbf-bd19-21af9adbb0d5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e6e26805-0f00-479d-b78a-0196913e4104}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Review Status" languagecode="1033" />
+                        </labels>
+                        <control id="cp_reviewstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_reviewstatus" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{b3c6d8ce-992f-4f29-87d0-87b408cd23d6}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
       <header id="{8071ee0d-074d-433c-a4a4-40d39066edac}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows>

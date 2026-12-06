@@ -1220,7 +1220,7 @@
           <Type>lookup</Type>
           <Name>cp_teamleadormanager</Name>
           <LogicalName>cp_teamleadormanager</LogicalName>
-          <RequiredLevel>none</RequiredLevel>
+          <RequiredLevel>required</RequiredLevel>
           <DisplayMask>ValidForAdvancedFind|ValidForForm|ValidForGrid</DisplayMask>
           <ValidForUpdateApi>1</ValidForUpdateApi>
           <ValidForReadApi>1</ValidForReadApi>

@@ -267,6 +267,28 @@
                             },
                             "authentication": "@parameters('$authentication')"
                           }
+                        },
+                        "Email_housing_team_approved": {
+                          "runAfter": {
+                            "Update_to_Approved": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_office365",
+                              "operationId": "SendEmailV2",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                            },
+                            "parameters": {
+                              "emailMessage/To": "DalalS@alphahousecalgary.com;Housinglocator@alphahousecalgary.com;Housingliaison@alphahousecalgary.com",
+                              "emailMessage/Subject": "Service Request Approved - @{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}",
+                              "emailMessage/Body": "<p>Hello,</p><p>The following Community Housing service request has been <b>approved</b>.</p><table style=\"border-collapse:collapse\"><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Request</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_participant_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant address</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_participantaddress']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_participantphonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_caseworker_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_phonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Date submitted</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_datesubmitted@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Nature of damage</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_natureofdamage']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approved by</b></td><td style=\"padding:4px 0\">@{items('For_each_1')?['responder']?['displayName']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approver's comments</b></td><td style=\"padding:4px 0\">@{items('For_each_1')?['comments']}</td></tr></table><p>Open the request: @{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}</p><p>Thank you.</p>",
+                              "emailMessage/Importance": "Normal"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
                         }
                       },
                       "runAfter": {},

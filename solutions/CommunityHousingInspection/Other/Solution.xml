@@ -118,6 +118,7 @@
       <RootComponent type="9" schemaName="cp_pod" behavior="0" />
       <RootComponent type="9" schemaName="cp_relationshipcategory" behavior="0" />
       <RootComponent type="9" schemaName="cp_repairrequeststatus" behavior="0" />
+      <RootComponent type="9" schemaName="cp_reviewstatus" behavior="0" />
       <RootComponent type="9" schemaName="cp_serviceupdatestatus" behavior="0" />
       <RootComponent type="9" schemaName="cp_specificinspectionquestions" behavior="0" />
     </RootComponents>
@@ -383,6 +384,12 @@
           <package appName="AppModule Web Resources Package" version="2.5">AppModuleWebResources (2.5)</package>
         </Required>
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        </Required>
+        <Dependent type="26" schemaName="Community Housing Inspections" displayName="Community Housing Inspections" parentSchemaName="cp_communityhousinginspection" parentDisplayName="Community Housing Inspection" id="{9683bc6d-937b-422c-af06-e3cc74a5b80f}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
