@@ -50,11 +50,21 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    - Handlers in the same web resource: `registerRepairRequestCheck` (form OnLoad),
      `enforceRepairRequestOnSave` (form OnSave), `onCommunityServiceRequestChange`
      (OnChange of `cp_communityservicerequest`).
+6. **Service Request Approval sends to one approver** — the existing **Service Request Approval**
+   flow now assigns the approval only to the **Team Lead or Manager** (`cp_teamleadormanager`)
+   selected on the Community Service Request, instead of every record in Service Request Approvers.
+   - If no Team Lead or Manager is selected, or that staff member has no email, no approval is
+     sent: Request Approval is set back to No, the requester is emailed to pick a team lead and
+     try again, and the run ends as Cancelled.
+   - Needs Review / Approved / Rejected handling and **Approved By** are unchanged.
+   - The Service Request Approvers table is no longer used by the flow (its data is untouched).
 
 ## Before importing
 
 - [ ] Confirm the target environment has the **Staff** table and the contact columns
       `cp_hmisfilenumber`, `cp_dateofbirth`, `cp_dateofbirthunknown` (they come from other solutions).
+- [ ] Make sure every Staff record that can be chosen as **Team Lead or Manager** has an email
+      address — that is where the approval is sent.
 - [ ] Make sure the account that will own the flows has access to the SharePoint site
       **AHCDocuments** → library **Community Housing Inspection** → `community_housing_clients.xlsx`.
 
@@ -75,6 +85,9 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    item's **Repair Request Submitted?** to Yes, click Save and confirm it is blocked; set it back to
    No and confirm it saves. If nothing happens, the browser is still using the old script — see
    *Things to know*.
+7. Check the approval flow: confirm **Service Request Approval** is on, then submit a test request
+   with a Team Lead or Manager selected and Request Approval = Yes, and confirm only that person
+   receives the approval.
 
 ## Things to know
 
@@ -133,6 +146,14 @@ and service request (deleted afterwards):
 | Item set to Yes after the form loaded (no reload), Save | Blocked; moved to Repair Request tab, focus on the lookup |
 | Community Service Request selected, Save | Saved |
 | Item set back to No, Save & Close | Saved and closed |
+
+**Service Request Approval – one approver (2026-12-06)**, tested in Sandbox as Data@ with staff
+D.Se (Data@'s email) as team lead; test requests deleted afterwards:
+
+| Test | Result |
+|---|---|
+| Request with Team Lead or Manager | One approval, assigned only to the team lead; approved → status Approved, Approved By = D.Se, Request Approval reset |
+| Request with no Team Lead or Manager | No approval; Request Approval reset to No, requester emailed, run Cancelled |
 
 ## Rollback
 

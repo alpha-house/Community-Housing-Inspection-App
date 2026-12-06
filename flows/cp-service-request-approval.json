@@ -2,44 +2,44 @@
   "properties": {
     "connectionReferences": {
       "shared_commondataserviceforapps": {
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        },
+        "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "ahb_sharedcommondataserviceforapps_c4d89"
         },
-        "runtimeSource": "embedded"
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
       },
       "shared_approvals": {
-        "api": {
-          "name": "shared_approvals"
-        },
+        "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "cp_sharedapprovals_32ba0"
         },
-        "runtimeSource": "embedded"
+        "api": {
+          "name": "shared_approvals"
+        }
       },
       "shared_office365": {
-        "api": {
-          "name": "shared_office365"
-        },
+        "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "ahb_sharedoffice365_75361"
         },
-        "runtimeSource": "embedded"
+        "api": {
+          "name": "shared_office365"
+        }
       }
     },
     "definition": {
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$authentication": {
-          "defaultValue": {},
-          "type": "SecureObject"
-        },
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
         },
         "CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)": {
           "defaultValue": "https://ahc-sandbox.crm3.dynamics.com/main.aspx?appid=8787c2ca-1182-f111-8076-7c1e5253346f&pagetype=entityrecord&etn=cp_communityservicerequest&id=",
@@ -52,24 +52,33 @@
       },
       "triggers": {
         "When_CSR_is_added_or_modified": {
+          "metadata": {
+            "operationMetadataId": "d9db1066-0472-4205-a25c-1bbd025fb242"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "parameters": {
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "cp_communityservicerequest",
               "subscriptionRequest/scope": 4,
-              "subscriptionRequest/filteringattributes": "cp_requestapproval"
+              "subscriptionRequest/filteringattributes": "cp_requestapproval",
+              "subscriptionRequest/name": "839d1b45-67d5-f111-84ea-7c1e5253ff0a:MTA"
             },
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
               "operationId": "SubscribeWebhookTrigger",
-              "connectionName": "shared_commondataserviceforapps"
-            }
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "authentication": "@parameters('$authentication')"
           }
         }
       },
       "actions": {
         "Get_CSR_by_ID": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d8b24c61-bdfc-4211-a844-f2a11c5addda"
+          },
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
@@ -77,31 +86,441 @@
               "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']"
             },
             "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
               "operationId": "GetItem",
-              "connectionName": "shared_commondataserviceforapps"
-            }
-          },
-          "runAfter": {}
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
         },
-        "Initialize_Approver_Emails": {
-          "type": "InitializeVariable",
-          "inputs": {
-            "variables": [
-              {
-                "name": "ApproverEmails",
-                "type": "array"
+        "Condition_new_record_or_old-record-and-requestapproval-is-true": {
+          "actions": {
+            "Get_owner_by_ID": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "8cfa4b27-24a4-42f8-b823-1aea243d17c0"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "systemusers",
+                  "recordId": "@outputs('Get_CSR_by_ID')?['body/_modifiedby_value']"
+                },
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "authentication": "@parameters('$authentication')"
               }
-            ]
+            },
+            "Start_and_wait_for_an_approval": {
+              "runAfter": {
+                "Condition_team_lead_has_email": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "066e82b8-6afb-4fec-8727-ab0cb3e6b22d"
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+                "parameters": {
+                  "approvalType": "CustomResponse",
+                  "WebhookApprovalCreationInput/responseOptions": [
+                    "Needs Review",
+                    "Approved",
+                    "Rejected"
+                  ],
+                  "WebhookApprovalCreationInput/title": "@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']} - Service Request Approval",
+                  "WebhookApprovalCreationInput/assignedTo": "@outputs('Team_lead_email')",
+                  "WebhookApprovalCreationInput/details": "Service Request Approval is requested by @{outputs('Get_owner_by_ID')?['body/fullname']}. Please read these comments for more information: @{triggerOutputs()?['body/cp_submitterscomments']}",
+                  "WebhookApprovalCreationInput/itemLink": "@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}",
+                  "WebhookApprovalCreationInput/itemLinkDescription": "Please click the link to open the service request for review.",
+                  "WebhookApprovalCreationInput/enableNotifications": true,
+                  "WebhookApprovalCreationInput/enableReassignment": true
+                },
+                "host": {
+                  "connectionName": "shared_approvals",
+                  "operationId": "StartAndWaitForAnApproval",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Switch": {
+              "runAfter": {
+                "Start_and_wait_for_an_approval": [
+                  "Succeeded"
+                ]
+              },
+              "cases": {
+                "Needs_Review": {
+                  "case": "Needs Review",
+                  "actions": {
+                    "For_each": {
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Needs_Review": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "2a996a19-ad3e-40b3-ae0b-e83c6a5cdffa"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_communityservicerequests",
+                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+                              "item/cp_approverscomments": "@items('For_each')?['comments']",
+                              "item/cp_requestapproval": false,
+                              "item/cp_srapprovalstatus": 121570001
+                            },
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Get_CSR_Creator": {
+                          "runAfter": {
+                            "Update_to_Needs_Review": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "ddc94640-fd5b-4168-a292-fd7a1004997a"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "systemusers",
+                              "recordId": "@outputs('Update_to_Needs_Review')?['body/_createdby_value']"
+                            },
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "GetItem",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        },
+                        "Send_an_email_(V2)": {
+                          "runAfter": {
+                            "Get_CSR_Creator": [
+                              "Succeeded"
+                            ]
+                          },
+                          "metadata": {
+                            "operationMetadataId": "8d9a2123-732b-4f6f-af3f-5c48799c0b66"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "host": {
+                              "connectionName": "shared_office365",
+                              "operationId": "SendEmailV2",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                            },
+                            "parameters": {
+                              "emailMessage/To": "@outputs('Get_CSR_Creator')?['body/domainname']",
+                              "emailMessage/Subject": "Review Comments",
+                              "emailMessage/Body": "<p class=\"editor-paragraph\">Hello,</p><br><p class=\"editor-paragraph\">Please see comments for the Community Housing Service Repair Request you submitted.</p><br><p class=\"editor-paragraph\">See comments below:</p><p class=\"editor-paragraph\">@{items('For_each')?['comments']}</p><br><p class=\"editor-paragraph\">Please click the link below to modify your request:</p><p class=\"editor-paragraph\">@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}</p><br><p class=\"editor-paragraph\">Thank you.</p>",
+                              "emailMessage/Importance": "Normal"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "7fa12b06-9c83-4996-b1c6-1a97cb51467d"
+                      },
+                      "type": "Foreach"
+                    }
+                  }
+                },
+                "Approved": {
+                  "case": "Approved",
+                  "actions": {
+                    "For_each_1": {
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Approved": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "7148d509-f517-49d2-a25d-38fcf0091e63"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_communityservicerequests",
+                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+                              "item/cp_approverscomments": "@items('For_each_1')?['comments']",
+                              "item/cp_requestapproval": false,
+                              "item/cp_srapprovalstatus": 121570002
+                            },
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "d11a851a-de8f-4b84-a86e-c28332a23d77"
+                      },
+                      "type": "Foreach"
+                    }
+                  }
+                },
+                "Rejected": {
+                  "case": "Rejected",
+                  "actions": {
+                    "For_each_2": {
+                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                      "actions": {
+                        "Update_to_Rejected": {
+                          "runAfter": {},
+                          "metadata": {
+                            "operationMetadataId": "461cb7c1-bff5-4d47-88f3-cb57ca96d04c"
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "entityName": "cp_communityservicerequests",
+                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+                              "item/cp_approverscomments": "@items('For_each_2')?['comments']",
+                              "item/cp_requestapproval": false,
+                              "item/cp_srapprovalstatus": 121570003
+                            },
+                            "host": {
+                              "connectionName": "shared_commondataserviceforapps",
+                              "operationId": "UpdateOnlyRecord",
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                            },
+                            "authentication": "@parameters('$authentication')"
+                          }
+                        }
+                      },
+                      "runAfter": {},
+                      "metadata": {
+                        "operationMetadataId": "85ce246c-0699-4c44-9f02-5e3933b39c20"
+                      },
+                      "type": "Foreach"
+                    }
+                  }
+                }
+              },
+              "default": {
+                "actions": {}
+              },
+              "expression": "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+              "metadata": {
+                "operationMetadataId": "b0a0025f-c3c5-4980-9db1-46793859807d"
+              },
+              "type": "Switch"
+            },
+            "Find_responder_staff": {
+              "runAfter": {
+                "Switch": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "975b5a18-8250-4cbe-a153-490967323517"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "cp_staffs",
+                  "$select": "cp_staffid",
+                  "$filter": "cp_email eq '@{replace(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['email'], '''', '''''')}'",
+                  "$top": 1
+                },
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Condition_responder_is_staff": {
+              "actions": {
+                "Update_Approved_By": {
+                  "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "93e73c99-c774-4eff-b828-31f8f62ea018"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "cp_communityservicerequests",
+                      "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+                      "item/cp_ApprovedBy@odata.bind": "cp_staffs(@{first(outputs('Find_responder_staff')?['body/value'])?['cp_staffid']})"
+                    },
+                    "host": {
+                      "connectionName": "shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Find_responder_staff": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "greater": [
+                  "@length(outputs('Find_responder_staff')?['body/value'])",
+                  0
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "b8e3bb5c-dd72-450e-84b0-3da985d44020"
+              },
+              "type": "If"
+            },
+            "Get_team_lead_email": {
+              "runAfter": {
+                "Get_owner_by_ID": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Scope",
+              "actions": {
+                "Condition_team_lead_selected": {
+                  "runAfter": {},
+                  "type": "If",
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_CSR_by_ID')?['body/_cp_teamleadormanager_value'])",
+                        true
+                      ]
+                    }
+                  },
+                  "actions": {
+                    "Get_team_lead": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "cp_staffs",
+                          "recordId": "@outputs('Get_CSR_by_ID')?['body/_cp_teamleadormanager_value']",
+                          "$select": "cp_email,cp_name"
+                        },
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {}
+                  }
+                }
+              }
+            },
+            "Team_lead_email": {
+              "runAfter": {
+                "Get_team_lead_email": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@trim(coalesce(outputs('Get_team_lead')?['body/cp_email'], ''))"
+            },
+            "Condition_team_lead_has_email": {
+              "runAfter": {
+                "Team_lead_email": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "contains": [
+                      "@outputs('Team_lead_email')",
+                      "@"
+                    ]
+                  }
+                ]
+              },
+              "actions": {},
+              "else": {
+                "actions": {
+                  "Reset_Request_Approval": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "entityName": "cp_communityservicerequests",
+                        "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+                        "item/cp_requestapproval": false
+                      },
+                      "host": {
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Email_requester_no_team_lead": {
+                    "runAfter": {
+                      "Reset_Request_Approval": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "host": {
+                        "connectionName": "shared_office365",
+                        "operationId": "SendEmailV2",
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                      },
+                      "parameters": {
+                        "emailMessage/To": "@outputs('Get_owner_by_ID')?['body/domainname']",
+                        "emailMessage/Subject": "Service request approval not sent - no Team Lead or Manager",
+                        "emailMessage/Body": "<p>Hello,</p><p>Your approval request for <b>@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</b> was not sent because the request has no <b>Team Lead or Manager</b> selected, or the selected staff member has no email address.</p><p>Please select the Team Lead or Manager on the request and set <b>Request Approval</b> to Yes again:</p><p>@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}</p><p>Thank you.</p>",
+                        "emailMessage/Importance": "Normal"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    }
+                  },
+                  "Terminate_no_team_lead": {
+                    "runAfter": {
+                      "Email_requester_no_team_lead": [
+                        "Succeeded",
+                        "Failed"
+                      ]
+                    },
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Cancelled"
+                    }
+                  }
+                }
+              }
+            }
           },
           "runAfter": {
             "Get_CSR_by_ID": [
               "Succeeded"
             ]
-          }
-        },
-        "Condition_new_record_or_old-record-and-requestapproval-is-true": {
-          "type": "If",
+          },
           "expression": {
             "or": [
               {
@@ -118,324 +537,14 @@
               }
             ]
           },
-          "actions": {
-            "Get_owner_by_ID": {
-              "type": "OpenApiConnection",
-              "inputs": {
-                "parameters": {
-                  "entityName": "systemusers",
-                  "recordId": "@outputs('Get_CSR_by_ID')?['body/_modifiedby_value']"
-                },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                  "operationId": "GetItem",
-                  "connectionName": "shared_commondataserviceforapps"
-                }
-              }
-            },
-            "List_approvers": {
-              "type": "OpenApiConnection",
-              "inputs": {
-                "parameters": {
-                  "entityName": "cp_servicerequestapprovers",
-                  "$select": "_cp_approver_value"
-                },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                  "operationId": "ListRecords",
-                  "connectionName": "shared_commondataserviceforapps"
-                }
-              },
-              "runAfter": {
-                "Get_owner_by_ID": [
-                  "Succeeded"
-                ]
-              }
-            },
-            "For_each_3": {
-              "type": "Foreach",
-              "foreach": "@outputs('List_approvers')?['body/value']",
-              "actions": {
-                "Get_staff_by_ID": {
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "parameters": {
-                      "entityName": "cp_staffs",
-                      "recordId": "@items('For_each_3')?['_cp_approver_value']"
-                    },
-                    "host": {
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                      "operationId": "GetItem",
-                      "connectionName": "shared_commondataserviceforapps"
-                    }
-                  }
-                },
-                "Append_to_array_variable": {
-                  "type": "AppendToArrayVariable",
-                  "inputs": {
-                    "name": "ApproverEmails",
-                    "value": "@outputs('Get_staff_by_ID')?['body/cp_email']"
-                  },
-                  "runAfter": {
-                    "Get_staff_by_ID": [
-                      "Succeeded"
-                    ]
-                  }
-                }
-              },
-              "runAfter": {
-                "List_approvers": [
-                  "Succeeded"
-                ]
-              }
-            },
-            "join_emails_with_semicolon": {
-              "type": "Compose",
-              "inputs": "@join(variables('ApproverEmails'),';')",
-              "runAfter": {
-                "For_each_3": [
-                  "Succeeded"
-                ]
-              }
-            },
-            "Start_and_wait_for_an_approval": {
-              "type": "OpenApiConnectionWebhook",
-              "inputs": {
-                "parameters": {
-                  "approvalType": "CustomResponse",
-                  "WebhookApprovalCreationInput/responseOptions": [
-                    "Needs Review",
-                    "Approved",
-                    "Rejected"
-                  ],
-                  "WebhookApprovalCreationInput/title": "@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']} - Service Request Approval",
-                  "WebhookApprovalCreationInput/assignedTo": "@outputs('join_emails_with_semicolon')",
-                  "WebhookApprovalCreationInput/details": "Service Request Approval is requested by @{outputs('Get_owner_by_ID')?['body/fullname']}. Please read these comments for more information: @{triggerOutputs()?['body/cp_submitterscomments']}",
-                  "WebhookApprovalCreationInput/itemLink": "@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}",
-                  "WebhookApprovalCreationInput/itemLinkDescription": "Please click the link to open the service request for review.",
-                  "WebhookApprovalCreationInput/enableNotifications": true,
-                  "WebhookApprovalCreationInput/enableReassignment": true
-                },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
-                  "operationId": "StartAndWaitForAnApproval",
-                  "connectionName": "shared_approvals"
-                }
-              },
-              "runAfter": {
-                "join_emails_with_semicolon": [
-                  "Succeeded"
-                ]
-              }
-            },
-            "Switch": {
-              "type": "Switch",
-              "expression": "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
-              "default": {
-                "actions": {}
-              },
-              "cases": {
-                "Needs_Review": {
-                  "actions": {
-                    "For_each": {
-                      "type": "Foreach",
-                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
-                      "actions": {
-                        "Update_to_Needs_Review": {
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "parameters": {
-                              "entityName": "cp_communityservicerequests",
-                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
-                              "item/cp_approverscomments": "@items('For_each')?['comments']",
-                              "item/cp_requestapproval": false,
-                              "item/cp_srapprovalstatus": 121570001
-                            },
-                            "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                              "operationId": "UpdateOnlyRecord",
-                              "connectionName": "shared_commondataserviceforapps"
-                            }
-                          }
-                        },
-                        "Get_CSR_Creator": {
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "parameters": {
-                              "entityName": "systemusers",
-                              "recordId": "@outputs('Update_to_Needs_Review')?['body/_createdby_value']"
-                            },
-                            "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                              "operationId": "GetItem",
-                              "connectionName": "shared_commondataserviceforapps"
-                            }
-                          },
-                          "runAfter": {
-                            "Update_to_Needs_Review": [
-                              "Succeeded"
-                            ]
-                          }
-                        },
-                        "Send_an_email_(V2)": {
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "parameters": {
-                              "emailMessage/To": "@outputs('Get_CSR_Creator')?['body/domainname']",
-                              "emailMessage/Subject": "Review Comments",
-                              "emailMessage/Body": "<p class=\"editor-paragraph\">Hello,</p><br><p class=\"editor-paragraph\">Please see comments for the Community Housing Service Repair Request you submitted.</p><br><p class=\"editor-paragraph\">See comments below:</p><p class=\"editor-paragraph\">@{items('For_each')?['comments']}</p><br><p class=\"editor-paragraph\">Please click the link below to modify your request:</p><p class=\"editor-paragraph\">@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}</p><br><p class=\"editor-paragraph\">Thank you.</p>",
-                              "emailMessage/Importance": "Normal"
-                            },
-                            "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
-                              "operationId": "SendEmailV2",
-                              "connectionName": "shared_office365"
-                            }
-                          },
-                          "runAfter": {
-                            "Get_CSR_Creator": [
-                              "Succeeded"
-                            ]
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "case": "Needs Review"
-                },
-                "Approved": {
-                  "actions": {
-                    "For_each_1": {
-                      "type": "Foreach",
-                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
-                      "actions": {
-                        "Update_to_Approved": {
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "parameters": {
-                              "entityName": "cp_communityservicerequests",
-                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
-                              "item/cp_approverscomments": "@items('For_each_1')?['comments']",
-                              "item/cp_requestapproval": false,
-                              "item/cp_srapprovalstatus": 121570002
-                            },
-                            "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                              "operationId": "UpdateOnlyRecord",
-                              "connectionName": "shared_commondataserviceforapps"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "case": "Approved"
-                },
-                "Rejected": {
-                  "actions": {
-                    "For_each_2": {
-                      "type": "Foreach",
-                      "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
-                      "actions": {
-                        "Update_to_Rejected": {
-                          "type": "OpenApiConnection",
-                          "inputs": {
-                            "parameters": {
-                              "entityName": "cp_communityservicerequests",
-                              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
-                              "item/cp_approverscomments": "@items('For_each_2')?['comments']",
-                              "item/cp_requestapproval": false,
-                              "item/cp_srapprovalstatus": 121570003
-                            },
-                            "host": {
-                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                              "operationId": "UpdateOnlyRecord",
-                              "connectionName": "shared_commondataserviceforapps"
-                            }
-                          }
-                        }
-                      }
-                    }
-                  },
-                  "case": "Rejected"
-                }
-              },
-              "runAfter": {
-                "Start_and_wait_for_an_approval": [
-                  "Succeeded"
-                ]
-              }
-            },
-            "Find_responder_staff": {
-              "type": "OpenApiConnection",
-              "runAfter": {
-                "Switch": [
-                  "Succeeded"
-                ]
-              },
-              "inputs": {
-                "parameters": {
-                  "entityName": "cp_staffs",
-                  "$select": "cp_staffid",
-                  "$filter": "cp_email eq '@{replace(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['email'], '''', '''''')}'",
-                  "$top": 1
-                },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                  "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "ListRecords"
-                },
-                "authentication": "@parameters('$authentication')"
-              }
-            },
-            "Condition_responder_is_staff": {
-              "type": "If",
-              "runAfter": {
-                "Find_responder_staff": [
-                  "Succeeded"
-                ]
-              },
-              "expression": {
-                "greater": [
-                  "@length(outputs('Find_responder_staff')?['body/value'])",
-                  0
-                ]
-              },
-              "else": {
-                "actions": {}
-              },
-              "actions": {
-                "Update_Approved_By": {
-                  "type": "OpenApiConnection",
-                  "inputs": {
-                    "parameters": {
-                      "entityName": "cp_communityservicerequests",
-                      "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
-                      "item/cp_ApprovedBy@odata.bind": "cp_staffs(@{first(outputs('Find_responder_staff')?['body/value'])?['cp_staffid']})"
-                    },
-                    "host": {
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                      "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "UpdateOnlyRecord"
-                    },
-                    "authentication": "@parameters('$authentication')"
-                  }
-                }
-              }
-            }
+          "metadata": {
+            "operationMetadataId": "f38610ab-1974-4e0d-9eec-359aaedbfa35"
           },
-          "else": {
-            "actions": {}
-          },
-          "runAfter": {
-            "Initialize_Approver_Emails": [
-              "Succeeded"
-            ]
-          }
+          "type": "If"
         }
-      },
-      "description": "Sends an approval to all cp_servicerequestapprover staff when cp_requestapproval is set on a community service request, then records the outcome."
-    }
+      }
+    },
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

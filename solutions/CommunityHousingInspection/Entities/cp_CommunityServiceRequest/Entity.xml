@@ -1168,7 +1168,7 @@
           <IsFilterable>0</IsFilterable>
           <IsRetrievable>0</IsRetrievable>
           <IsLocalizable>0</IsLocalizable>
-          <AppDefaultValue>-1</AppDefaultValue>
+          <AppDefaultValue>121570000</AppDefaultValue>
           <OptionSetName>cp_irapprovalstatus</OptionSetName>
           <displaynames>
             <displayname description="SR Approval Status" languagecode="1033" />

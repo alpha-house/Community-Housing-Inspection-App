@@ -1211,14 +1211,8 @@
           </customControl>
         </controlDescription>
       </controlDescriptions>
-      <DisplayConditions FallbackForm="true" Order="15">
-        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
-        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
-        <Role Id="{9797e917-12d5-480a-8553-1d367337039f}" />
-        <Role Id="{65b583c0-bdde-6355-728a-3efc4bab70c7}" />
-        <Role Id="{8b13441c-5615-bb74-6527-b9f9cfabfe7b}" />
-        <Role Id="{584c22a6-f7ff-4775-a000-c0c185dd8639}" />
-        <Role Id="{57f12fb3-afc3-4e52-b9c2-fc6842abb82a}" />
+      <DisplayConditions FallbackForm="true" Order="1">
+        <Everyone />
       </DisplayConditions>
       <footer id="{418b8445-7dd4-477e-a5f9-156467ee03e6}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
         <rows />
