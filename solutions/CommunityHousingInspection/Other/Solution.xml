@@ -151,6 +151,10 @@
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="1" schemaName="cp_assessment" displayName="Assessment" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="1" schemaName="cp_ciwawithdrawalassessment" displayName="CIWA Withdrawal Assessment" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
@@ -171,12 +175,32 @@
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="1" schemaName="cp_cp_admission" displayName="Admission" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_cp_emergencycontact" displayName="Emergency Contact" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_cp_emergencycontact" displayName="Emergency Contact" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="1" schemaName="cp_grievanceprocedure" displayName="Grievance Procedure" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cp_incidentreport" displayName="Incident Report" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_incidentreport" displayName="Incident Report" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_incidentreport" displayName="Incident Report" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cp_medicaltreatment" displayName="Medical Treatment" solution="Active" />
@@ -191,20 +215,310 @@
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="1" schemaName="cp_patternofuse" displayName="Pattern of Use" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_patternofuse" displayName="Pattern of Use" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="1" schemaName="cp_shiftnote" displayName="Shift Note" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="cp_toxicologytest" displayName="Toxicology Test" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cp_treatmentapplication" displayName="Treatment Application" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="10" schemaName="cp_assessment_Client_contact" displayName="cp_assessment_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_contact_HistoricalNotesWrittenBy_cp_staff" displayName="cp_contact_HistoricalNotesWrittenBy_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_cp_admission_Client_contact" displayName="cp_cp_admission_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_cp_emergencycontact_CP_Client_contact" displayName="cp_cp_emergencycontact_CP_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_cp_emergencycontact_CP_Client_contact" displayName="cp_cp_emergencycontact_CP_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_incidentreport_Client_contact" displayName="cp_incidentreport_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_incidentreport_Client_contact" displayName="cp_incidentreport_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_patternofuse_Client_contact" displayName="cp_patternofuse_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_patternofuse_Client_contact" displayName="cp_patternofuse_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="10" schemaName="cp_toxicologytest_Client_contact" displayName="cp_toxicologytest_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_preferredname" displayName="Preferred Name" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_preferredname" displayName="Preferred Name" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ahcnumber" displayName="PHN Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ahcnumber" displayName="PHN Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_allergies" displayName="Allergies" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_allergies" displayName="Allergies" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_bandname" displayName="Band Name and Treaty #" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_bandname" displayName="Band Name and Treaty #" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_clientoutofprovince" displayName="Client Out Of Province" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_clientoutofprovince" displayName="Client Out Of Province" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirth" displayName="Date of Birth" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirth" displayName="Date of Birth" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirthunknown" displayName="Date of Birth Unknown" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirthunknown" displayName="Date of Birth Unknown" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_detoxfilenumber" displayName="Detox File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_detoxfilenumber" displayName="Detox File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ethnicity" displayName="Ethnicity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ethnicity" displayName="Ethnicity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_firstcontactdate" displayName="First Contact Date" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_firstcontactdate" displayName="First Contact Date" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_foipconsent" displayName="FOIP" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_foipconsent" displayName="FOIP" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_gender" displayName="Gender" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_gender" displayName="Gender" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_historicalnotes" displayName="Historical Notes" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_historicalnoteswrittenby" displayName="Historical Notes Written By" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_hmisfilenumber" displayName="HMIS File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_hmisfilenumber" displayName="HMIS File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_incomesupportnumber" displayName="Income File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_incomesupportnumber" displayName="Income File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_indigenousidentity" displayName="Indigenous Identity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_indigenousidentity" displayName="Indigenous Identity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_indigenousstatusnumber" displayName="Indigenous Status Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_indigenousstatusnumber" displayName="Indigenous Status Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_mrpnumber" displayName="MRP Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_mrpnumber" displayName="MRP Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_phone" displayName="Phone" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_phone" displayName="Phone" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_preferredpronoun" displayName="Preferred Pronoun" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_preferredpronoun" displayName="Preferred Pronoun" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_raceidentityother" displayName="Race Identity Other" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_raceidentityother" displayName="Race Identity Other" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="20" displayName="AHC Beta Tester" solution="Active" id="{9dfdb7d6-5820-f011-9989-000d3af31ea9}" />
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="Active Admissions" displayName="Active Admissions" parentSchemaName="cp_cp_admission" parentDisplayName="Admission" solution="Active" id="{0fce7aca-5a9b-4157-9889-03e6b7cb02fa}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Clients" displayName="Active Clients" parentSchemaName="contact" parentDisplayName="Client" solution="Active" id="{9988de94-9514-f011-998a-6045bd6057d5}" />
+        <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Pattern of Use" displayName="Active Pattern of Use" parentSchemaName="cp_patternofuse" parentDisplayName="Pattern of Use" solution="Active" id="{757922d6-32ca-4de8-9a35-7c79f614d44f}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Pattern of Use" displayName="Active Pattern of Use" parentSchemaName="cp_patternofuse" parentDisplayName="Pattern of Use" solution="Active" id="{757922d6-32ca-4de8-9a35-7c79f614d44f}" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Toxicology Tests" displayName="Active Toxicology Tests" parentSchemaName="cp_toxicologytest" parentDisplayName="Toxicology Test" solution="Active" id="{a98e33ed-a552-457d-8149-233cb1812591}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Alpha House Incident Reports" displayName="All Alpha House Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{36b1da00-2188-f011-b4cc-6045bd5dcd15}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Alpha House Incident Reports" displayName="All Alpha House Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{36b1da00-2188-f011-b4cc-6045bd5dcd15}" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Assessments" displayName="All Assessments" parentSchemaName="cp_assessment" parentDisplayName="Assessment" solution="Active" id="{f954a857-7cc8-436c-93c9-7b4124d01175}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Emergency Contacts" displayName="All Emergency Contacts" parentSchemaName="cp_cp_emergencycontact" parentDisplayName="Emergency Contact" solution="Active" id="{8b4fcbe7-7c34-4e0a-8cb1-a9bc1cc33887}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Emergency Contacts" displayName="All Emergency Contacts" parentSchemaName="cp_cp_emergencycontact" parentDisplayName="Emergency Contact" solution="Active" id="{8b4fcbe7-7c34-4e0a-8cb1-a9bc1cc33887}" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Standard Detox Incident Reports" displayName="Standard Detox Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{54cfddb8-4b42-4f80-a6a9-ba4a0cadc395}" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Standard Detox Incident Reports" displayName="Standard Detox Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{54cfddb8-4b42-4f80-a6a9-ba4a0cadc395}" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="ahb_foip_notification" displayName="ahb_foip_notification" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="ahb_foip_notification" displayName="ahb_foip_notification" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="61" schemaName="ahb_icon_staff" displayName="ahb_icon_staff" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="AppCommon/Contact/Contact_main_system_library.js" displayName="AppCommon/Contact/Contact_main_system_library.js" solution="msdynce_AppCommon (9.0.4.0066)">
+          <package appName="msdynce_AppCommon" version="9.0.26104.10001">msdynce_AppCommonAnchor (9.0.26104.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="cp_detox_javascript_functions" displayName="cp_detox_javascript_functions" solution="Active" />
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="cp_detox_javascript_functions" displayName="cp_detox_javascript_functions" solution="Active" />
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="msdyn_/Images/AppModule_Default_Icon.png" displayName="msdyn_/Images/AppModule_Default_Icon.png" solution="AppModuleWebResources (2.5)">
@@ -229,6 +543,18 @@
           <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
         </Required>
         <Dependent type="60" displayName="Service Request Details" parentDisplayName="Community Service Request" id="{711feeb4-f156-4bb5-b12e-6280110f795b}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        </Required>
+        <Dependent type="60" displayName="Detox Client" parentDisplayName="Client" id="{a95b225a-3c79-f011-b4cc-000d3af3d874}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
+          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        </Required>
+        <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.3005)">

@@ -41,3 +41,160 @@ function setStreetAddressFromCommunityHousing(executionContext) {
         }
     );
 }
+
+// ---------------------------------------------------------------------------------------------
+// Repair request is compulsory when any checklist item says "Repair Request Submitted? = Yes".
+// The Inspection Checklist PCF (Inspection Details tab) saves each answer straight to its
+// cp_inspectionitem row, so the saved items are the source of truth.
+//   OnLoad  - registerRepairRequestCheck: checks the items, marks Community Service Request
+//             required, and re-checks when the Repair Request tab is opened.
+//   OnSave  - enforceRepairRequestOnSave: blocks the save while an item is Yes and
+//             Community Service Request is empty.
+//   OnChange of cp_communityservicerequest - onCommunityServiceRequestChange (re-evaluates).
+// ---------------------------------------------------------------------------------------------
+var CHI_REPAIR = {
+    lookup: "cp_communityservicerequest",
+    tab: "repair_request",
+    notificationId: "repairRequestRequired",
+    message: "One or more inspection items have \"Repair Request Submitted?\" set to Yes. " +
+        "Select the Community Service Request on the Repair Request tab before saving.",
+    bypassNextSave: false
+};
+
+function chiHasRepairRequestItems(formContext) {
+    var id = formContext.data.entity.getId();
+    if (!id) {
+        return Promise.resolve(false);
+    }
+    var query = "?$select=cp_inspectionitemid&$filter=_cp_inspection_value eq " + id.replace(/[{}]/g, "") +
+        " and cp_repairrequestsubmitted eq true and statecode eq 0&$top=1";
+    return Xrm.WebApi.retrieveMultipleRecords("cp_inspectionitem", query).then(function (result) {
+        return result.entities.length > 0;
+    });
+}
+
+// Sets the required level and notifications; returns true when the save must be blocked.
+function chiApplyRepairRequestRule(formContext, repairNeeded) {
+    var lookup = formContext.getAttribute(CHI_REPAIR.lookup);
+    if (!lookup) {
+        return false;
+    }
+    lookup.setRequiredLevel(repairNeeded ? "required" : "none");
+    var missing = repairNeeded && !lookup.getValue();
+    formContext.ui.clearFormNotification(CHI_REPAIR.notificationId);
+    lookup.controls.forEach(function (control) {
+        if (missing) {
+            control.setNotification("Required because an inspection item has a repair request.", CHI_REPAIR.notificationId);
+        } else {
+            control.clearNotification(CHI_REPAIR.notificationId);
+        }
+    });
+    if (missing) {
+        formContext.ui.setFormNotification(CHI_REPAIR.message, "ERROR", CHI_REPAIR.notificationId);
+    }
+    return missing;
+}
+
+function chiRefreshRepairRequestRule(formContext) {
+    return chiHasRepairRequestItems(formContext).then(
+        function (repairNeeded) { return chiApplyRepairRequestRule(formContext, repairNeeded); },
+        function (error) {
+            console.error("Error checking inspection items for repair requests:", error.message);
+            return false;
+        });
+}
+
+// Form OnLoad.
+function registerRepairRequestCheck(executionContext) {
+    var formContext = executionContext.getFormContext();
+    // Re-check whenever the user switches tab, so the required flag never goes stale
+    // (a stale "required" would make the platform block the save before OnSave runs).
+    formContext.ui.tabs.forEach(function (tab) {
+        tab.addTabStateChange(function () {
+            if (tab.getDisplayState() === "expanded") {
+                chiRefreshRepairRequestRule(formContext);
+            }
+        });
+    });
+    chiWatchChecklistAnswers(formContext);
+    chiRefreshRepairRequestRule(formContext);
+}
+
+// The checklist PCF saves each answer itself and raises no form event, so listen for answer
+// changes inside the control (radio "change" events bubble up to the form document) and
+// re-check once the PCF's save has had time to finish.
+function chiWatchChecklistAnswers(formContext) {
+    var doc;
+    try {
+        doc = window.parent && window.parent.document;
+    } catch (e) {
+        return; // not accessible - the tab-change and OnSave checks still apply
+    }
+    if (!doc) {
+        return;
+    }
+    if (doc.__chiRepairListener) {
+        doc.removeEventListener("change", doc.__chiRepairListener, true);
+    }
+    var timers = [];
+    doc.__chiRepairListener = function (event) {
+        var target = event.target;
+        if (!target || !target.closest || !target.closest(".cp-checklist-root")) {
+            return;
+        }
+        timers.forEach(clearTimeout);
+        timers = [1500, 4000].map(function (delay) {
+            return setTimeout(function () { chiRefreshRepairRequestRule(formContext); }, delay);
+        });
+    };
+    doc.addEventListener("change", doc.__chiRepairListener, true);
+}
+
+// OnChange of Community Service Request.
+function onCommunityServiceRequestChange(executionContext) {
+    chiRefreshRepairRequestRule(executionContext.getFormContext());
+}
+
+function enforceRepairRequestOnSave(executionContext) {
+    var formContext = executionContext.getFormContext();
+    if (CHI_REPAIR.bypassNextSave) {
+        CHI_REPAIR.bypassNextSave = false;
+        return;
+    }
+    var lookup = formContext.getAttribute(CHI_REPAIR.lookup);
+    if (!lookup || lookup.getValue() || !formContext.data.entity.getId()) {
+        // Nothing to enforce: lookup already set, or a new inspection that has no items yet.
+        if (lookup) { chiApplyRepairRequestRule(formContext, false); }
+        return;
+    }
+
+    // The item check needs a Web API call, so stop this save, check, then save again if allowed.
+    var eventArgs = executionContext.getEventArgs();
+    var saveMode = eventArgs.getSaveMode();
+    eventArgs.preventDefault();
+
+    chiHasRepairRequestItems(formContext).then(function (repairNeeded) {
+        if (chiApplyRepairRequestRule(formContext, repairNeeded)) {
+            if (saveMode !== 70) { // not autosave: take the user to the field
+                var tab = formContext.ui.tabs.get(CHI_REPAIR.tab);
+                if (tab) { tab.setFocus(); }
+                lookup.controls.get(0) && lookup.controls.get(0).setFocus();
+            }
+            return;
+        }
+        CHI_REPAIR.bypassNextSave = true;
+        formContext.data.save().then(function () {
+            if (saveMode === 2) {        // Save & Close
+                formContext.ui.close();
+            } else if (saveMode === 59) { // Save & New
+                Xrm.Navigation.openForm({ entityName: formContext.data.entity.getEntityName() });
+            }
+        }, function () {
+            CHI_REPAIR.bypassNextSave = false;
+        });
+    }, function (error) {
+        console.error("Error checking inspection items for repair requests:", error.message);
+        CHI_REPAIR.bypassNextSave = true; // don't trap the user if the check itself fails
+        formContext.data.save().then(null, function () { CHI_REPAIR.bypassNextSave = false; });
+    });
+}

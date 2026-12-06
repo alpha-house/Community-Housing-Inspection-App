@@ -1,0 +1,9 @@
+<dvtablesearchentity dvtablesearchentityid="ffd450e2-69d5-f111-84e9-6045bd6225b3">
+  <dvtablesearch>
+    <dvtablesearchid>ce839bf5-1182-f111-ab0e-7c1e528c9add</dvtablesearchid>
+  </dvtablesearch>
+  <entitylogicalname>cp_servicerequestapprover</entitylogicalname>
+  <iscustomizable>1</iscustomizable>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</dvtablesearchentity>

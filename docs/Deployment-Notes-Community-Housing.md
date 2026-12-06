@@ -38,6 +38,18 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    - Web resource `cp_community_housing_inspection_javascript_code`, handler
      `setStreetAddressFromCommunityHousing` on the `cp_nameofparticipant` OnChange event. Source:
      [`webresources/`](../webresources/cp_community_housing_inspection_javascript_code.js).
+5. **Repair request compulsory** (inspection form script) — if any checklist item on the
+   **Inspection Details** tab has **Repair Request Submitted? = Yes**, **Community Service Request**
+   (Repair Request tab) becomes required and the inspection can't be saved until it is filled in.
+   - Applies to Save, Save & Close, Save & New and autosave. A blocked save shows a red banner,
+     marks the field, and (for a manual save) jumps to the Repair Request tab.
+   - Setting the answers back to No removes the requirement.
+   - The checklist PCF saves answers straight to `cp_inspectionitem`, so the script checks the
+     saved items: on load, a moment after any checklist answer changes, on every tab switch, and
+     on save.
+   - Handlers in the same web resource: `registerRepairRequestCheck` (form OnLoad),
+     `enforceRepairRequestOnSave` (form OnSave), `onCommunityServiceRequestChange`
+     (OnChange of `cp_communityservicerequest`).
 
 ## Before importing
 
@@ -59,6 +71,10 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
 5. Check the inspection form script: open a new Community Housing Inspection, pick a client who
    has a Community Housing record and confirm Street Address fills in. If it doesn't, hard-refresh
    the browser (Ctrl+F5) to load the new web resource.
+6. Check the repair request rule: open an inspection with no Community Service Request, set one
+   item's **Repair Request Submitted?** to Yes, click Save and confirm it is blocked; set it back to
+   No and confirm it saves. If nothing happens, the browser is still using the old script — see
+   *Things to know*.
 
 ## Things to know
 
@@ -77,6 +93,14 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
 - **Amounts** keep only the leading number ("1424 \*\* GIVE TO PAUL T\*\*" → 1424).
 - **Landlord email** is skipped when it has no "@" (e.g. Andrew Mills' row has "3").
 - A full run of 178 rows takes about 5 minutes.
+- **Cached form scripts.** The app caches web resources in the browser (service worker
+  "WebResources" cache). In Sandbox the old script kept running after publishing until that cache
+  was cleared. If users don't see the new behaviour, have them hard-refresh (Ctrl+F5), or clear site
+  data for the environment URL.
+- **Repair request check timing.** The checklist doesn't raise form events, so the script listens
+  for answer changes on the page (an unsupported but read-only DOM listener) and re-checks after
+  ~1.5 s and ~4 s. If a future platform change breaks that, the rule is still applied on load, tab
+  switch and save.
 
 ## Sandbox test results (2026-11-23)
 
@@ -100,10 +124,23 @@ All test clients and housing records were deleted afterwards.
 | Client with two housing records (moved in 2023 and 2025) | Street Address filled with the 2025 address |
 | Client with no housing record | Information message shown; Street Address unchanged |
 
+**Repair request rule (2026-12-05)**, tested in the app via Playwright on a temporary inspection
+and service request (deleted afterwards):
+
+| Test | Result |
+|---|---|
+| Item set to Yes, Community Service Request empty, Save | Blocked; banner + field message |
+| Item set to Yes after the form loaded (no reload), Save | Blocked; moved to Repair Request tab, focus on the lookup |
+| Community Service Request selected, Save | Saved |
+| Item set back to No, Save & Close | Saved and closed |
+
 ## Rollback
 
 To stop the address auto-fill, remove the `setStreetAddressFromCommunityHousing` OnChange handler
-from Name of Participant on the inspection main form and publish. Turn off both flows. Records created by the import can be removed by deleting Community Housing
+from Name of Participant on the inspection main form and publish. To drop the repair request rule,
+remove the form OnLoad/OnSave handlers and the Community Service Request OnChange handler
+(`registerRepairRequestCheck`, `enforceRepairRequestOnSave`, `onCommunityServiceRequestChange`)
+and publish. Turn off both flows. Records created by the import can be removed by deleting Community Housing
 records and the contacts created on the import date with an HMIS ID from the sheet. The
 `CommunityHousingClients` table in the workbook can be left in place (or converted back to a
 range in Excel).
