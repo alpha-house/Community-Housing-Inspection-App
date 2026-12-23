@@ -22,7 +22,7 @@
                     <row>
                       <cell id="{73D362E6-4851-4CE9-B33B-A9EDE6A802DE}" showlabel="true">
                         <labels>
-                          <label description="Client" languagecode="1033" />
+                          <label description="Participant" languagecode="1033" />
                         </labels>
                         <control id="cp_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_client" disabled="false" />
                       </cell>

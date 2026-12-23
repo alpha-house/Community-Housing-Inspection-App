@@ -17,6 +17,7 @@
   <EntityRelationship Name="business_unit_cp_inspectionitem" />
   <EntityRelationship Name="business_unit_cp_servicerequestapprover" />
   <EntityRelationship Name="cp_ahb_exitassessment_CaseWorkerName_cp_staff" />
+  <EntityRelationship Name="cp_ahb_exitassessment_CommunityHousing_cp_communityhousing" />
   <EntityRelationship Name="cp_communityhousinginspection_Caseworker_cp_staff" />
   <EntityRelationship Name="cp_communityhousinginspection_CommunityServiceRequest_cp_communityservicerequest" />
   <EntityRelationship Name="cp_communityhousinginspection_NameofParticipant_contact" />

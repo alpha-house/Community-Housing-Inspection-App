@@ -5,7 +5,7 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
         <tab name="exit_assessment" id="{c97a8368-7673-4583-8be3-d27bb7d46098}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true">
           <labels>
@@ -314,6 +314,18 @@
                 <label description="" languagecode="1033" />
               </labels>
             </cell>
+            <cell id="{4287f4d6-2e4c-4b43-a1b2-db33c2c5ad34}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Exit Assessment" languagecode="1033" />
+              </labels>
+              <control id="header_ahb_exitassessment" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_exitassessment" disabled="false" />
+            </cell>
+            <cell id="{e094dd40-7dcc-42e8-919f-a50d0e61dd82}" locklevel="0" colspan="1" rowspan="1">
+              <labels>
+                <label description="Community Housing" languagecode="1033" />
+              </labels>
+              <control id="header_cp_communityhousing" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_communityhousing" disabled="false" />
+            </cell>
             <cell id="{af58a553-9e23-4034-82ff-83a123d98b9c}" colspan="1" rowspan="1">
               <labels>
                 <label description="Owner" languagecode="1033" />
@@ -330,12 +342,12 @@
         <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
       </DisplayConditions>
       <formLibraries>
-        <Library name="cp_community_housing_exit_assessment_javascript_code" libraryUniqueId="{a0986fab-8bb6-4f9f-bfa6-ea7682144cf9}" />
+        <Library name="cp_community_housing_inspection_javascript_code" libraryUniqueId="{a0986fab-8bb6-4f9f-bfa6-ea7682144cf9}" />
       </formLibraries>
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
-            <Handler functionName="chiExitAssessmentOnLoad" libraryName="cp_community_housing_exit_assessment_javascript_code" handlerUniqueId="{f62694c2-0a4c-4b9b-acf0-35d62d2ca7a4}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="chiExitAssessmentOnLoad" libraryName="cp_community_housing_inspection_javascript_code" handlerUniqueId="{f62694c2-0a4c-4b9b-acf0-35d62d2ca7a4}" enabled="true" parameters="" passExecutionContext="true" />
           </Handlers>
         </event>
       </events>
@@ -493,6 +505,27 @@
           </customControl>
         </controlDescription>
       </controlDescriptions>
+      <footer id="{8018388b-2948-4f1e-bd06-8eb11ea669d6}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{3a9bcc3d-e2dd-412c-b68f-3df44c625538}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{91076c67-87dc-4f5e-9d90-58ef60f30f64}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{d8068c26-b07d-4ff5-85ef-71f9e4012aa1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

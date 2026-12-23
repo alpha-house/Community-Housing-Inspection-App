@@ -159,7 +159,11 @@
     <CascadeRollupView>NoCascade</CascadeRollupView>
     <IsValidForAdvancedFind>1</IsValidForAdvancedFind>
     <ReferencingAttributeName>cp_Client</ReferencingAttributeName>
-    <RelationshipDescription />
+    <RelationshipDescription>
+      <Descriptions>
+        <Description description="" languagecode="1033" />
+      </Descriptions>
+    </RelationshipDescription>
     <EntityRelationshipRoles>
       <EntityRelationshipRole>
         <NavPaneDisplayOption>UseCollectionName</NavPaneDisplayOption>

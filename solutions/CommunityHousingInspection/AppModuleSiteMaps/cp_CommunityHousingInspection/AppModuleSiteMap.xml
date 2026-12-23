@@ -22,9 +22,10 @@
         <SubArea Id="subarea_exitassess" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ahb_exitassessment" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_clientsat" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_housingclientsatisfaction" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_60242521" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_staff" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
-        <SubArea Id="subarea_9e5bd48a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ahb_ahhelp" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_5d8e4224" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_servicerequestapprover" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_74680262" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ahb_incomesource" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_chinotif" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_housingnotificationsetting" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_9e5bd48a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ahb_ahhelp" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
     </Area>
   </SiteMap>

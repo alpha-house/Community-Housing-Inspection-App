@@ -5,7 +5,7 @@
     <IntroducedVersion>1.0</IntroducedVersion>
     <FormPresentation>1</FormPresentation>
     <FormActivationState>1</FormActivationState>
-    <form>
+    <form headerdensity="HighWithControls">
       <tabs>
         <tab name="general" verticallayout="true" id="{9A83047F-6CD1-4534-90AE-E2AC19B26B63}" IsUserDefined="1" showlabel="true" expanded="true">
           <labels>
@@ -30,7 +30,7 @@
                     <row>
                       <cell id="{21ECC898-16B8-463B-9D0B-CC47DB4A6B71}" showlabel="true">
                         <labels>
-                          <label description="Client" languagecode="1033" />
+                          <label description="Participant" languagecode="1033" />
                         </labels>
                         <control id="cp_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_client" disabled="false" />
                       </cell>
@@ -104,13 +104,33 @@
             </column>
             <column width="50%">
               <sections>
-                <section name="unit" showlabel="true" showbar="false" IsUserDefined="0" id="{BFB1F45E-1807-4274-B5B1-994FCDD7A879}" columns="1">
+                <section name="address" id="43406f63-558a-4070-8865-edfeb3c03820" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Address" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{98c14a97-8b27-4a96-a12f-4efb7cc5c1dc}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Participant" languagecode="1033" />
+                        </labels>
+                        <control id="cp_client" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="cp_client" uniqueid="{fe2eb12c-06f0-44c3-bee9-285ae06aa6f9}">
+                          <parameters>
+                            <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="unit" showlabel="false" showbar="false" IsUserDefined="0" id="{BFB1F45E-1807-4274-B5B1-994FCDD7A879}" columns="1">
                   <labels>
                     <label description="Unit" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{B4CF59AA-E88E-474D-BCE6-C9A3A312A429}" showlabel="true">
+                      <cell id="{B4CF59AA-E88E-474D-BCE6-C9A3A312A429}" showlabel="true" visible="false">
                         <labels>
                           <label description="Building Address" languagecode="1033" />
                         </labels>
@@ -118,7 +138,7 @@
                       </cell>
                     </row>
                     <row>
-                      <cell id="{E6EF97B6-7F1F-4D7D-A144-6D52741F63AB}" showlabel="true">
+                      <cell id="{E6EF97B6-7F1F-4D7D-A144-6D52741F63AB}" showlabel="true" visible="false">
                         <labels>
                           <label description="Unit #" languagecode="1033" />
                         </labels>
@@ -210,7 +230,178 @@
             </column>
           </columns>
         </tab>
+        <tab name="exit_assessment" id="b7c612dd-dcf9-4950-a5c5-6f50398dafe2" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Exit Assessment" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="exit_assessment" id="e57aec5e-30ae-4ba1-995d-300d28d1afb6" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Exit Assessment" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{347ec98d-6583-47cc-9bf6-9e5e6311a701}" rowspan="4" colspan="1" auto="false" showlabel="false">
+                        <labels>
+                          <label description="Exit Assessment" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="exit_assessment" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>5</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>cp_ahb_exitassessment_CommunityHousing_cp_communityhousing</RelationshipName>
+                            <TargetEntityType>ahb_exitassessment</TargetEntityType>
+                            <ViewId>{48E18289-D9FE-F111-A2CF-3833C5F7A0BF}</ViewId>
+                            <ViewIds>{4D771AD6-A4E3-4BC1-934E-38981E2C92B9},{48E18289-D9FE-F111-A2CF-3833C5F7A0BF}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
       </tabs>
+      <header id="{4592db44-bec4-431a-b070-7e93f338aec0}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{7cd5bcbe-f3a2-48c3-a820-91c774a6ab5a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{b10e24bd-58d8-4eaa-812c-2d006c84993a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1de17d20-86a3-4637-8b35-30ea2388cdc3}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{1257cd04-804d-4d2c-95e5-a6983de9afd3}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{b24ee569-5512-4f77-a389-c79819c5654a}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{67e15fcf-be1b-4c6c-b460-f4678aba5445}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{4caf9cb1-802a-424c-97e7-f070f40dd023}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{fe2eb12c-06f0-44c3-bee9-285ae06aa6f9}">
+          <customControl id="{270BD3DB-D9AF-4782-9025-509E298DEC0A}">
+            <parameters>
+              <datafieldname>cp_client</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl id="{270BD3DB-D9AF-4782-9025-509E298DEC0A}">
+            <parameters>
+              <datafieldname>cp_client</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>cp_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;794187a1-befe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>cp_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;794187a1-befe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>cp_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;794187a1-befe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
     </form>
     <IsCustomizable>1</IsCustomizable>
     <CanBeDeleted>1</CanBeDeleted>

@@ -102,11 +102,11 @@
       <RootComponent type="29" id="{c8b8f359-d6a6-f111-aaac-6045bd60d54a}" behavior="0" />
       <RootComponent type="29" id="{c9ebc6f4-b6e6-f111-84ea-3833c5f7a0bf}" behavior="0" />
       <RootComponent type="29" id="{dc7815a8-eb89-f111-8077-7ced8da5852f}" behavior="0" />
+      <RootComponent type="29" id="{f346b098-e1fe-f111-a2cf-7c1e5253ff0a}" behavior="0" />
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage1" behavior="0" />
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage2" behavior="0" />
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage3" behavior="0" />
       <RootComponent type="432" schemaName="cp_communityservicerequest" behavior="0" />
-      <RootComponent type="61" schemaName="cp_community_housing_exit_assessment_javascript_code" behavior="0" />
       <RootComponent type="61" schemaName="cp_community_housing_inspection_javascript_code" behavior="0" />
       <RootComponent type="61" schemaName="cp_icon_community_housing" behavior="0" />
       <RootComponent type="61" schemaName="cp_icon_housing_inspection" behavior="0" />
@@ -692,6 +692,12 @@
           <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
+        </Required>
+        <Dependent type="60" displayName="Community Housing" parentDisplayName="Community Housing" id="{55027fe3-4b53-4219-a572-99e5566a41df}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">

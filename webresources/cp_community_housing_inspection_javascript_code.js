@@ -1,4 +1,7 @@
 // Community Housing Inspection – Form script library
+// The only script web resource in the Community Housing Inspection solution. Used by:
+//   Community Housing Inspection form - street address, repair request and participant functions
+//   Exit Assessment and Client forms  - exit assessment functions (last section)
 
 // OnChange of Name of Participant (cp_nameofparticipant): copy the client's building address
 // from their Community Housing record into Street Address (cp_streetaddress).
@@ -322,4 +325,84 @@ function enforceRepairRequestOnSave(executionContext) {
         CHI_REPAIR.bypassNextSave = true; // don't trap the user if the check itself fails
         formContext.data.save().then(null, function () { CHI_REPAIR.bypassNextSave = false; });
     });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Exit assessment.
+//   chiExitAssessmentOnLoad    - Exit Assessment form "Community Housing Exit Assessment"
+//   chiExitClientDetailsOnLoad - Client form "Community Housing Exit Client Details" (embedded on it)
+// Boreal's exit assessment form does not use this file.
+// ---------------------------------------------------------------------------------------------
+var CHI_PROGRAM_COMMUNITY_HOUSING = 121570014; // ahb_applist
+var CHI_FORM_TYPE_CREATE = 1;
+var CHI_FORM_TYPE_UPDATE = 2;
+
+// Shows otherName only while sourceName contains otherValue. Works for single and multi-select choices.
+function chiShowWhenOther(formContext, sourceName, otherName, otherValue) {
+    var source = formContext.getAttribute(sourceName);
+    var control = formContext.getControl(otherName);
+    if (!source || !control) { return; }
+    var refresh = function () {
+        // Keep text that is already saved visible, so nothing is hidden from staff.
+        var other = formContext.getAttribute(otherName);
+        var selected = [].concat(source.getValue()).indexOf(otherValue) !== -1;
+        control.setVisible(selected || !!(other && other.getValue()));
+    };
+    source.addOnChange(refresh);
+    refresh();
+}
+
+function chiExitAssessmentOnLoad(executionContext) {
+    var formContext = executionContext.getFormContext();
+
+    // The program is always Community Housing on this form. It is locked, so submit it explicitly.
+    var program = formContext.getAttribute("cp_programname");
+    if (program && formContext.ui.getFormType() === CHI_FORM_TYPE_CREATE && program.getValue() === null) {
+        program.setValue(CHI_PROGRAM_COMMUNITY_HOUSING);
+        program.setSubmitMode("always");
+    }
+
+    chiShowWhenOther(formContext, "ahb_reasonforexit", "ahb_reasonforexitother", 747630012);
+    chiShowWhenOther(formContext, "ahb_exitdestination", "ahb_exitdestinationother", 747630015);
+    chiShowWhenOther(formContext, "ahb_ongoingsupportsrequired", "ahb_ongoingsupportsrequiredother", 747630009);
+
+    chiSetClientFromCommunityHousing(formContext);
+}
+
+// If the assessment already has a Community Housing record when it opens, use that record's client.
+//   New assessment   - Client is set to the housing record's client.
+//   Saved assessment - Client is filled in only if blank; a different client is kept and a warning shown.
+function chiSetClientFromCommunityHousing(formContext) {
+    var formType = formContext.ui.getFormType();
+    var client = formContext.getAttribute("ahb_client");
+    var housing = chiLookupValue(formContext, "cp_communityhousing");
+    if (!client || !housing || (formType !== CHI_FORM_TYPE_CREATE && formType !== CHI_FORM_TYPE_UPDATE)) {
+        return Promise.resolve();
+    }
+    var housingId = chiCleanId(housing.id);
+
+    return Xrm.WebApi.retrieveRecord("cp_communityhousing", housingId, "?$select=_cp_client_value").then(function (record) {
+        var current = chiLookupValue(formContext, "ahb_client");
+        var selected = chiLookupValue(formContext, "cp_communityhousing");
+        // Stop if the housing record has no client, was changed while it was being read, or already matches.
+        if (!record._cp_client_value || !selected || chiCleanId(selected.id) !== housingId ||
+            (current && chiCleanId(current.id) === chiCleanId(record._cp_client_value))) {
+            return;
+        }
+        var clientName = record["_cp_client_value@OData.Community.Display.V1.FormattedValue"] || "";
+        if (current && formType !== CHI_FORM_TYPE_CREATE) {
+            formContext.ui.setFormNotification(
+                "The Community Housing record belongs to a different client (" + clientName +
+                "). The client on this assessment was not changed.", "WARNING", "exitAssessmentClient");
+            return;
+        }
+        client.setValue([{ id: record._cp_client_value, name: clientName, entityType: "contact" }]);
+        client.fireOnChange();
+    }).catch(function (error) {
+        console.error("Error filling in the client from Community Housing:", error.message);
+    });
+}
+
+function chiExitClientDetailsOnLoad(executionContext) {
+    chiShowWhenOther(executionContext.getFormContext(), "ahb_primarylanguage", "ahb_otherlanguage", 747630002);
 }

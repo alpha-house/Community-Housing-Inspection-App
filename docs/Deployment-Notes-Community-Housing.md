@@ -111,6 +111,19 @@ from the live Sandbox solution (version 1.0.2.0).
       Client Satisfaction; read and write on Client. No delete.
     - Boreal's **Intake - Set Program Exit Date** flow now runs only when the assessment has an intake.
 
+16. **Program Exit Date on Community Housing** — new date column `cp_programexitdate`.
+    - New flow **Community Housing - Set Program Exit Date** copies the date from an exit assessment to the
+      record in the assessment's **Community Housing** lookup.
+    - The default **Community Housing** view now hides records that have a Program Exit Date.
+
+17. **Exit assessment client filled in from Community Housing, and one script file**
+    - When an exit assessment opens with a **Community Housing** record already selected, the script uses
+      that record's client. On a new assessment it sets **Client**, replacing a different one.
+    - On a saved assessment it fills in **Client** only if blank. If the client is different, it is kept and
+      the form shows a warning.
+    - All form scripts are now in `cp_community_housing_inspection_javascript_code`. The separate
+      `cp_community_housing_exit_assessment_javascript_code` was removed.
+
 ## Before importing
 
 - [ ] Confirm the target environment has the **Staff** table and the contact columns
@@ -149,7 +162,8 @@ from the live Sandbox solution (version 1.0.2.0).
 
    Set the environment variables listed above at the same time.
 2. Publish all customizations.
-3. Turn on **Community Housing - Set Name** and **Update Community Housing and Client Records**.
+3. Turn on **Community Housing - Set Name**, **Community Housing - Set Program Exit Date** and
+   **Update Community Housing and Client Records**.
 4. In the maker portal, open Community Housing → Views → **Quick Find** and add Building Address,
    Unit #, Landlord and Main Contact under *Find by* (the API could not set these).
 5. Check the inspection form script: open a new Community Housing Inspection, pick a client who
@@ -226,6 +240,17 @@ from the live Sandbox solution (version 1.0.2.0).
   income record stays blank unless someone fills it in. The grid uses the **Current Income** view.
 - **Client satisfaction can be added after the assessment is saved for the first time.** Nothing stops a
   second satisfaction record on the same assessment.
+
+- **Program Exit Date needs the Community Housing lookup.** An exit assessment with that field blank
+  doesn't run the flow. Choosing the record later runs it then.
+- **Clearing the exit date** on the assessment clears it on the Community Housing record, which returns
+  to the view. Clearing or changing the lookup doesn't clear the date on the previous record.
+- **Only the default Community Housing view hides exited records.** The other views still list them.
+- **Wait a few minutes after turning the exit date flow on.** In Sandbox, a date change made seconds
+  after it was first turned on was missed.
+
+- **The client fill runs only when the form opens.** Choosing or changing Community Housing afterwards
+  doesn't update Client, and Client can still be edited.
 
 ## Sandbox test results (2026-11-23)
 
@@ -327,6 +352,32 @@ records (deleted afterwards):
 | Boreal flow, assessment with and without an intake | Ran and copied the exit date; did not run |
 
 Not tested: a user who has only the Housing Inspections role, tablet and phone layouts.
+
+**Program Exit Date (2026-12-23)**, tested in Sandbox with temporary records (deleted afterwards):
+
+| Test | Result |
+|---|---|
+| New assessment linked to a Community Housing record | Date copied; 10:30 PM Calgary time kept the same day |
+| Date changed | First change, seconds after the flow was turned on, was missed; the next 9 changes copied, including one that cleared the date |
+| Client's second Community Housing record | Not changed |
+| Assessment with no Community Housing | Flow did not run; date copied once the record was chosen |
+| Default view | Hid records with a date; kept those without |
+
+**Single script file and client fill (2026-12-23)**, tested in Sandbox with temporary records (deleted
+afterwards):
+
+| Test | Result |
+|---|---|
+| New exit assessment from a Community Housing record | Client and embedded client details filled in |
+| New assessment opened with the wrong client | Replaced with the housing record's client; saved correctly |
+| Community Housing record with no client; no Community Housing | Client left blank |
+| Saved assessment: same, blank and different client | No change; filled in; kept with a warning |
+| Inactive assessment | Not changed |
+| Program Name and all "Other" boxes, including language | Work as before |
+| Inspection: Street Address, repair request rule on load, checklist answer and save, service request participant | Work as before |
+| Both forms after the old script was deleted | Open with no script errors |
+
+The first openings after publishing used the browser's cached copy of the form; later ones were correct.
 
 ## Rollback
 

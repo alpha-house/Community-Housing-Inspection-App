@@ -47,6 +47,7 @@
           <order attribute="cp_name" descending="false" />
           <filter type="and">
             <condition attribute="statecode" operator="eq" value="0" />
+            <condition attribute="cp_programexitdate" operator="null" />
           </filter>
         </entity>
       </fetch>

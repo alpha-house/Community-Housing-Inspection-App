@@ -193,6 +193,7 @@ Number / Payment Address columns are the landlord's, so they are stored as landl
 | Move-in Date | `cp_moveindate` | Date only |
 | Move-in Date (non-date values) | `cp_moveindateother` | Single line of text (100) — e.g. "Rehouse", "TBD" |
 | Lease Expiry | `cp_leaseexpiry` | Date only |
+| Program Exit Date | `cp_programexitdate` | Date only — written by a flow, see §15 |
 | Lease Expiry (non-date values) | `cp_leaseexpiryother` | Single line of text (100) — e.g. "Month to Month" |
 | Rent Amount | `cp_rentamount` | Currency |
 | Client Amount | `cp_clientamount` | Currency |
@@ -343,6 +344,7 @@ file location.
 | `cp_jobtrainingcompleted` | Choice → `cp_jobtrainingcompletion` (new) | Boreal's column has no full-time/part-time answers |
 | `cp_citizenshipstatusother` | Text (100) | The client table has no column for this |
 | `cp_notes` | Multiline text | |
+| `cp_communityhousing` | Lookup → `cp_communityhousing` | In the form header; used by the exit date flow |
 
 The other questions use existing `ahb_` columns. Ongoing supports is multi-select.
 
@@ -358,6 +360,15 @@ The other questions use existing `ahb_` columns. Ongoing supports is multi-selec
 | `cp_supportservicesmetmyneeds` | Choice → `ahb_agreementrating` | |
 | `cp_connectedwithgovernmentservices` | Choice → `ahb_agreementrating` | |
 
+### Program exit date (`Community Housing - Set Program Exit Date` flow)
+
+- **Trigger:** exit assessment added or modified, when `ahb_programexitdate` or `cp_communityhousing`
+  changes and `cp_communityhousing` is not blank.
+- **Action:** gets the related Community Housing record and writes the date to `cp_programexitdate`.
+  `ahb_programexitdate` includes a time, so it is converted to Calgary time first. A blank date is copied
+  as blank.
+- The default **Community Housing** view shows active records where `cp_programexitdate` is blank.
+
 ### Embedded client forms
 
 - **Community Housing Exit Client Details**: `lastname`, `firstname`, `middlename`, `salutation` (Prefix),
@@ -366,7 +377,13 @@ The other questions use existing `ahb_` columns. Ongoing supports is multi-selec
   `cp_ethnicityother`, `cp_indigenousidentity`, `ahc_fasd`.
 - **Community Housing Exit Client Income**: the client's `ahb_incomesource` grid.
 
-Form script: `webresources/cp_community_housing_exit_assessment_javascript_code.js`.
+### Form script
+
+In the shared web resource `cp_community_housing_inspection_javascript_code` (last section):
+
+- `chiExitAssessmentOnLoad` (exit form): sets Program Name on new records, shows the "Other" boxes, and
+  fills in `ahb_client` from the client on the selected `cp_communityhousing` record.
+- `chiExitClientDetailsOnLoad` (embedded client form): shows the other-language box.
 
 ### Shared choice lists compared with the PDF
 

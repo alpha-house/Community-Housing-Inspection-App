@@ -207,12 +207,12 @@
         <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
       </DisplayConditions>
       <formLibraries>
-        <Library name="cp_community_housing_exit_assessment_javascript_code" libraryUniqueId="{891af981-2bac-4043-a649-b60ca6a535c7}" />
+        <Library name="cp_community_housing_inspection_javascript_code" libraryUniqueId="{891af981-2bac-4043-a649-b60ca6a535c7}" />
       </formLibraries>
       <events>
         <event name="onload" application="false" active="false">
           <Handlers>
-            <Handler functionName="chiExitClientDetailsOnLoad" libraryName="cp_community_housing_exit_assessment_javascript_code" handlerUniqueId="{cbe8becf-98c2-456c-8d14-59aca86ebc56}" enabled="true" parameters="" passExecutionContext="true" />
+            <Handler functionName="chiExitClientDetailsOnLoad" libraryName="cp_community_housing_inspection_javascript_code" handlerUniqueId="{cbe8becf-98c2-456c-8d14-59aca86ebc56}" enabled="true" parameters="" passExecutionContext="true" />
           </Handlers>
         </event>
       </events>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{48e18289-d9fe-f111-a2cf-3833c5f7a0bf}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ahb_exitassessment" select="1" icon="1" preview="1">
+        <row name="result" id="ahb_exitassessmentid">
+          <cell name="ahb_exitassessment" width="200" />
+          <cell name="ahb_client" width="200" />
+          <cell name="ahb_programexitdate" width="200" />
+          <cell name="ahb_exitdestination" width="200" />
+          <cell name="ahb_satisfactionwiththeprogram" width="200" />
+          <cell name="cp_programname" width="126" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="ahb_exitassessment">&lt;attribute name="ahb_client" /&gt;&lt;attribute name="ahb_programexitdate" /&gt;&lt;attribute name="ahb_exitdestination" /&gt;&lt;attribute name="ahb_exitassessment" /&gt;&lt;attribute name="ahb_satisfactionwiththeprogram" /&gt;
+        <attribute name="ahb_client" /><attribute name="ahb_programexitdate" /><attribute name="ahb_exitdestination" /><attribute name="ahb_exitassessment" /><attribute name="ahb_satisfactionwiththeprogram" /><attribute name="ahb_exitassessmentid" /><attribute name="cp_programname" /><filter type="and"><condition attribute="cp_programname" operator="eq" value="121570014" /></filter></entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.2.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Community Housing" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Exit Assessments for Community Housing" languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>
