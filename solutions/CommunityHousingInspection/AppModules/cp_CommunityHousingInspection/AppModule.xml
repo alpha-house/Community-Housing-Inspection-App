@@ -30,10 +30,12 @@
     <AppModuleComponent type="60" id="{e715b298-b2e6-f111-84ea-7c1e5253ff0a}" />
     <AppModuleComponent type="60" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
     <AppModuleComponent type="60" id="{55027fe3-4b53-4219-a572-99e5566a41df}" />
+    <AppModuleComponent type="60" id="{17ebceff-7e97-4722-ad12-b084d42c9f4d}" />
     <AppModuleComponent type="62" schemaName="cp_CommunityHousingInspection" />
   </AppModuleComponents>
   <AppModuleRoleMaps>
-    <Role id="{9dfdb7d6-5820-f011-9989-000d3af31ea9}" />
+    <Role id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+    <Role id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
     <Role id="{627090ff-40a3-4053-8790-584edc5be201}" />
     <Role id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
   </AppModuleRoleMaps>

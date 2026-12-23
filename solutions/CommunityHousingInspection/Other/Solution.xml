@@ -1,12 +1,12 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26113.135" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26113.135" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26114.00151">
+<ImportExportXml version="9.2.26122.131" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26122.131" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26122.00141">
   <SolutionManifest>
     <UniqueName>CommunityHousingInspection</UniqueName>
     <LocalizedNames>
       <LocalizedName description="Community Housing Inspection" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.9</Version>
+    <Version>1.0.2.0</Version>
     <Managed>0</Managed>
     <Publisher>
       <UniqueName>Charles_Paulinus</UniqueName>
@@ -83,15 +83,12 @@
       <RootComponent type="1" schemaName="contact" behavior="1" />
       <RootComponent type="1" schemaName="cp_communityhousing" behavior="0" />
       <RootComponent type="1" schemaName="cp_communityhousinginspection" behavior="0" />
-      <RootComponent type="1" schemaName="cp_communitypartnercontact" behavior="0" />
-      <RootComponent type="1" schemaName="cp_communitypartnerinteraction" behavior="0" />
       <RootComponent type="1" schemaName="cp_communityservicerequest" behavior="0" />
-      <RootComponent type="1" schemaName="cp_contactactivity" behavior="0" />
-      <RootComponent type="1" schemaName="cp_incidentreportapprover" behavior="0" />
+      <RootComponent type="1" schemaName="cp_housingnotificationsetting" behavior="0" />
       <RootComponent type="1" schemaName="cp_inspectionitem" behavior="0" />
-      <RootComponent type="1" schemaName="cp_partnerorganisation" behavior="0" />
       <RootComponent type="1" schemaName="cp_servicerequestapprover" behavior="0" />
-      <RootComponent type="1" schemaName="cp_staff" behavior="0" />
+      <RootComponent type="1" schemaName="cp_staff" behavior="1" />
+      <RootComponent type="1" schemaName="systemuser" behavior="1" />
       <RootComponent type="29" id="{006794bb-d3a6-f111-aaac-6045bd60d54a}" behavior="0" />
       <RootComponent type="29" id="{263240ba-dca6-f111-aaac-6045bd60d54a}" behavior="0" />
       <RootComponent type="29" id="{40ddfc22-4ad6-f111-84ea-7ced8da50854}" behavior="0" />
@@ -107,8 +104,15 @@
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage3" behavior="0" />
       <RootComponent type="432" schemaName="cp_communityservicerequest" behavior="0" />
       <RootComponent type="61" schemaName="cp_community_housing_inspection_javascript_code" behavior="0" />
+      <RootComponent type="61" schemaName="cp_icon_community_housing" behavior="0" />
+      <RootComponent type="61" schemaName="cp_icon_housing_inspection" behavior="0" />
+      <RootComponent type="61" schemaName="cp_icon_inspection_item" behavior="0" />
+      <RootComponent type="61" schemaName="cp_icon_service_request" behavior="0" />
+      <RootComponent type="61" schemaName="cp_icon_service_request_approver" behavior="0" />
       <RootComponent type="62" schemaName="cp_CommunityHousingInspection" behavior="0" />
       <RootComponent type="66" schemaName="cp_AlphaHouse.InspectionChecklist" behavior="0" />
+      <RootComponent type="70" id="{55439861-e9f4-f111-a5ed-7ced8da50854}" behavior="0" />
+      <RootComponent type="70" id="{ac4f1e1f-b3f5-f111-a5ee-7ced8da50854}" behavior="0" />
       <RootComponent type="80" schemaName="cp_CommunityHousingInspection" behavior="0" />
       <RootComponent type="9" schemaName="cp_areachi" behavior="0" />
       <RootComponent type="9" schemaName="cp_condition" behavior="0" />
@@ -132,84 +136,24 @@
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="ahb_consent" displayName="Consent" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="ahb_intake" displayName="Intake" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="ahb_quarterlyreport" displayName="Quarterly Report" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="ahb_referral" displayName="Referral" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_assessment" displayName="Assessment" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_ciwawithdrawalassessment" displayName="CIWA Withdrawal Assessment" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_clientbelongings" displayName="Client Belongings" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_confidentialityagreement" displayName="Confidentiality Agreement" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_cowswithdrawalassessment" displayName="COWS Withdrawal Assessment" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_cp_admission" displayName="Admission" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
         <Required type="1" schemaName="cp_cp_emergencycontact" displayName="Emergency Contact" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="cp_grievanceprocedure" displayName="Grievance Procedure" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_incidentreport" displayName="Incident Report" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
         <Required type="1" schemaName="cp_incidentreport" displayName="Incident Report" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_medicaltreatment" displayName="Medical Treatment" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_medicationadministration" displayName="Medication Administration" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="1" schemaName="cp_medicationreconciliation" displayName="Medication Reconciliation" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="cp_patternofuse" displayName="Pattern of Use" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="cp_shiftnote" displayName="Shift Note" solution="Active" />
+        <Required type="1" schemaName="cp_staff" displayName="Staff" solution="Active" />
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="1" schemaName="cp_treatmentapplication" displayName="Treatment Application" solution="Active" />
-        <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
+        <Required type="1" schemaName="systemuser" displayName="SystemUser" parentSchemaName="" solution="msdyn_UserShareSecuredFields (1.0.0.0)" />
+        <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
       </MissingDependency>
       <MissingDependency>
         <Required type="10" schemaName="cp_cp_emergencycontact_CP_Client_contact" displayName="cp_cp_emergencycontact_CP_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -272,6 +216,14 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="cp_email" displayName="Email" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_servicerequestapprover" parentDisplayName="Service Request Approver" id="{0d3dba55-0453-4417-966e-f5a7af34733d}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_email" displayName="Email" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cp_ethnicity" displayName="Ethnicity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="26" schemaName="Participant" displayName="Participant" parentSchemaName="contact" parentDisplayName="Client" id="{ecd7f58d-0df1-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
@@ -282,6 +234,10 @@
       <MissingDependency>
         <Required type="2" schemaName="cp_firstcontactdate" displayName="First Contact Date" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_firstname" displayName="First Name" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_foipconsent" displayName="FOIP" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -320,12 +276,52 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="cp_jobtitle" displayName="Job Title" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_servicerequestapprover" parentDisplayName="Service Request Approver" id="{0d3dba55-0453-4417-966e-f5a7af34733d}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_lastname" displayName="Last Name" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cp_mrpnumber" displayName="MRP Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="26" schemaName="Participant" displayName="Participant" parentSchemaName="contact" parentDisplayName="Client" id="{ecd7f58d-0df1-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_mrpnumber" displayName="MRP Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_communityhousinginspection_Caseworker_cp_staff" displayName="cp_communityhousinginspection_Caseworker_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_communityhousinginspection_Teamlead_cp_staff" displayName="cp_communityhousinginspection_Teamlead_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_communityservicerequest_ApprovedBy_cp_staff" displayName="cp_communityservicerequest_ApprovedBy_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_communityservicerequest_Caseworker_cp_staff" displayName="cp_communityservicerequest_Caseworker_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_communityservicerequest_TeamLeadorManager_cp_staff" displayName="cp_communityservicerequest_TeamLeadorManager_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_cp_staff_cp_communityhousing_TeamLead" displayName="cp_cp_staff_cp_communityhousing_TeamLead" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_servicerequestapprover_Approver_cp_staff" displayName="cp_servicerequestapprover_Approver_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_phone" displayName="Phone" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -348,12 +344,36 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="20" displayName="AHC Beta Tester" solution="Active" id="{9dfdb7d6-5820-f011-9989-000d3af31ea9}" />
+        <Required type="2" schemaName="cp_reportsto" displayName="Reports To" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_servicerequestapprover" parentDisplayName="Service Request Approver" id="{0d3dba55-0453-4417-966e-f5a7af34733d}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_staffid" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_servicerequestapprover" parentDisplayName="Service Request Approver" id="{0d3dba55-0453-4417-966e-f5a7af34733d}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_staffid" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="statecode" displayName="Status" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="26" schemaName="Service Request Approvers" displayName="Service Request Approvers" parentSchemaName="cp_staff" parentDisplayName="Staff" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1b01}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections - Read" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="Active Pattern of Use" displayName="Active Pattern of Use" parentSchemaName="cp_patternofuse" parentDisplayName="Pattern of Use" solution="Active" id="{757922d6-32ca-4de8-9a35-7c79f614d44f}" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Staff" displayName="Active Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{6732cebd-6308-4270-8113-e388a6e66f2a}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="All Alpha House Incident Reports" displayName="All Alpha House Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{36b1da00-2188-f011-b4cc-6045bd5dcd15}" />
@@ -364,8 +384,24 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="All Staff" displayName="All Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{27d918fd-9efb-f011-8407-000d3ae9a57c}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Inactive Staff" displayName="Inactive Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{6f98db6e-74ec-402f-8cc1-d00bbd8b1bc7}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Staff Lookup View" displayName="Staff Lookup View" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{572521c4-2d79-477b-9f34-e601b159ff86}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="26" schemaName="Standard Detox Incident Reports" displayName="Standard Detox Incident Reports" parentSchemaName="cp_incidentreport" parentDisplayName="Incident Report" solution="Active" id="{54cfddb8-4b42-4f80-a6a9-ba4a0cadc395}" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="Notification Settings" parentDisplayName="Notification Setting" solution="Active" id="{17ebceff-7e97-4722-ad12-b084d42c9f4d}" />
+        <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="ahb_foip_notification" displayName="ahb_foip_notification" solution="Active" />
@@ -386,106 +422,50 @@
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
-        <Dependent type="26" schemaName="Community Housing Inspections" displayName="Community Housing Inspections" parentSchemaName="cp_communityhousinginspection" parentDisplayName="Community Housing Inspection" id="{9683bc6d-937b-422c-af06-e3cc74a5b80f}" />
+        <Dependent type="26" schemaName="Community Housing Inspections" displayName="Community Housing Inspections" parentSchemaName="cp_communityhousinginspection" parentDisplayName="Housing Inspection" id="{9683bc6d-937b-422c-af06-e3cc74a5b80f}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
         <Dependent type="26" schemaName="Community Service Requests" displayName="Community Service Requests" parentSchemaName="cp_communityservicerequest" parentDisplayName="Community Service Request" id="{ab3d87c1-4f61-4c66-831a-a0149a962779}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="Microsoft.PowerApps.PowerAppsOneGrid" displayName="Microsoft.PowerApps.PowerAppsOneGrid" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
-        <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
         <Dependent type="60" displayName="Service Request Details" parentDisplayName="Community Service Request" id="{711feeb4-f156-4bb5-b12e-6280110f795b}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2611.3005)">
-          <package appName="Base Custom Controls" version="9.0.2611.3005">BaseCustomControlsCore (9.0.2611.3005)</package>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
-        <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.26113.00135)">
-          <package appName="Custom Controls Package" version="9.2.26113.00135">CustomControlsCore (9.2.26113.00135)</package>
+        <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.26122.00131)">
+          <package appName="Custom Controls Package" version="9.2.26122.00131">CustomControlsCore (9.2.26122.00131)</package>
         </Required>
-        <Dependent type="60" displayName="Inspection" parentDisplayName="Community Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="70" displayName="Staff Details - Managers" solution="Active" id="{433de662-a0cd-f111-a05d-7ced8da50854}" />
-        <Dependent type="70" displayName="Staff Details - Managers" id="{433de662-a0cd-f111-a05d-7ced8da50854}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="ahb_applist" displayName="Programs" solution="Active" />
-        <Dependent type="2" schemaName="cp_relatedahprograms" displayName="Related AH Program(s)" parentSchemaName="cp_communitypartnerinteraction" parentDisplayName="Community Partner Interaction" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="ahb_applist" displayName="Programs" solution="Active" />
-        <Dependent type="2" schemaName="cp_service" displayName="Service" parentSchemaName="cp_incidentreportapprover" parentDisplayName="Incident Report Approver" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="cp_employmentstatus" displayName="Employment Status" solution="Active" />
-        <Dependent type="2" schemaName="cp_employmentstatus" displayName="Employment Status" parentSchemaName="cp_staff" parentDisplayName="Staff" />
+        <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="9" schemaName="cp_irapprovalstatus" displayName="IR Approval Status" solution="Active" />
         <Dependent type="2" schemaName="cp_srapprovalstatus" displayName="SR Approval Status" parentSchemaName="cp_communityservicerequest" parentDisplayName="Community Service Request" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="9" schemaName="cp_role" displayName="Role" solution="Active" />
-        <Dependent type="2" schemaName="cp_role" displayName="Role" parentSchemaName="cp_staff" parentDisplayName="Staff" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Set Name - Community Service Request" id="{263240ba-dca6-f111-aaac-6045bd60d54a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Community Service Request - Set Name" id="{40ddfc22-4ad6-f111-84ea-7ced8da50854}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Service Request Approval" id="{839d1b45-67d5-f111-84ea-7c1e5253ff0a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Update Community Housing and Client Records" id="{8ae85034-5de7-f111-84ea-7ced8da50854}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Community Housing Inspection - Document Upload" id="{c62314a0-488c-f111-8076-6045bd60d54a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedcommondataserviceforapps_c4d89" solution="Active" id.connectionreferencelogicalname="ahb_sharedcommondataserviceforapps_c4d89" />
-        <Dependent type="29" displayName="Community Housing - Set Name" id="{c9ebc6f4-b6e6-f111-84ea-3833c5f7a0bf}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="ahb_sharedoffice365_75361" solution="Active" id.connectionreferencelogicalname="ahb_sharedoffice365_75361" />
-        <Dependent type="29" displayName="Service Request Approval" id="{839d1b45-67d5-f111-84ea-7c1e5253ff0a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="cp_sharedapprovals_32ba0" solution="Active" id.connectionreferencelogicalname="cp_sharedapprovals_32ba0" />
-        <Dependent type="29" displayName="Service Request Approval" id="{839d1b45-67d5-f111-84ea-7c1e5253ff0a}" />
-      </MissingDependency>
-      <MissingDependency>
-        <Required type="connectionreference" displayName="cp_sharedsharepointonline_93f19" solution="Active" id.connectionreferencelogicalname="cp_sharedsharepointonline_93f19" />
-        <Dependent type="29" displayName="Community Housing Inspection - Document Upload" id="{c62314a0-488c-f111-8076-6045bd60d54a}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">

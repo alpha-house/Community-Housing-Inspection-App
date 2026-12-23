@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Workflow WorkflowId="{839d1b45-67d5-f111-84ea-7c1e5253ff0a}" Name="Service Request Approval" Description="Sends an approval to all cp_servicerequestapprover staff when cp_requestapproval is set on a community service request, then records the outcome." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<Workflow WorkflowId="{839d1b45-67d5-f111-84ea-7c1e5253ff0a}" Name="Service Request Approval" Description="When Request Approval is set to Yes on a community service request: sends an approval to the request's Team Lead or Manager (never the requester), records the outcome, and tells the requester and the caseworker; an approved request is also sent to the housing team. Built by inspection/scripts/build_03_approval.py." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <JsonFileName>/Workflows/ServiceRequestApproval-839D1B45-67D5-F111-84EA-7C1E5253FF0A.json</JsonFileName>
   <Type>1</Type>
   <Subprocess>0</Subprocess>
@@ -25,6 +25,6 @@
     <LocalizedName languagecode="1033" description="Service Request Approval" />
   </LocalizedNames>
   <Descriptions>
-    <Description languagecode="1033" description="Sends an approval to all cp_servicerequestapprover staff when cp_requestapproval is set on a community service request, then records the outcome." />
+    <Description languagecode="1033" description="When Request Approval is set to Yes on a community service request: sends an approval to the request's Team Lead or Manager (never the requester), records the outcome, and tells the requester and the caseworker; an approved request is also sent to the housing team. Built by inspection/scripts/build_03_approval.py." />
   </Descriptions>
 </Workflow>

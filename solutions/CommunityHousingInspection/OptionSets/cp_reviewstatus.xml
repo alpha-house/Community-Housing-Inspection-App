@@ -20,7 +20,7 @@
         <Description description="" languagecode="1033" />
       </Descriptions>
     </option>
-    <option value="121570001" ExternalValue="" Color="#ff9d00" IsHidden="0">
+    <option value="121570001" ExternalValue="" Color="#ffbf00" IsHidden="0">
       <labels>
         <label description="Review Completed: follow-up need" languagecode="1033" />
       </labels>
@@ -28,7 +28,7 @@
         <Description description="" languagecode="1033" />
       </Descriptions>
     </option>
-    <option value="121570002" ExternalValue="" Color="#65fc74" IsHidden="0">
+    <option value="121570002" ExternalValue="" Color="#6eff8d" IsHidden="0">
       <labels>
         <label description="Review Completed: follow-up not needed" languagecode="1033" />
       </labels>

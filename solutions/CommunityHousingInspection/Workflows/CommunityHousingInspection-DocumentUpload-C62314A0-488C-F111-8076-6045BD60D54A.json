@@ -31,6 +31,20 @@
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "Community Housing SharePoint site (cp_CHISharePointSiteUrl)": {
+          "type": "String",
+          "metadata": {
+            "schemaName": "cp_CHISharePointSiteUrl",
+            "description": "Address of the SharePoint site that holds the Community Housing Inspection document library. Set per environment; no default on purpose."
+          }
+        },
+        "Community Housing inspection library id (cp_CHIInspectionLibraryId)": {
+          "type": "String",
+          "metadata": {
+            "schemaName": "cp_CHIInspectionLibraryId",
+            "description": "Id (GUID) of the inspection document library on that site. Set per environment; no default on purpose."
+          }
         }
       },
       "triggers": {
@@ -70,7 +84,7 @@
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
-              "dataset": "https://alphahousecalgaryca.sharepoint.com/sites/AlphaHouseSandbox",
+              "dataset": "@parameters('Community Housing SharePoint site (cp_CHISharePointSiteUrl)')",
               "path": "/cp_communityhousinginspection"
             },
             "host": {
@@ -90,7 +104,7 @@
           "inputs": {
             "parameters": {
               "entityName": "sharepointsites",
-              "$filter": "absoluteurl eq 'https://alphahousecalgaryca.sharepoint.com/sites/AlphaHouseSandbox'",
+              "$filter": "absoluteurl eq '@{parameters('Community Housing SharePoint site (cp_CHISharePointSiteUrl)')}'",
               "$top": 1
             },
             "host": {
@@ -138,7 +152,7 @@
           "inputs": {
             "parameters": {
               "entityName": "sharepointdocumentlocations",
-              "$filter": "relativeurl eq 'cp_communityhousinginspection'",
+              "$filter": "relativeurl eq 'cp_communityhousinginspection' and _parentsiteorlocation_value eq @{first(outputs('list_rows_-_default_site')?['body/value'])?['sharepointsiteid']}",
               "$top": 1
             },
             "host": {
@@ -157,8 +171,8 @@
           "type": "OpenApiConnection",
           "inputs": {
             "parameters": {
-              "dataset": "https://alphahousecalgaryca.sharepoint.com/sites/AlphaHouseSandbox",
-              "table": "69706644-e59b-4fb5-9743-6f00138216bf",
+              "dataset": "@parameters('Community Housing SharePoint site (cp_CHISharePointSiteUrl)')",
+              "table": "@parameters('Community Housing inspection library id (cp_CHIInspectionLibraryId)')",
               "parameters/path": "@outputs('folder_name')"
             },
             "host": {

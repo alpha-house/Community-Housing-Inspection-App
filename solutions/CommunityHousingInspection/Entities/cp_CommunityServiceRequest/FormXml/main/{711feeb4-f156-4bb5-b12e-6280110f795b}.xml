@@ -58,7 +58,15 @@
                         <labels>
                           <label description="Team Lead or Manager" languagecode="1033" />
                         </labels>
-                        <control id="cp_teamleadormanager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_teamleadormanager" disabled="false" />
+                        <control id="cp_teamleadormanager" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_teamleadormanager" disabled="false">
+                          <parameters>
+                            <DefaultViewId>{C4A1E0D2-6B1F-4F5E-9A70-3D2C8B7E1B01}</DefaultViewId>
+                            <AvailableViewIds>{C4A1E0D2-6B1F-4F5E-9A70-3D2C8B7E1B01}</AvailableViewIds>
+                            <DisableViewPicker>true</DisableViewPicker>
+                            <DisableMru>true</DisableMru>
+                            <DisableQuickFind>false</DisableQuickFind>
+                          </parameters>
+                        </control>
                       </cell>
                     </row>
                     <row>
@@ -281,25 +289,37 @@
                         </labels>
                         <control id="cp_participantallowlandlordtoentertheunit" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="cp_participantallowlandlordtoentertheunit" disabled="false" uniqueid="{3b2fc7c8-7493-4d55-b451-0c458b7c94fd}" />
                       </cell>
+                      <cell id="{3fc5adb9-aa18-4809-b002-a7eea2710821}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                    <row>
                       <cell id="{66c9ca9e-22bc-c62b-7b08-70a81c227843}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Possible Date Time of Unit Access 1" languagecode="1033" />
                         </labels>
                         <control id="cp_possibledatetimeofunitaccess1" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cp_possibledatetimeofunitaccess1" disabled="false" />
                       </cell>
-                    </row>
-                    <row>
                       <cell id="{de4882aa-30b1-7268-9221-25505c54c7bd}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Possible Date Time of Unit Access 2" languagecode="1033" />
                         </labels>
                         <control id="cp_possibledatetimeofunitaccess2" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cp_possibledatetimeofunitaccess2" disabled="false" />
                       </cell>
+                    </row>
+                    <row>
                       <cell id="{60db262a-890a-9899-c206-2611d439e4aa}" showlabel="true" locklevel="0">
                         <labels>
                           <label description="Possible Date Time of Unit Access 3" languagecode="1033" />
                         </labels>
                         <control id="cp_possibledatetimeofunitaccess3" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cp_possibledatetimeofunitaccess3" disabled="false" />
+                      </cell>
+                      <cell id="{dc73cb74-937b-4fa9-baa3-abd294577890}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
                       </cell>
                     </row>
                   </rows>

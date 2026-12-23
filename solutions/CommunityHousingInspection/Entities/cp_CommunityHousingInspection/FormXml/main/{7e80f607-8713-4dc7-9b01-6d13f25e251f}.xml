@@ -169,7 +169,7 @@
                     <row>
                       <cell locklevel="0" id="{58f94b29-381e-4664-aa4c-6c4a646d39a5}" rowspan="4" colspan="1" auto="false">
                         <labels>
-                          <label description="Inspection PCF" languagecode="1033" />
+                          <label description="Inspection Checklist" languagecode="1033" />
                         </labels>
                         <control indicationOfSubgrid="true" id="inspection_pcf" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" uniqueid="{daf93928-acf7-4d8b-a72e-aec405763676}">
                           <parameters>
@@ -205,7 +205,7 @@
               <sections>
                 <section name="repair_request_section_3" id="0fefe97e-99a7-477c-b051-c1224e97c666" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
                   <labels>
-                    <label description="New Section" languagecode="1033" />
+                    <label description="Repair Request" languagecode="1033" />
                   </labels>
                   <rows>
                     <row>

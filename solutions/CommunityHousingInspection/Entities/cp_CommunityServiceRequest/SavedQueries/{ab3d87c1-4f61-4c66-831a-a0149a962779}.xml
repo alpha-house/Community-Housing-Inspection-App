@@ -22,6 +22,7 @@
           <cell name="cp_participantaddress" width="151" />
           <cell name="cp_datedamageoccurred" width="173" />
           <cell name="cp_datecaseworkerwasinformedofthedamage" width="306" />
+          <cell name="createdon" width="105" />
         </row>
         <controlDescriptions>
           <controlDescription>
@@ -138,7 +139,6 @@
           <attribute name="cp_communityservicerequestid" />
           <attribute name="cp_communityservicerequestname" />
           <attribute name="cp_datesubmitted" />
-          <order attribute="cp_datesubmitted" descending="true" />
           <attribute name="cp_caseworker" />
           <attribute name="cp_participant" />
           <attribute name="cp_phonenumber" />
@@ -149,6 +149,8 @@
           <attribute name="cp_srapprovalstatus" />
           <attribute name="cp_serviceupdatestatus" />
           <attribute name="cp_updatenotes" />
+          <attribute name="createdon" />
+          <order attribute="createdon" descending="true" />
         </entity>
       </fetch>
     </fetchxml>

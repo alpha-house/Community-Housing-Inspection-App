@@ -10,7 +10,10 @@
       <Titles>
         <Title LCID="1033" Title="Area1" />
       </Titles>
-      <Group Id="group_c307b792" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+      <Group Id="group_c307b792" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
+        <Titles>
+          <Title LCID="1033" Title="Housing" />
+        </Titles>
         <SubArea Id="subarea_ea105df3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="contact" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_3d8c3768" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_communityhousing" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_0ae9bfcd" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_communityhousinginspection" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
@@ -19,6 +22,7 @@
         <SubArea Id="subarea_60242521" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_staff" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_9e5bd48a" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="ahb_ahhelp" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_5d8e4224" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_servicerequestapprover" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_chinotif" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cp_housingnotificationsetting" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
     </Area>
   </SiteMap>
