@@ -87,6 +87,15 @@ from the live Sandbox solution (version 1.0.2.0).
 13. **Service request name uses the client's address** — **Community Service Request - Set Name** now
     builds the address from the client record (unit number, street, street 2, city, province,
     country, postal code; blanks skipped) instead of the address typed on the request.
+14. **Service request participant filled in from the inspection** (inspection form script) — on the
+    **Repair Request** tab, choosing a **Community Service Request** copies the inspection's **Name of
+    Participant** into the request's **Participant** when that is empty.
+    - A participant already on the request is never replaced. If it is someone else, the form shows a
+      warning with that person's name.
+    - Runs only when the Community Service Request is changed, not when the inspection opens.
+    - The value is saved with the inspection. The request's other required fields (Team Lead or
+      Manager) must be filled in before the inspection can be saved.
+    - Handler `onCommunityServiceRequestChange`, already registered on the form; no form change.
 
 ## Before importing
 
@@ -178,6 +187,15 @@ from the live Sandbox solution (version 1.0.2.0).
   for answer changes on the page (an unsupported but read-only DOM listener) and re-checks after
   ~1.5 s and ~4 s. If a future platform change breaks that, the rule is still applied on load, tab
   switch and save.
+- **Participant fill timing.** Just after a request is chosen, the embedded service request form
+  already reports the new record's id while its fields are still blank, and a value set then is
+  saved at once. The script therefore reads the saved participant from Dataverse and waits for the
+  embedded form to reload. Don't replace this with a check of the embedded field.
+- **Switching requests saves the first one.** If a request was filled in and another is then chosen,
+  Dynamics saves the first request, including its new Participant. It asks first only when it can't
+  save (for example, no Team Lead or Manager).
+- **Script changes reach browsers late.** The browser can run a cached copy of the script; reload the
+  inspection form twice after publishing.
 
 ## Sandbox test results (2026-11-23)
 
@@ -250,7 +268,25 @@ on and temporary records (deleted afterwards). Emails were received:
 
 Not tested: the approved email when the client has no address or no client is selected.
 
+**Service request participant (2026-12-23)**, tested on the inspection form in Sandbox with temporary
+records (deleted afterwards):
+
+| Test | Result |
+|---|---|
+| Request with no participant, picked from the lookup, then Save | Participant and client address shown; saved; request renamed with the client's address |
+| Request that has a different participant | Not changed; warning shown |
+| Two requests chosen quickly, one after the other | Only the last one handled; nothing written to the first |
+| Inspection with no participant | Nothing filled in |
+| Request with no Team Lead or Manager | Participant filled in; save blocked until the field is filled in |
+| Different request chosen while that one is unsaved, Discard changes | First request unchanged |
+| Repair request rule with no request selected | Save still blocked |
+
+Not tested: tablet and phone layouts, users with read-only access, a new unsaved inspection.
+
 ## Rollback
+
+To stop only the participant fill, remove the `chiFillServiceRequestParticipant(formContext);` line
+from `onCommunityServiceRequestChange` in the web resource and publish.
 
 To stop the address auto-fill, remove the `setStreetAddressFromCommunityHousing` OnChange handler
 from Name of Participant on the inspection main form and publish. To drop the repair request rule,

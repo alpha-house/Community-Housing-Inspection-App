@@ -275,6 +275,14 @@ registered on the `cp_communityhousinginspection` main form as the OnChange hand
   information notification.
 - Runs only when the participant changes, not on load, so saved inspections keep their address.
 
+### Service request participant (same web resource)
+
+`onCommunityServiceRequestChange` (OnChange of `cp_communityservicerequest`) also calls
+`chiFillServiceRequestParticipant`: if the selected request has no `cp_participant` in Dataverse, it
+is set to the inspection's `cp_nameofparticipant` on the embedded service request form (form
+component control on the Repair Request tab) once that form has reloaded. An existing participant is
+never replaced; a different one gives a form warning.
+
 ## 12. `cp_housingnotificationsetting` (Housing Notification Settings)
 
 One row per person who should receive housing notifications. User-owned table, managed from the

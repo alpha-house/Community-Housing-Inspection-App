@@ -50,7 +50,8 @@ function setStreetAddressFromCommunityHousing(executionContext) {
 //             required, and re-checks when the Repair Request tab is opened.
 //   OnSave  - enforceRepairRequestOnSave: blocks the save while an item is Yes and
 //             Community Service Request is empty.
-//   OnChange of cp_communityservicerequest - onCommunityServiceRequestChange (re-evaluates).
+//   OnChange of cp_communityservicerequest - onCommunityServiceRequestChange (re-evaluates, and
+//             fills the request's Participant - see chiFillServiceRequestParticipant).
 // ---------------------------------------------------------------------------------------------
 var CHI_REPAIR = {
     lookup: "cp_communityservicerequest",
@@ -152,7 +153,131 @@ function chiWatchChecklistAnswers(formContext) {
 
 // OnChange of Community Service Request.
 function onCommunityServiceRequestChange(executionContext) {
-    chiRefreshRepairRequestRule(executionContext.getFormContext());
+    var formContext = executionContext.getFormContext();
+    chiRefreshRepairRequestRule(formContext);
+    chiFillServiceRequestParticipant(formContext);
+}
+
+// ---------------------------------------------------------------------------------------------
+// When a Community Service Request is selected, copy the inspection's Name of Participant into the
+// request's Participant (cp_participant) on the embedded form (Repair Request tab).
+//   - Does nothing if the inspection has no participant.
+//   - Never replaces a participant already on the request; shows a message if it is someone else.
+// The embedded form cannot be used to tell whether the request has a participant: right after the
+// change it already reports the new request's id while its fields are still blank, and a value set
+// at that moment is saved straight away. So the saved request is read from Dataverse, and the field
+// is only filled in once the embedded form has reloaded.
+// ---------------------------------------------------------------------------------------------
+var CHI_PARTICIPANT = {
+    source: "cp_nameofparticipant",
+    target: "cp_participant",
+    notificationId: "serviceRequestParticipant",
+    pollDelay: 50,      // ms between checks; the form is unloaded for only about 150 ms
+    settleTime: 3000,   // ms the form must stay loaded if its reload was not seen
+    maxWait: 30000,     // ms before giving up
+    run: 0              // identifies the latest change, so an earlier one stops
+};
+
+function chiCleanId(id) {
+    return (id || "").replace(/[{}]/g, "").toLowerCase();
+}
+
+function chiLookupValue(formContext, name) {
+    var attribute = formContext.getAttribute(name);
+    var value = attribute && attribute.getValue();
+    return Array.isArray(value) && value.length > 0 ? value[0] : null;
+}
+
+// The embedded service request form if it is loaded and shows the given request; otherwise null.
+function chiGetServiceRequestForm(formContext, requestId) {
+    var found = null;
+    formContext.getAttribute(CHI_REPAIR.lookup).controls.forEach(function (control) {
+        try {
+            if (!found && typeof control.isLoaded === "function" && control.isLoaded() &&
+                chiCleanId(control.data.entity.getId()) === requestId && control.getAttribute(CHI_PARTICIPANT.target)) {
+                found = control;
+            }
+        } catch (e) {
+            // the embedded form throws while it is loading
+        }
+    });
+    return found;
+}
+
+// Resolves with the embedded form once it has reloaded for the request, or null if the request was
+// changed again or the form did not load in time.
+function chiWaitForServiceRequestForm(formContext, requestId, run) {
+    return new Promise(function (resolve) {
+        var started = Date.now();
+        var loadedSince = null;
+        var reloadSeen = false;
+        (function check() {
+            if (run !== CHI_PARTICIPANT.run) {
+                resolve(null);
+                return;
+            }
+            var requestForm = chiGetServiceRequestForm(formContext, requestId);
+            var now = Date.now();
+            if (!requestForm) {
+                reloadSeen = true;
+                loadedSince = null;
+            } else {
+                loadedSince = loadedSince || now;
+                if (reloadSeen || now - loadedSince >= CHI_PARTICIPANT.settleTime) {
+                    resolve(requestForm);
+                    return;
+                }
+            }
+            if (now - started >= CHI_PARTICIPANT.maxWait) {
+                console.warn("Service request form did not load; Participant was not filled in.");
+                resolve(null);
+                return;
+            }
+            setTimeout(check, CHI_PARTICIPANT.pollDelay);
+        })();
+    });
+}
+
+function chiFillServiceRequestParticipant(formContext) {
+    var run = ++CHI_PARTICIPANT.run;
+    formContext.ui.clearFormNotification(CHI_PARTICIPANT.notificationId);
+
+    var request = chiLookupValue(formContext, CHI_REPAIR.lookup);
+    if (!request || !chiLookupValue(formContext, CHI_PARTICIPANT.source)) {
+        return Promise.resolve();
+    }
+    var requestId = chiCleanId(request.id);
+    var column = "_" + CHI_PARTICIPANT.target + "_value";
+
+    return Promise.all([
+        Xrm.WebApi.retrieveRecord("cp_communityservicerequest", requestId, "?$select=" + column),
+        chiWaitForServiceRequestForm(formContext, requestId, run)
+    ]).then(function (results) {
+        var saved = results[0];
+        var participant = chiLookupValue(formContext, CHI_PARTICIPANT.source);
+        if (run !== CHI_PARTICIPANT.run || !participant) {
+            return;
+        }
+        if (saved[column]) {
+            if (chiCleanId(saved[column]) !== chiCleanId(participant.id)) {
+                formContext.ui.setFormNotification(
+                    "The selected service request already has a different participant (" +
+                    (saved[column + "@OData.Community.Display.V1.FormattedValue"] || "another client") +
+                    "). It was not changed.", "WARNING", CHI_PARTICIPANT.notificationId);
+            }
+            return;
+        }
+        // Look the form up again: it may have reloaded while the request was being read.
+        var requestForm = results[1] && chiGetServiceRequestForm(formContext, requestId);
+        var target = requestForm && requestForm.getAttribute(CHI_PARTICIPANT.target);
+        if (!target || target.getValue()) {
+            return;
+        }
+        target.setValue([{ id: participant.id, name: participant.name, entityType: participant.entityType }]);
+        target.fireOnChange();
+    }).catch(function (error) {
+        console.error("Error filling in the service request's participant:", error.message);
+    });
 }
 
 function enforceRepairRequestOnSave(executionContext) {
