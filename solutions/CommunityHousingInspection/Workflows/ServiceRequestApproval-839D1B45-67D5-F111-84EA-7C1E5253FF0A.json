@@ -50,7 +50,7 @@
           }
         },
         "Community Housing email redirect (cp_CHIEmailRedirect)": {
-          "defaultValue": "AdamC@alphahousecalgary.com",
+          "defaultValue": "charlesp@alphahousecalgary.com",
           "type": "String",
           "metadata": {
             "schemaName": "cp_CHIEmailRedirect",
@@ -66,18 +66,18 @@
           "type": "OpenApiConnectionWebhook",
           "inputs": {
             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              "operationId": "SubscribeWebhookTrigger"
             },
             "parameters": {
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "cp_communityservicerequest",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "cp_requestapproval",
-              "subscriptionRequest/filterexpression": "cp_requestapproval eq true"
-            },
-            "authentication": "@parameters('$authentication')"
+              "subscriptionRequest/filterexpression": "cp_requestapproval eq true",
+              "subscriptionRequest/name": "839d1b45-67d5-f111-84ea-7c1e5253ff0a:MTA"
+            }
           }
         }
       },
@@ -90,15 +90,14 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "GetItem",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              "operationId": "GetItem"
             },
             "parameters": {
               "entityName": "cp_communityservicerequests",
               "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']"
-            },
-            "authentication": "@parameters('$authentication')"
+            }
           }
         },
         "Get_requester": {
@@ -113,16 +112,15 @@
           "type": "OpenApiConnection",
           "inputs": {
             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
               "connectionName": "shared_commondataserviceforapps",
-              "operationId": "GetItem",
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+              "operationId": "GetItem"
             },
             "parameters": {
               "entityName": "systemusers",
               "recordId": "@triggerOutputs()?['body/_modifiedby_value']",
               "$select": "systemuserid,fullname,internalemailaddress,domainname"
-            },
-            "authentication": "@parameters('$authentication')"
+            }
           }
         },
         "Redirect": {
@@ -149,16 +147,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "GetItem",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      "operationId": "GetItem"
                     },
                     "parameters": {
                       "entityName": "cp_staffs",
                       "recordId": "@outputs('Get_CSR_by_ID')?['body/_cp_teamleadormanager_value']",
                       "$select": "cp_email,cp_name"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 },
                 "Approver_on_list": {
@@ -173,17 +170,16 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "ListRecords",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      "operationId": "ListRecords"
                     },
                     "parameters": {
                       "entityName": "cp_servicerequestapprovers",
                       "$select": "cp_servicerequestapproverid",
                       "$top": 1,
                       "$filter": "_cp_approver_value eq @{triggerOutputs()?['body/_cp_teamleadormanager_value']} and statecode eq 0"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 }
               },
@@ -230,16 +226,15 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                         "connectionName": "shared_commondataserviceforapps",
-                        "operationId": "UpdateOnlyRecord",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        "operationId": "UpdateOnlyRecord"
                       },
                       "parameters": {
                         "entityName": "cp_communityservicerequests",
                         "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
                         "item/cp_requestapproval": false
-                      },
-                      "authentication": "@parameters('$authentication')"
+                      }
                     }
                   },
                   "Email_requester_no_approvers": {
@@ -254,17 +249,16 @@
                     "type": "OpenApiConnection",
                     "inputs": {
                       "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
                         "connectionName": "shared_office365",
-                        "operationId": "SendEmailV2",
-                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                        "operationId": "SendEmailV2"
                       },
                       "parameters": {
                         "emailMessage/To": "@{if(empty(outputs('Redirect')), coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']), outputs('Redirect'))}",
                         "emailMessage/Subject": "@{if(empty(outputs('Redirect')), '', '[TEST] ')}Service request approval not sent - no approver available",
                         "emailMessage/Body": "@{if(empty(outputs('Redirect')), '', concat('<p style=\"color:#a00\"><b>TEST - redirected.</b> Would have gone to: ', coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']), '</p>'))}<p>Hello,</p><p>Your approval request for <b>@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</b> was not sent. The request needs a <b>Team Lead or Manager</b> who is on the Service Request Approvers list, has an email address on their staff record, and is not the person asking for the approval.</p><p>Please select the Team Lead or Manager on the request and set <b>Request Approval</b> to Yes again:</p><p><a href=\"@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}\">Open the request</a></p><p>Thank you.</p>",
                         "emailMessage/Importance": "Normal"
-                      },
-                      "authentication": "@parameters('$authentication')"
+                      }
                     }
                   },
                   "Terminate_no_approvers": {
@@ -325,16 +319,15 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "UpdateOnlyRecord",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  "operationId": "UpdateOnlyRecord"
                 },
                 "parameters": {
                   "entityName": "cp_communityservicerequests",
                   "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
                   "item/cp_srapprovalstatus": 121570000
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Start_and_wait_for_an_approval": {
@@ -352,9 +345,9 @@
               "type": "OpenApiConnectionWebhook",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
                   "connectionName": "shared_approvals",
-                  "operationId": "StartAndWaitForAnApproval",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+                  "operationId": "StartAndWaitForAnApproval"
                 },
                 "parameters": {
                   "approvalType": "CustomResponse",
@@ -370,8 +363,7 @@
                   "WebhookApprovalCreationInput/itemLinkDescription": "Please click the link to open the service request for review.",
                   "WebhookApprovalCreationInput/enableNotifications": true,
                   "WebhookApprovalCreationInput/enableReassignment": false
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Record_outcome": {
@@ -386,9 +378,9 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "UpdateOnlyRecord",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  "operationId": "UpdateOnlyRecord"
                 },
                 "parameters": {
                   "entityName": "cp_communityservicerequests",
@@ -396,8 +388,7 @@
                   "item/cp_approverscomments": "@first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
                   "item/cp_requestapproval": false,
                   "item/cp_srapprovalstatus": "@if(equals(outputs('Start_and_wait_for_an_approval')?['body/outcome'], 'Approved'), 121570002, if(equals(outputs('Start_and_wait_for_an_approval')?['body/outcome'], 'Rejected'), 121570003, 121570001))"
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Find_responder_staff": {
@@ -412,17 +403,16 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "ListRecords",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  "operationId": "ListRecords"
                 },
                 "parameters": {
                   "entityName": "cp_staffs",
                   "$select": "cp_staffid",
                   "$filter": "cp_email eq '@{replace(coalesce(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['email'], ''), '''', '''''')}'",
                   "$top": 1
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Responder_is_staff": {
@@ -435,16 +425,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "UpdateOnlyRecord",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      "operationId": "UpdateOnlyRecord"
                     },
                     "parameters": {
                       "entityName": "cp_communityservicerequests",
                       "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
                       "item/cp_ApprovedBy@odata.bind": "cp_staffs(@{if(empty(outputs('Redirect')), outputs('Get_CSR_by_ID')?['body/_cp_teamleadormanager_value'], first(outputs('Find_responder_staff')?['body/value'])?['cp_staffid'])})"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 }
               },
@@ -476,16 +465,15 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "GetItem",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      "operationId": "GetItem"
                     },
                     "parameters": {
                       "entityName": "cp_staffs",
                       "recordId": "@outputs('Get_CSR_by_ID')?['body/_cp_caseworker_value']",
                       "$select": "cp_email"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 }
               },
@@ -522,24 +510,23 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
                   "connectionName": "shared_office365",
-                  "operationId": "SendEmailV2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  "operationId": "SendEmailV2"
                 },
                 "parameters": {
                   "emailMessage/To": "@{if(empty(outputs('Redirect')), join(union(createArray(toLower(coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']))), if(contains(trim(coalesce(outputs('Get_caseworker')?['body/cp_email'], '')), '@'), createArray(toLower(trim(coalesce(outputs('Get_caseworker')?['body/cp_email'], '')))), json('[]'))), ';'), outputs('Redirect'))}",
                   "emailMessage/Subject": "@{if(empty(outputs('Redirect')), '', '[TEST] ')}Service request @{toLower(outputs('Start_and_wait_for_an_approval')?['body/outcome'])} - @{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}",
                   "emailMessage/Body": "@{if(empty(outputs('Redirect')), '', concat('<p style=\"color:#a00\"><b>TEST - redirected.</b> Would have gone to: ', join(union(createArray(toLower(coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']))), if(contains(trim(coalesce(outputs('Get_caseworker')?['body/cp_email'], '')), '@'), createArray(toLower(trim(coalesce(outputs('Get_caseworker')?['body/cp_email'], '')))), json('[]'))), ';'), '</p>'))}<p>Hello,</p><p>Your Community Housing service request <b>@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</b> was answered: <b>@{outputs('Start_and_wait_for_an_approval')?['body/outcome']}</b>, by @{first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['displayName']}.</p><p><b>Comments:</b> @{replace(replace(replace(coalesce(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments'], ''), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}</p><p>@{if(equals(outputs('Start_and_wait_for_an_approval')?['body/outcome'], 'Needs Review'), 'Please update the request, then set Request Approval to Yes again.', '')}</p><p><a href=\"@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}\">Open the request</a></p><p>Thank you.</p>",
                   "emailMessage/Importance": "Normal"
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "If_approved": {
               "actions": {
                 "Email_housing_team_approved": {
                   "runAfter": {
-                    "Approved_emails": [
+                    "Client_address_parts": [
                       "Succeeded"
                     ]
                   },
@@ -549,35 +536,36 @@
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
                       "connectionName": "shared_office365",
-                      "operationId": "SendEmailV2",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                      "operationId": "SendEmailV2"
                     },
                     "parameters": {
                       "emailMessage/To": "@{if(empty(outputs('Redirect')), join(union(createArray('housingservicerequests@alphahousecalgary.com'), body('Approved_emails')), ';'), outputs('Redirect'))}",
                       "emailMessage/Subject": "@{if(empty(outputs('Redirect')), '', '[TEST] ')}Service Request Approved - @{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}",
-                      "emailMessage/Body": "@{if(empty(outputs('Redirect')), '', concat('<p style=\"color:#a00\"><b>TEST - redirected.</b> Would have gone to: ', join(union(createArray('housingservicerequests@alphahousecalgary.com'), body('Approved_emails')), ';'), '</p>'))}<p>Hello,</p><p>The following Community Housing service request has been <b>approved</b>.</p><table style=\"border-collapse:collapse\"><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Request</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_participant_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant address</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_participantaddress']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_participantphonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_caseworker_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_phonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Date submitted</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_datesubmitted@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Nature of damage</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_natureofdamage']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approved by</b></td><td style=\"padding:4px 0\">@{first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['displayName']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approver's comments</b></td><td style=\"padding:4px 0\">@{replace(replace(replace(coalesce(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments'], ''), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}</td></tr></table><p><a href=\"@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}\">Open the request</a></p><p>Thank you.</p>",
+                      "emailMessage/Body": "@{if(empty(outputs('Redirect')), '', concat('<p style=\"color:#a00\"><b>TEST - redirected.</b> Would have gone to: ', join(union(createArray('housingservicerequests@alphahousecalgary.com'), body('Approved_emails')), ';'), '</p>'))}<p>Hello,</p><p>The following Community Housing service request has been <b>approved</b>.</p><table style=\"border-collapse:collapse\"><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Request</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_participant_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant address</b></td><td style=\"padding:4px 0\">@{join(body('Client_address_parts'), ', ')}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Participant phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_participantphonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/_cp_caseworker_value@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Caseworker phone</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_phonenumber']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Date submitted</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_datesubmitted@OData.Community.Display.V1.FormattedValue']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Nature of damage</b></td><td style=\"padding:4px 0\">@{outputs('Get_CSR_by_ID')?['body/cp_natureofdamage']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approved by</b></td><td style=\"padding:4px 0\">@{first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['responder']?['displayName']}</td></tr><tr><td style=\"padding:4px 12px 4px 0;vertical-align:top\"><b>Approver's comments</b></td><td style=\"padding:4px 0\">@{replace(replace(replace(coalesce(first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments'], ''), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}</td></tr></table><p><a href=\"@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}\">Open the request</a></p><p>Thank you.</p>",
                       "emailMessage/Importance": "Normal"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 },
                 "List_approved_recipients": {
                   "runAfter": {},
+                  "metadata": {
+                    "operationMetadataId": "c0b9655f-c99a-456a-b004-b8d2dbaed060"
+                  },
                   "type": "OpenApiConnection",
                   "inputs": {
                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                       "connectionName": "shared_commondataserviceforapps",
-                      "operationId": "ListRecords",
-                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                      "operationId": "ListRecords"
                     },
                     "parameters": {
                       "entityName": "cp_housingnotificationsettings",
                       "$select": "cp_name",
                       "$filter": "statecode eq 0 and Microsoft.Dynamics.CRM.ContainValues(PropertyName='cp_notifications',PropertyValues=['121570000'])",
                       "$expand": "cp_User($select=internalemailaddress,isdisabled)"
-                    },
-                    "authentication": "@parameters('$authentication')"
+                    }
                   }
                 },
                 "Approved_with_email": {
@@ -585,6 +573,9 @@
                     "List_approved_recipients": [
                       "Succeeded"
                     ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "187a27b0-a06f-4adc-8dfb-0c807bd80ea5"
                   },
                   "type": "Query",
                   "inputs": {
@@ -598,10 +589,60 @@
                       "Succeeded"
                     ]
                   },
+                  "metadata": {
+                    "operationMetadataId": "7a1beae9-7dba-48f6-a2ed-2cf581a2435d"
+                  },
                   "type": "Select",
                   "inputs": {
                     "from": "@body('Approved_with_email')",
                     "select": "@toLower(item()?['cp_User']?['internalemailaddress'])"
+                  }
+                },
+                "Participant_selected": {
+                  "type": "If",
+                  "runAfter": {
+                    "Approved_emails": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "not": {
+                      "equals": [
+                        "@empty(outputs('Get_CSR_by_ID')?['body/_cp_participant_value'])",
+                        true
+                      ]
+                    }
+                  },
+                  "actions": {
+                    "Get_participant": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "host": {
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem",
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                        },
+                        "parameters": {
+                          "entityName": "contacts",
+                          "recordId": "@outputs('Get_CSR_by_ID')?['body/_cp_participant_value']",
+                          "$select": "cp_unitnumber,address1_line1,address1_line2,address1_city,address1_stateorprovince,address1_country,address1_postalcode"
+                        }
+                      }
+                    }
+                  }
+                },
+                "Client_address_parts": {
+                  "type": "Query",
+                  "runAfter": {
+                    "Participant_selected": [
+                      "Succeeded",
+                      "Failed"
+                    ]
+                  },
+                  "inputs": {
+                    "from": "@createArray(trim(coalesce(outputs('Get_participant')?['body/cp_unitnumber'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line1'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line2'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_city'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_stateorprovince'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_country'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_postalcode'], '')))",
+                    "where": "@not(empty(item()))"
                   }
                 }
               },
@@ -643,16 +684,15 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
                   "connectionName": "shared_commondataserviceforapps",
-                  "operationId": "UpdateOnlyRecord",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                  "operationId": "UpdateOnlyRecord"
                 },
                 "parameters": {
                   "entityName": "cp_communityservicerequests",
                   "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
                   "item/cp_requestapproval": false
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Email_requester_failure": {
@@ -668,17 +708,16 @@
               "type": "OpenApiConnection",
               "inputs": {
                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
                   "connectionName": "shared_office365",
-                  "operationId": "SendEmailV2",
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+                  "operationId": "SendEmailV2"
                 },
                 "parameters": {
                   "emailMessage/To": "@{if(empty(outputs('Redirect')), coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']), outputs('Redirect'))}",
                   "emailMessage/Subject": "@{if(empty(outputs('Redirect')), '', '[TEST] ')}Service request approval did not complete - @{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}",
                   "emailMessage/Body": "@{if(empty(outputs('Redirect')), '', concat('<p style=\"color:#a00\"><b>TEST - redirected.</b> Would have gone to: ', coalesce(outputs('Get_requester')?['body/internalemailaddress'], outputs('Get_requester')?['body/domainname']), '</p>'))}<p>Hello,</p><p>The approval for <b>@{outputs('Get_CSR_by_ID')?['body/cp_communityservicerequestname']}</b> did not complete: @{if(equals(actions('Start_and_wait_for_an_approval')?['status'], 'TimedOut'), 'nobody answered within 14 days.', 'the approval process hit an error.')}</p><p>To ask again, set <b>Request Approval</b> to Yes on the request. If this keeps happening, file an App Support Ticket.</p><p><a href=\"@{parameters('CSR Environment Url and App ID (cp_CSREnvironmentUrlandAppID)')}@{triggerOutputs()?['body/cp_communityservicerequestid']}\">Open the request</a></p><p>Thank you.</p>",
                   "emailMessage/Importance": "Normal"
-                },
-                "authentication": "@parameters('$authentication')"
+                }
               }
             },
             "Terminate_failed": {
@@ -712,7 +751,8 @@
           },
           "type": "Scope"
         }
-      }
+      },
+      "description": "When Request Approval is set to Yes on a community service request: sends an approval to the request's Team Lead or Manager (never the requester), records the outcome, and tells the requester and the caseworker; an approved request is also sent to the housing team. Built by inspection/scripts/build_03_approval.py."
     },
     "templateName": ""
   },
