@@ -248,45 +248,58 @@
                   </labels>
                   <rows>
                     <row>
-                      <cell id="{66908396-5a75-4718-a760-043780fdcf90}" locklevel="0" colspan="1" rowspan="1" labelid="{54bc83b3-ee15-4aad-8fd5-7d95a0cbc741}">
+                      <cell id="{175eb7e6-f453-4c9e-a22c-195044ebfef6}" locklevel="0" colspan="1" rowspan="1">
                         <labels>
-                          <label description="Address 1: Street" languagecode="1033" />
+                          <label description="Unit Number" languagecode="1033" />
                         </labels>
-                        <control id="address1_line1" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line1" disabled="false" />
+                        <control id="cp_unitnumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_unitnumber" disabled="false" />
                       </cell>
                       <cell id="{c17893e9-87d7-42bc-9c2f-5c573015af89}" locklevel="0" colspan="1" rowspan="1" labelid="{a5b3670f-c734-457e-a72e-db6512d080a0}">
                         <labels>
-                          <label description="Address 1: State/Province" languagecode="1033" />
+                          <label description="State/Province" languagecode="1033" />
                         </labels>
                         <control id="address1_stateorprovince" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_stateorprovince" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{bcf4a09a-67c2-49c1-bd34-f3546cdb3177}" locklevel="0" colspan="1" rowspan="1" labelid="{50e7b809-b304-445d-9535-ce669c29541f}">
+                      <cell id="{66908396-5a75-4718-a760-043780fdcf90}" locklevel="0" colspan="1" rowspan="1" labelid="{54bc83b3-ee15-4aad-8fd5-7d95a0cbc741}">
                         <labels>
-                          <label description="Address 1: Street 2" languagecode="1033" />
+                          <label description="Street" languagecode="1033" />
                         </labels>
-                        <control id="address1_line2" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line2" disabled="false" />
+                        <control id="address1_line1" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line1" disabled="false" />
                       </cell>
                       <cell id="{89fe9aaa-4f68-49ce-af1a-11378ca48890}" locklevel="0" colspan="1" rowspan="1" labelid="{f4fbf4d7-245a-4bf8-b150-70d9cddba21d}">
                         <labels>
-                          <label description="Address 1: Country" languagecode="1033" />
+                          <label description="Country" languagecode="1033" />
                         </labels>
                         <control id="address1_country" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_country" disabled="false" />
                       </cell>
                     </row>
                     <row>
-                      <cell id="{88ac04f4-57a6-4105-a9b3-a654dfdf7ac2}" locklevel="0" colspan="1" rowspan="1" labelid="{5946836a-afbb-408d-bacc-17c1cc669fe2}">
+                      <cell id="{bcf4a09a-67c2-49c1-bd34-f3546cdb3177}" locklevel="0" colspan="1" rowspan="1" labelid="{50e7b809-b304-445d-9535-ce669c29541f}">
                         <labels>
-                          <label description="Address 1: City" languagecode="1033" />
+                          <label description="Street 2" languagecode="1033" />
                         </labels>
-                        <control id="address1_city" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_city" disabled="false" />
+                        <control id="address1_line2" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_line2" disabled="false" />
                       </cell>
                       <cell id="{c543a076-85ab-45e0-bbaf-402d8131e07b}" locklevel="0" colspan="1" rowspan="1" labelid="{4c936dcf-ad59-43ee-b355-3268c298ef83}">
                         <labels>
-                          <label description="Address 1: Postal Code" languagecode="1033" />
+                          <label description="Postal Code" languagecode="1033" />
                         </labels>
                         <control id="address1_postalcode" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_postalcode" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{88ac04f4-57a6-4105-a9b3-a654dfdf7ac2}" locklevel="0" colspan="1" rowspan="1" labelid="{5946836a-afbb-408d-bacc-17c1cc669fe2}">
+                        <labels>
+                          <label description="City" languagecode="1033" />
+                        </labels>
+                        <control id="address1_city" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="address1_city" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{bd820d05-c69e-48df-b889-0a12c2e36598}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
                       </cell>
                     </row>
                   </rows>

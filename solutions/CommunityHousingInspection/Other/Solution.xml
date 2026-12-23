@@ -136,6 +136,10 @@
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="1" schemaName="ahb_notificationrecipient" displayName="Notification Setting" solution="Active" />
+        <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="1" schemaName="cp_cp_emergencycontact" displayName="Emergency Contact" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
@@ -412,6 +416,16 @@
         <Dependent type="1" schemaName="cp_staff" displayName="Staff" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="61" schemaName="AppCommon/Contact/Contact_main_system_library.js" displayName="AppCommon/Contact/Contact_main_system_library.js" solution="msdynce_AppCommon (9.0.4.0066)">
+          <package appName="msdynce_AppCommon" version="9.0.26122.10001">msdynce_AppCommonAnchor (9.0.26122.10001)</package>
+        </Required>
+        <Dependent type="60" displayName="Community Housing Client Address" parentDisplayName="Client" id="{794187a1-befe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="cp_detox_javascript_functions" displayName="cp_detox_javascript_functions" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Client Address" parentDisplayName="Client" id="{794187a1-befe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="61" schemaName="cp_detox_javascript_functions" displayName="cp_detox_javascript_functions" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
@@ -450,6 +464,12 @@
           <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
+        </Required>
+        <Dependent type="60" displayName="Service Request Details" parentDisplayName="Community Service Request" id="{711feeb4-f156-4bb5-b12e-6280110f795b}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">

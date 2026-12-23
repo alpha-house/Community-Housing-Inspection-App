@@ -11,6 +11,7 @@
   <NavigationType>0</NavigationType>
   <AppModuleComponents>
     <AppModuleComponent type="1" schemaName="ahb_ahhelp" />
+    <AppModuleComponent type="1" schemaName="ahb_notificationrecipient" />
     <AppModuleComponent type="1" schemaName="contact" />
     <AppModuleComponent type="1" schemaName="cp_communityhousing" />
     <AppModuleComponent type="1" schemaName="cp_communityhousinginspection" />
@@ -29,6 +30,7 @@
     <AppModuleComponent type="26" id="{b919cb38-a2b8-471f-9527-fb304c12784c}" />
     <AppModuleComponent type="60" id="{e715b298-b2e6-f111-84ea-7c1e5253ff0a}" />
     <AppModuleComponent type="60" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+    <AppModuleComponent type="60" id="{794187a1-befe-f111-a2cf-7ced8da50854}" />
     <AppModuleComponent type="60" id="{55027fe3-4b53-4219-a572-99e5566a41df}" />
     <AppModuleComponent type="60" id="{17ebceff-7e97-4722-ad12-b084d42c9f4d}" />
     <AppModuleComponent type="62" schemaName="cp_CommunityHousingInspection" />
