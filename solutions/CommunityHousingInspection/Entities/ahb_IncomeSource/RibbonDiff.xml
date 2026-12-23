@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RibbonDiffXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <CustomActions>
+    <HideCustomAction HideActionId="ahb.Mscrm.SubGrid.ahb_incomesource.AddExistingAssoc.Hide" Location="Mscrm.SubGrid.ahb_incomesource.AddExistingAssoc" />
+    <HideCustomAction HideActionId="ahb.Mscrm.SubGrid.ahb_incomesource.AddExistingStandard.Hide" Location="Mscrm.SubGrid.ahb_incomesource.AddExistingStandard" />
+  </CustomActions>
+  <Templates>
+    <RibbonTemplates Id="Mscrm.Templates"></RibbonTemplates>
+  </Templates>
+  <CommandDefinitions />
+  <RuleDefinitions>
+    <TabDisplayRules />
+    <DisplayRules />
+    <EnableRules />
+  </RuleDefinitions>
+  <LocLabels />
+</RibbonDiffXml>

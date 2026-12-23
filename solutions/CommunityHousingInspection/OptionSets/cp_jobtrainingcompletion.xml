@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="cp_jobtrainingcompletion" localizedName="Job Training Completion" description="Whether a client completed a job training program, and whether it was full-time or part-time." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Job Training Completion" languagecode="1033" />
+  </displaynames>
+  <Descriptions>
+    <Description description="Whether a client completed a job training program, and whether it was full-time or part-time." languagecode="1033" />
+  </Descriptions>
+  <options>
+    <option value="121570000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Yes - Full-time" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="121570001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Yes - Part-time" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="121570002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="No" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="121570003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Don't Know" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="121570004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Declined to Answer" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

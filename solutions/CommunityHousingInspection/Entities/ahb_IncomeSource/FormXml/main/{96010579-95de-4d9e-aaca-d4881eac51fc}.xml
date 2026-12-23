@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{96010579-95de-4d9e-aaca-d4881eac51fc}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{32FF2EED-5332-4117-B653-AE405E3AEC44}" IsUserDefined="1">
+          <labels>
+            <label description="Income Source" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="null_section_3" id="02eea712-0e2a-4306-bd1e-f28100914169" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Income" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{8315be89-cb88-44b9-8a35-52461dc1dbba}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_client" disabled="false" />
+                      </cell>
+                      <cell id="{3e5b8d51-103f-4295-970a-0d5163bad9d5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Source - other" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_sourceother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_sourceother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ba5b7aee-c5ed-4684-908d-d379704dd1fb}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Source of Income" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_sourceofincome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_sourceofincome" disabled="false" />
+                      </cell>
+                      <cell id="{102b28e9-1dd8-4d78-9a07-c2d3e253664a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Frequency" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_frequency" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_frequency" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75be554d-c7a5-4878-a34b-c7d26c04d58b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Reported Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_reportedamount" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ahb_reportedamount" disabled="false" />
+                      </cell>
+                      <cell id="{536b5892-a145-4304-89ca-bb5f0e46a4c9}" locklevel="1" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Monthly Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_monthlyamount" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ahb_monthlyamount" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{31eda8ae-b57d-466f-9396-1101672df3db}" locklevel="1" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Periods per year" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_periodsperyear" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ahb_periodsperyear" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_5" id="42fc00e2-2380-4cbd-9530-5366119fdcb7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{3ad38f54-db75-445e-ab7e-61109271607e}" locklevel="0" colspan="1" rowspan="1" showlabel="false">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ahb_notes" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_3" id="bd2a11f4-e713-4c91-8d0c-8f1078bead62" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Period" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{e47f50cc-9015-4508-ba7a-609f3159d4c5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_startdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ahb_startdate" disabled="false" />
+                      </cell>
+                      <cell id="{b354c620-2fee-4b15-bb26-7d67b7388eef}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Start date estimated" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_startdateestimated" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="ahb_startdateestimated" disabled="false" uniqueid="{8df5c7a4-4a54-4487-8a81-596ea306561d}" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0dca7e1c-1726-4085-b02d-c3a2dc62eaf6}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="End Date" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_enddate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ahb_enddate" disabled="false" />
+                      </cell>
+                      <cell locklevel="0" id="{ba60bb60-6136-4743-83de-b68957f9709f}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="null_section_4" id="dcd464af-2b4f-4b1d-848f-dc8c702e76c8" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Provenance" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{a59184fe-bbb2-4f15-adbf-1616a9027776}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Episode (referral)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_referral" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_referral" disabled="false" />
+                      </cell>
+                      <cell id="{db8e836c-f417-437b-9002-46279229e1ed}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Captured on exit assessment" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_exitassessment" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_exitassessment" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a0de4d2e-9eac-484a-90fe-db81537a5b1a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Captured on quarterly report" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_quarterlyreport" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_quarterlyreport" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{060a56cf-a651-4f90-adca-7e0634d39c8c}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{93928986-c14d-4e9b-94ea-a357374099a6}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{efd71c49-a19f-4c58-aa26-4e9682e832b5}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{1ddb4a20-4aa7-42f5-b4d7-5fd401579aee}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell locklevel="0" id="{a4bb0080-3453-4037-92cf-2eb84aeb862f}">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{8d4953ab-08f9-4428-9b79-b38f09247d42}" locklevel="1" colspan="1" rowspan="1">
+              <labels>
+                <label description="Name" languagecode="1033" />
+              </labels>
+              <control id="header_ahb_name" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_name" disabled="true" />
+            </cell>
+            <cell id="{EBD148CB-FABA-4D34-9048-7B8792C9FEBB}" colspan="1" rowspan="1">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{9b9dee4e-2c30-4738-abee-06c5fa89ccde}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{bef286f9-e138-4340-8c49-3db6ddba2190}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{eee53fcd-e291-4a88-83ad-a4a6020d51a1}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{af775013-5fe3-4fe1-9858-2c70d877e71e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+      <controlDescriptions>
+        <controlDescription forControl="{8df5c7a4-4a54-4487-8a81-596ea306561d}">
+          <customControl id="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}">
+            <parameters>
+              <datafieldname>ahb_startdateestimated</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">ahb_startdateestimated</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">ahb_startdateestimated</value>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.FieldControls.ToggleControl">
+            <parameters>
+              <value type="TwoOptions">ahb_startdateestimated</value>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

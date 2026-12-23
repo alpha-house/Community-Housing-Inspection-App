@@ -330,3 +330,46 @@ These columns are secured. Access comes from two column security profiles in the
 `Community Housing Inspection - Document Upload` reads the two SharePoint variables, so the site
 and library are no longer fixed in the flow. The spreadsheet import flow (§10) still has a fixed
 file location.
+
+## 15. Exit assessment (`ahb_exitassessment`, `cp_housingclientsatisfaction`)
+
+### New columns on `ahb_exitassessment`
+
+| Column | Type | Notes |
+|---|---|---|
+| `cp_programname` | Choice → `ahb_applist` | Locked on the form; set to Community Housing on new records |
+| `cp_caseworkername` | Lookup → `cp_staff` | |
+| `cp_caseworkerphonenumber` | Phone | Typed in; Staff has no phone column |
+| `cp_jobtrainingcompleted` | Choice → `cp_jobtrainingcompletion` (new) | Boreal's column has no full-time/part-time answers |
+| `cp_citizenshipstatusother` | Text (100) | The client table has no column for this |
+| `cp_notes` | Multiline text | |
+
+The other questions use existing `ahb_` columns. Ongoing supports is multi-select.
+
+### `cp_housingclientsatisfaction` (new, user-owned)
+
+| Column | Type | Notes |
+|---|---|---|
+| `cp_name` | Autonumber `HCS-{SEQNUM:5}` | Primary column |
+| `cp_client` | Lookup → `contact` | Required; filled from the assessment |
+| `cp_exitassessment` | Lookup → `ahb_exitassessment` | Required |
+| `cp_overallsatisfaction` | Choice → `ahb_satisfactionrating` | |
+| `cp_housingmetmyneeds` | Choice → `ahb_agreementrating` | |
+| `cp_supportservicesmetmyneeds` | Choice → `ahb_agreementrating` | |
+| `cp_connectedwithgovernmentservices` | Choice → `ahb_agreementrating` | |
+
+### Embedded client forms
+
+- **Community Housing Exit Client Details**: `lastname`, `firstname`, `middlename`, `salutation` (Prefix),
+  `suffix`, `ahb_preferredname` (A.K.A.), `cp_dateofbirth`, `cp_dateofbirthunknown`, `cp_age`, `cp_gender`,
+  `ahb_primarylanguage`, `ahb_otherlanguage`, `ahb_immigrationstatus`, `ahb_migrationstatus`, `cp_ethnicity`,
+  `cp_ethnicityother`, `cp_indigenousidentity`, `ahc_fasd`.
+- **Community Housing Exit Client Income**: the client's `ahb_incomesource` grid.
+
+Form script: `webresources/cp_community_housing_exit_assessment_javascript_code.js`.
+
+### Shared choice lists compared with the PDF
+
+Only **Don't Know** (`121570014`) was added, to `cp_detoxgenderchoice`. Closest matches kept: Transgender →
+Transgender Male / Transgender Female; African/Caribbean → African, Caribbean; Aboriginal → Indigenous;
+ethnicity "Declined to answer" → Prefer not to Answer. The lists also contain options that are not on the PDF.

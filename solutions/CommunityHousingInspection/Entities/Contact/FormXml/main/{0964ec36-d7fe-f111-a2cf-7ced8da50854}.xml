@@ -1,0 +1,81 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{0964ec36-d7fe-f111-a2cf-7ced8da50854}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="income" id="{fc5b9512-1847-48d7-8d1f-fb05e5b1b60e}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="true">
+          <labels>
+            <label description="Income" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="income_section" id="{671a7ecf-3bbf-4b53-a0a3-c93d3e0e8f23}" IsUserDefined="0" locklevel="0" showlabel="false" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Income" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bc7e94e3-78a8-4c07-94f3-cc8253722bfb}" locklevel="0" colspan="1" rowspan="1" visible="false">
+                        <labels>
+                          <label description="Last Name" languagecode="1033" />
+                        </labels>
+                        <control id="lastname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="lastname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5f53951b-fb27-4464-83f2-8bc9ce1ca8e7}" locklevel="0" colspan="1" rowspan="8" auto="false" showlabel="false">
+                        <labels>
+                          <label description="Income sources" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="income" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>10</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>ahb_contact_ahb_incomesource</RelationshipName>
+                            <TargetEntityType>ahb_incomesource</TargetEntityType>
+                            <ViewId>{26D63658-1BA0-F111-AAAD-70A8A50E7321}</ViewId>
+                            <ViewIds>{26D63658-1BA0-F111-AAAD-70A8A50E7321}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="50" FallbackForm="false">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Community Housing Exit Client Income" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="The client's income sources. Embedded on the Community Housing exit assessment form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

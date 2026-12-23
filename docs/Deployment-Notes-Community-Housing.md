@@ -3,7 +3,7 @@
 Solution: **Community Housing Inspection** (`CommunityHousingInspection`), unmanaged export in
 [`solutions/CommunityHousingInspection/`](../solutions/CommunityHousingInspection/). Built and
 tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
-[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §6 and §8–§14. Notes updated 2026-12-23
+[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §6 and §8–§15. Notes updated 2026-12-23
 from the live Sandbox solution (version 1.0.2.0).
 
 ## What's new
@@ -97,6 +97,20 @@ from the live Sandbox solution (version 1.0.2.0).
       Manager) must be filled in before the inspection can be saved.
     - Handler `onCommunityServiceRequestChange`, already registered on the form; no form change.
 
+15. **Community Housing exit assessment** — recreates pages 1–2 of `docs/CH_EXIT_Assessment.pdf`, plus the
+    last satisfaction question's answers and Notes from page 3. See
+    [Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §15.
+    - New main form **Community Housing Exit Assessment** on the existing Exit Assessment table
+      (`ahb_exitassessment`). Boreal's form is unchanged.
+    - Client details and income are shown in embedded client forms. Edits save to the client's record.
+    - New table **Housing Client Satisfaction** (`cp_housingclientsatisfaction`), with a form and a view.
+    - New columns on Exit Assessment, new global choice **Job Training Completion**, and a **Don't
+      Know** option on the shared **Detox Gender Choice** list.
+    - Exit Assessments and Housing Client Satisfaction added to the app menu.
+    - **Housing Inspections** role: create, read and write on Exit Assessment, Income Source and Housing
+      Client Satisfaction; read and write on Client. No delete.
+    - Boreal's **Intake - Set Program Exit Date** flow now runs only when the assessment has an intake.
+
 ## Before importing
 
 - [ ] Confirm the target environment has the **Staff** table and the contact columns
@@ -104,6 +118,11 @@ from the live Sandbox solution (version 1.0.2.0).
 - [ ] Make sure the **Housing Inspections** and **Housing Inspections - Read** security roles exist in
       the target. The app uses them but they are **not in the solution**, so add them to it or move
       them separately.
+- [ ] Exit assessment: confirm the target has the Intake, Referral and Quarterly Report tables, and the
+      client columns used on the form. They come from the Boreal and other solutions.
+- [ ] Exit assessment: these are **not in this solution**, so repeat them in the target: the
+      **Housing Inspections** role access listed in item 15, and the row filter
+      `_ahb_movein_value ne null` on the trigger of Boreal's **Intake - Set Program Exit Date** flow.
 - [ ] Have the values ready for the environment variables:
       - `cp_CSREnvironmentUrlandAppID` — the target environment's URL and app id (the default points
         at Sandbox)
@@ -197,6 +216,17 @@ from the live Sandbox solution (version 1.0.2.0).
 - **Script changes reach browsers late.** The browser can run a cached copy of the script; reload the
   inspection form twice after publishing.
 
+- **Who sees the new exit form.** It is limited to System Administrator, System Customizer and the two
+  Housing Inspections roles, so other Boreal staff don't see it. Check the form's security roles
+  after importing.
+- **Intake and "How did the stay end?" are still required on the table.** The Community Housing form
+  leaves them out, so they don't block saving there. Adding either field to that form makes it required.
+- **Case Worker Name needs read access to Staff**, which the Housing Inspections role doesn't include.
+- **Income added on the exit form is linked to the client only.** *Captured on exit assessment* on the
+  income record stays blank unless someone fills it in. The grid uses the **Current Income** view.
+- **Client satisfaction can be added after the assessment is saved for the first time.** Nothing stops a
+  second satisfaction record on the same assessment.
+
 ## Sandbox test results (2026-11-23)
 
 Runs started from Power Automate via Playwright as Data@alphahousecalgary.com; all succeeded.
@@ -283,7 +313,25 @@ records (deleted afterwards):
 
 Not tested: tablet and phone layouts, users with read-only access, a new unsaved inspection.
 
+**Community Housing exit assessment (2026-12-23)**, tested in Sandbox as an administrator with temporary
+records (deleted afterwards):
+
+| Test | Result |
+|---|---|
+| New assessment with no intake | Saved; Program Name set to Community Housing |
+| Client fields edited on the assessment | All saved to the client's record |
+| "Other" boxes for reason, destination, supports, language and ethnicity | Hidden until Other is chosen |
+| Existing income shown, new income added from the grid | Client filled in; both rows linked to the client |
+| Satisfaction added from the grid | Client and assessment filled in; saved; listed in the grid |
+| Boreal exit form | Unchanged; Intake and How did the stay end? still required |
+| Boreal flow, assessment with and without an intake | Ran and copied the exit date; did not run |
+
+Not tested: a user who has only the Housing Inspections role, tablet and phone layouts.
+
 ## Rollback
+
+To hide the exit assessment, remove Exit Assessments and Housing Client Satisfaction from the app menu and
+deactivate the **Community Housing Exit Assessment** form. Boreal's form is not affected.
 
 To stop only the participant fill, remove the `chiFillServiceRequestParticipant(formContext);` line
 from `onCommunityServiceRequestChange` in the web resource and publish.

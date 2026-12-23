@@ -1,0 +1,506 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{b6c7325e-d7fe-f111-a2cf-7ced8da50854}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="exit_assessment" id="{c97a8368-7673-4583-8be3-d27bb7d46098}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true">
+          <labels>
+            <label description="Exit Assessment" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="program_information" id="{484b0796-b044-45d6-bc61-6a4b2a6fdcab}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Program-Level Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{b4b81bd5-1a84-4cbd-a9d2-5d5d40a56d3a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_client" disabled="false" />
+                      </cell>
+                      <cell id="{ff336d1d-a45f-498a-9f42-f540885f6f9f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Program Name" languagecode="1033" />
+                        </labels>
+                        <control id="cp_programname" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_programname" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56e265cb-dd7f-4f81-92d0-66443b8c70d1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Date of Exit Interview" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_dateofexitinterview" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ahb_dateofexitinterview" disabled="false" />
+                      </cell>
+                      <cell id="{5a3111e4-a20f-4163-bb66-24227d1f10f3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Program Exit Date" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_programexitdate" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ahb_programexitdate" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{671894f0-16b6-4ace-a908-0654acda40d8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Worker Name" languagecode="1033" />
+                        </labels>
+                        <control id="cp_caseworkername" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_caseworkername" disabled="false" />
+                      </cell>
+                      <cell id="{cd2b2e0c-301b-45a0-a40e-3185f5c16c3f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Case Worker Phone Number" languagecode="1033" />
+                        </labels>
+                        <control id="cp_caseworkerphonenumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_caseworkerphonenumber" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="client_information" id="{4b98253b-a48f-42a3-bda7-f8ed7a8771d5}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Client Information (saved to the client's record)" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{25522d12-366b-49bf-b477-7cfe1d551b37}" locklevel="0" colspan="1" rowspan="1" showlabel="false">
+                        <labels>
+                          <label description="Client details" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_client1" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="ahb_client" uniqueid="{2bd1918b-4166-4466-a8fd-786c4add43a4}">
+                          <parameters>
+                            <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="citizenship_other" id="{6dcfbf6e-2972-4e9f-93a1-2159c16859fc}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Citizenship - Other" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{2d97055a-167c-4f6f-956c-e3e7c565498e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="If citizenship and immigration status is Other, please specify" languagecode="1033" />
+                        </labels>
+                        <control id="cp_citizenshipstatusother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_citizenshipstatusother" disabled="false" />
+                      </cell>
+                      <cell id="{965e138b-01cc-4cf9-b664-4687e2803105}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="exit_information" id="{a7169c4c-6aa1-43dd-a418-77da46cf1f04}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Exit Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7c4ec3f8-b9a0-4f81-ac47-d6d9e8096603}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Why is the client leaving the program?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_reasonforexit" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_reasonforexit" disabled="false" />
+                      </cell>
+                      <cell id="{42718ef4-c9bb-40e0-bee4-98dec52fdb18}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Other Reason (please specify)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_reasonforexitother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_reasonforexitother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{71cefd25-3444-4582-b02e-1739aa25021c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is the client's destination?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_exitdestination" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_exitdestination" disabled="false" />
+                      </cell>
+                      <cell id="{8486bbda-c832-494b-bca6-83b2b361fa68}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Other Destination (please specify)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_exitdestinationother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_exitdestinationother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aaec1c03-b82f-4fbb-963a-6d6cfc1a8d1b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Can Exit Interview be completed by client?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_canclientcompleteexitinterview" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_canclientcompleteexitinterview" disabled="false" />
+                      </cell>
+                      <cell id="{0554fd30-7460-4869-a76e-d4d903ebd2ae}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="family_information" id="{f443ce02-9442-4f7b-8d34-9fa1917772d0}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Family Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5c444751-aea9-471d-abb4-68cd74d1903d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Has your family situation changed since the last follow-up was completed?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_familysituationchangedsincelastfollowup" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_familysituationchangedsincelastfollowup" disabled="false" />
+                      </cell>
+                      <cell id="{4539745f-97d3-4e18-89b7-c617abf9bbe3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your current family situation?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_currentfamilysituation" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_currentfamilysituation" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b86a57c6-c123-4d7c-9dbe-454d0cd3033b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Are you pregnant?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_areyoupregnant" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_areyoupregnant" disabled="false" />
+                      </cell>
+                      <cell id="{15781016-4d9a-4bae-8004-ff8de9096e08}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="How many dependents (under 18) are currently in your primary care? (Only include those also enrolled in the program)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_numberofdependentsinyourcare" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ahb_numberofdependentsinyourcare" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="employment_training" id="{4a15bdbb-e07f-40ed-8db7-3e2fb731520a}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Employment Training" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{a4775fb2-6b4c-4f02-ad4f-f892ae7c01d2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Have you completed a job training program within the past 3 months?" languagecode="1033" />
+                        </labels>
+                        <control id="cp_jobtrainingcompleted" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_jobtrainingcompleted" disabled="false" />
+                      </cell>
+                      <cell id="{d61697d3-97fa-4c7f-8bc6-cc266f3fba87}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="income" id="{ed115df4-af31-40bc-85ae-0374389b00b5}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Income - What are your current sources of monthly income (before tax)? Add one record for each source." languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{bb643f2d-1303-442c-a6ad-c1dad2745836}" locklevel="0" colspan="1" rowspan="1" showlabel="false">
+                        <labels>
+                          <label description="Client income" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_client2" classid="{F9A8A302-114E-466A-B582-6771B2AE0D92}" datafieldname="ahb_client" uniqueid="{477f9f4d-4a48-4331-a160-73df8feddafe}">
+                          <parameters>
+                            <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="discharge_planning" id="{8916fa88-7ac4-4d31-a780-f107e705c83b}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Discharge Planning" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{7d097e9a-688c-4540-8a17-406d30d03673}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What ongoing supports will be required? (Check all that apply)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_ongoingsupportsrequired" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="ahb_ongoingsupportsrequired" disabled="false" />
+                      </cell>
+                      <cell id="{26c26a5a-5952-4e82-9515-dfa57659191d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Other Supports (please specify)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_ongoingsupportsrequiredother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_ongoingsupportsrequiredother" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="client_satisfaction" id="{671b6f0d-922e-4978-9dcf-d2556ebc6cd8}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Client Satisfaction" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9f1aad20-c2a9-4a71-9280-087d2c52bc3e}" locklevel="0" colspan="1" rowspan="5" auto="false" showlabel="false">
+                        <labels>
+                          <label description="Client Satisfaction" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="client_satisfaction_grid" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>false</EnableChartPicker>
+                            <ChartGridMode>Grid</ChartGridMode>
+                            <RelationshipName>cp_housingclientsatisfaction_ExitAssessment_ahb_exitassessment</RelationshipName>
+                            <TargetEntityType>cp_housingclientsatisfaction</TargetEntityType>
+                            <ViewId>{ae077de8-1390-4e58-a5b9-d221f9f42beb}</ViewId>
+                            <ViewIds>{ae077de8-1390-4e58-a5b9-d221f9f42beb}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+                <section name="notes" id="{8339b32c-54be-4321-bc82-304ec2f7cd00}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Notes" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{257b11ba-d293-4cc0-805d-18f1360926fe}" locklevel="0" colspan="1" rowspan="5" auto="false" showlabel="false">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="cp_notes" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="cp_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{3c6370d5-06b4-4a91-b716-ff1e04bea0c4}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{a976167a-c55d-4916-85df-87f04d915b0a}" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{bfe69ed3-e36e-433e-b946-34107761f6ba}" locklevel="0">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{af58a553-9e23-4034-82ff-83a123d98b9c}" colspan="1" rowspan="1">
+              <labels>
+                <label description="Owner" languagecode="1033" />
+              </labels>
+              <control id="header_ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <DisplayConditions Order="1" FallbackForm="false">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="cp_community_housing_exit_assessment_javascript_code" libraryUniqueId="{a0986fab-8bb6-4f9f-bfa6-ea7682144cf9}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="chiExitAssessmentOnLoad" libraryName="cp_community_housing_exit_assessment_javascript_code" handlerUniqueId="{f62694c2-0a4c-4b9b-acf0-35d62d2ca7a4}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+      <controlDescriptions>
+        <controlDescription forControl="{2bd1918b-4166-4466-a8fd-786c4add43a4}">
+          <customControl id="{270BD3DB-D9AF-4782-9025-509E298DEC0A}">
+            <parameters>
+              <datafieldname>ahb_client</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;d063ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;d063ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;d063ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+        </controlDescription>
+        <controlDescription forControl="{477f9f4d-4a48-4331-a160-73df8feddafe}">
+          <customControl id="{270BD3DB-D9AF-4782-9025-509E298DEC0A}">
+            <parameters>
+              <datafieldname>ahb_client</datafieldname>
+            </parameters>
+          </customControl>
+          <customControl formFactor="0" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;0964ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="2" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;0964ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+          <customControl formFactor="1" name="MscrmControls.ModelForm.ModelFormControl">
+            <parameters>
+              <value>
+                <BindAttribute>ahb_client</BindAttribute>
+                <DefaultViewId>{A2D479C5-53E3-4C69-ADDD-802327E67A0D}</DefaultViewId>
+                <FilterRelationshipName />
+                <DependentAttributeName />
+                <DependentAttributeType />
+                <AvailableViewIds />
+                <AllowFilterOff>false</AllowFilterOff>
+                <DisableQuickFind>false</DisableQuickFind>
+                <DisableViewPicker>false</DisableViewPicker>
+              </value>
+              <QuickForms type="SingleLine.Text" static="true">&lt;QuickForms&gt;&lt;QuickFormIds&gt;&lt;QuickFormId entityname="contact"&gt;0964ec36-d7fe-f111-a2cf-7ced8da50854&lt;/QuickFormId&gt;&lt;/QuickFormIds&gt;&lt;/QuickForms&gt;</QuickForms>
+              <SaveMode type="Enum" static="true">0</SaveMode>
+              <EnableHighDensityPageHeader type="Enum" static="true">false</EnableHighDensityPageHeader>
+              <DisplayFormSelector type="Enum" static="true">false</DisplayFormSelector>
+              <AddToRecentItems type="Enum" static="true">false</AddToRecentItems>
+              <DisplayPopoutCommand type="Enum" static="true">false</DisplayPopoutCommand>
+              <DisplayNavigateBackCommand type="Enum" static="true">false</DisplayNavigateBackCommand>
+              <OverrideXrmPageByFormContext type="Enum" static="true">false</OverrideXrmPageByFormContext>
+            </parameters>
+          </customControl>
+        </controlDescription>
+      </controlDescriptions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Community Housing Exit Assessment" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Community Housing version of the Housing First Exit Assessment." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

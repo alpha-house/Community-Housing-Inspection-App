@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{d063ec36-d7fe-f111-a2cf-7ced8da50854}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="client_details" id="{bfd13fb9-1704-4396-8c92-7cd432b71df2}" IsUserDefined="0" locklevel="0" showlabel="false" expanded="true">
+          <labels>
+            <label description="Client Details" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="basic" id="{75551283-7879-4c06-90ec-c70c04020d84}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="111" labelwidth="115">
+                  <labels>
+                    <label description="Basic Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{6c989672-fb74-4ec4-8620-3fbc0ddfcbd4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Last Name" languagecode="1033" />
+                        </labels>
+                        <control id="lastname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="lastname" disabled="false" />
+                      </cell>
+                      <cell id="{2b7c2b39-9da1-4eb7-87e0-4ff95ee8de90}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="First Name" languagecode="1033" />
+                        </labels>
+                        <control id="firstname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="firstname" disabled="false" />
+                      </cell>
+                      <cell id="{53ac65fc-1e2f-49a9-8362-59b8a0f0a9e5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Middle Name" languagecode="1033" />
+                        </labels>
+                        <control id="middlename" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="middlename" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8c1f91df-ed03-4090-9c9c-640451845814}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Prefix" languagecode="1033" />
+                        </labels>
+                        <control id="salutation" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="salutation" disabled="false" />
+                      </cell>
+                      <cell id="{766e1e09-be7d-4b93-bdb7-3763b175fd29}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Suffix" languagecode="1033" />
+                        </labels>
+                        <control id="suffix" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="suffix" disabled="false" />
+                      </cell>
+                      <cell id="{d58f2b19-d46a-4eec-98cf-33288a4451ed}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Also Known As (A.K.A.) / Nickname(s)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_preferredname" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_preferredname" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{881d050f-02d7-453e-affc-ead031dd1d67}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Date of Birth" languagecode="1033" />
+                        </labels>
+                        <control id="cp_dateofbirth" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="cp_dateofbirth" disabled="false" />
+                      </cell>
+                      <cell id="{39aaa7bb-fd41-4856-b4c0-c2dc6a339554}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Age" languagecode="1033" />
+                        </labels>
+                        <control id="cp_age" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="cp_age" disabled="true" />
+                      </cell>
+                      <cell id="{32ae7ac2-7795-4f04-ab8b-987553f4fe5f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your gender?" languagecode="1033" />
+                        </labels>
+                        <control id="cp_gender" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_gender" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{170d30fa-0c7e-4e35-b7ac-366c4a051fdc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Date of Birth Unknown" languagecode="1033" />
+                        </labels>
+                        <control id="cp_dateofbirthunknown" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="cp_dateofbirthunknown" disabled="false" />
+                      </cell>
+                      <cell id="{396614f6-aa76-4a0b-9d47-aef1f2767bce}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                      <cell id="{99663bf2-315a-4403-be42-5b11c6152cf3}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="language" id="{e21ffc33-2bef-44b5-b05f-058afce37f49}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Language" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{088bb112-5939-4c97-b299-d70cedb9e50b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your primary language?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_primarylanguage" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_primarylanguage" disabled="false" />
+                      </cell>
+                      <cell id="{80c9b128-a0c9-4b2c-8a6f-949816daef8f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Other Language (please specify)" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_otherlanguage" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_otherlanguage" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="citizenship" id="{15a6e7e8-8290-4fcf-9960-2bbb658be1d9}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Citizenship &amp; Migrant Status" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{33039ff0-cfd3-4718-8a9b-13256d04f136}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your citizenship and immigration status?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_immigrationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_immigrationstatus" disabled="false" />
+                      </cell>
+                      <cell id="{4ffc9ce0-8584-4a69-a717-89cd99c893d3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your current migrant status?" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_migrationstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_migrationstatus" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="ethnicity" id="{9e188c03-53ed-4ac8-b8fe-c17ef0cdcee3}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Ethnicity" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{4a651970-d24e-4d22-b73d-27684ca90df4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="What is your ethnicity?" languagecode="1033" />
+                        </labels>
+                        <control id="cp_ethnicity" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_ethnicity" disabled="false" />
+                      </cell>
+                      <cell id="{8b068b7c-5d2c-4c13-9d01-23250dbe8f97}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Other Ethnicity (please specify)" languagecode="1033" />
+                        </labels>
+                        <control id="cp_ethnicityother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="cp_ethnicityother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d061ea2a-0dda-453f-b4d0-d366ff49f350}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="If Indigenous, which group do you belong to?" languagecode="1033" />
+                        </labels>
+                        <control id="cp_indigenousidentity" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_indigenousidentity" disabled="false" />
+                      </cell>
+                      <cell id="{acf44529-6f6a-4fb5-b7e0-e7b76bb7f349}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="health" id="{d1954a8c-6383-49a1-ab1b-8701eb7fb9f1}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Health Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{0a4cab4a-e57e-48a2-9488-001fa39a0cb0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Do you have Fetal Alcohol Spectrum Disorder (FASD)?" languagecode="1033" />
+                        </labels>
+                        <control id="ahc_fasd" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahc_fasd" disabled="false" />
+                      </cell>
+                      <cell id="{1c3f4023-2766-4ded-8ef8-05515a93816c}" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="50" FallbackForm="false">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Role Id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+      </DisplayConditions>
+      <formLibraries>
+        <Library name="cp_community_housing_exit_assessment_javascript_code" libraryUniqueId="{891af981-2bac-4043-a649-b60ca6a535c7}" />
+      </formLibraries>
+      <events>
+        <event name="onload" application="false" active="false">
+          <Handlers>
+            <Handler functionName="chiExitClientDetailsOnLoad" libraryName="cp_community_housing_exit_assessment_javascript_code" handlerUniqueId="{cbe8becf-98c2-456c-8d14-59aca86ebc56}" enabled="true" parameters="" passExecutionContext="true" />
+          </Handlers>
+        </event>
+      </events>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Community Housing Exit Client Details" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Client fields from the Community Housing exit assessment. Embedded on the exit assessment form." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

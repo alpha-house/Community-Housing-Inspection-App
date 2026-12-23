@@ -80,10 +80,13 @@
       </Addresses>
     </Publisher>
     <RootComponents>
+      <RootComponent type="1" schemaName="ahb_exitassessment" behavior="0" />
+      <RootComponent type="1" schemaName="ahb_incomesource" behavior="0" />
       <RootComponent type="1" schemaName="contact" behavior="1" />
       <RootComponent type="1" schemaName="cp_communityhousing" behavior="0" />
       <RootComponent type="1" schemaName="cp_communityhousinginspection" behavior="0" />
       <RootComponent type="1" schemaName="cp_communityservicerequest" behavior="0" />
+      <RootComponent type="1" schemaName="cp_housingclientsatisfaction" behavior="0" />
       <RootComponent type="1" schemaName="cp_housingnotificationsetting" behavior="0" />
       <RootComponent type="1" schemaName="cp_inspectionitem" behavior="0" />
       <RootComponent type="1" schemaName="cp_servicerequestapprover" behavior="0" />
@@ -103,6 +106,7 @@
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage2" behavior="0" />
       <RootComponent type="431" schemaName="cp_communityservicerequest cp_photoofdamage3" behavior="0" />
       <RootComponent type="432" schemaName="cp_communityservicerequest" behavior="0" />
+      <RootComponent type="61" schemaName="cp_community_housing_exit_assessment_javascript_code" behavior="0" />
       <RootComponent type="61" schemaName="cp_community_housing_inspection_javascript_code" behavior="0" />
       <RootComponent type="61" schemaName="cp_icon_community_housing" behavior="0" />
       <RootComponent type="61" schemaName="cp_icon_housing_inspection" behavior="0" />
@@ -116,8 +120,10 @@
       <RootComponent type="80" schemaName="cp_CommunityHousingInspection" behavior="0" />
       <RootComponent type="9" schemaName="cp_areachi" behavior="0" />
       <RootComponent type="9" schemaName="cp_condition" behavior="0" />
+      <RootComponent type="9" schemaName="cp_detoxgenderchoice" behavior="0" />
       <RootComponent type="9" schemaName="cp_engagementstatus" behavior="0" />
       <RootComponent type="9" schemaName="cp_itemchi" behavior="0" />
+      <RootComponent type="9" schemaName="cp_jobtrainingcompletion" behavior="0" />
       <RootComponent type="9" schemaName="cp_paymentmethod" behavior="0" />
       <RootComponent type="9" schemaName="cp_pod" behavior="0" />
       <RootComponent type="9" schemaName="cp_relationshipcategory" behavior="0" />
@@ -134,6 +140,14 @@
       <MissingDependency>
         <Required type="1" schemaName="ahb_ahhelp" displayName="App Support Ticket" solution="Active" />
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="ahb_intake" displayName="Intake" solution="Active" />
+        <Dependent type="26" schemaName="Open after exit" displayName="Open after exit" parentSchemaName="ahb_incomesource" parentDisplayName="Income Source" id="{2cd63658-1ba0-f111-aaad-70a8a50e7321}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="1" schemaName="ahb_intake" displayName="Intake" solution="Active" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="1" schemaName="ahb_notificationrecipient" displayName="Notification Setting" solution="Active" />
@@ -160,6 +174,10 @@
         <Dependent type="1" schemaName="systemuser" displayName="SystemUser" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="10" schemaName="ahb_intake_Client_contact" displayName="ahb_intake_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="10" schemaName="cp_cp_emergencycontact_CP_Client_contact" displayName="cp_cp_emergencycontact_CP_Client_contact" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
@@ -172,12 +190,84 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="ahb_client" displayName="Client" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="10" schemaName="ahb_exitassessment_MoveIn_ahb_intake" displayName="ahb_exitassessment_MoveIn_ahb_intake" parentSchemaName="ahb_intake" parentDisplayName="Intake" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_client" displayName="Client" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="10" schemaName="ahb_intake_ahb_incomesource" displayName="ahb_intake_ahb_incomesource" parentSchemaName="ahb_intake" parentDisplayName="Intake" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_client" displayName="Client" parentSchemaName="ahb_quarterlyreport" parentDisplayName="Quarterly Report" solution="Active" />
+        <Dependent type="10" schemaName="ahb_quarterlyreport_ahb_incomesource" displayName="ahb_quarterlyreport_ahb_incomesource" parentSchemaName="ahb_quarterlyreport" parentDisplayName="Quarterly Report" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_client" displayName="Client" parentSchemaName="ahb_referral" parentDisplayName="Referral" solution="Active" />
+        <Dependent type="10" schemaName="ahb_referral_ahb_incomesource" displayName="ahb_referral_ahb_incomesource" parentSchemaName="ahb_referral" parentDisplayName="Referral" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_immigrationstatus" displayName="Status in Canada" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_intakeid" displayName="Intake" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="26" schemaName="Open after exit" displayName="Open after exit" parentSchemaName="ahb_incomesource" parentDisplayName="Income Source" id="{2cd63658-1ba0-f111-aaad-70a8a50e7321}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_migrationstatus" displayName="Migration Status" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_name" displayName="Intake" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="10" schemaName="ahb_exitassessment_MoveIn_ahb_intake" displayName="ahb_exitassessment_MoveIn_ahb_intake" parentSchemaName="ahb_intake" parentDisplayName="Intake" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_name" displayName="Intake" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="10" schemaName="ahb_intake_ahb_incomesource" displayName="ahb_intake_ahb_incomesource" parentSchemaName="ahb_intake" parentDisplayName="Intake" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_name" displayName="Referral" parentSchemaName="ahb_referral" parentDisplayName="Referral" solution="Active" />
+        <Dependent type="10" schemaName="ahb_referral_ahb_incomesource" displayName="ahb_referral_ahb_incomesource" parentSchemaName="ahb_referral" parentDisplayName="Referral" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_otherlanguage" displayName="Other Language" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_preferredname" displayName="Preferred Name" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="ahb_preferredname" displayName="Preferred Name" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="2" schemaName="ahb_primarylanguage" displayName="Primary Language" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_quarterlyreport" displayName="Quarterly Report" parentSchemaName="ahb_quarterlyreport" parentDisplayName="Quarterly Report" solution="Active" />
+        <Dependent type="10" schemaName="ahb_quarterlyreport_ahb_incomesource" displayName="ahb_quarterlyreport_ahb_incomesource" parentSchemaName="ahb_quarterlyreport" parentDisplayName="Quarterly Report" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_referral" displayName="Referral" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="10" schemaName="ahb_intake_ahb_incomesource" displayName="ahb_intake_ahb_incomesource" parentSchemaName="ahb_intake" parentDisplayName="Intake" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahb_referral" displayName="Referral" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" />
+        <Dependent type="26" schemaName="Open after exit" displayName="Open after exit" parentSchemaName="ahb_incomesource" parentDisplayName="Income Source" id="{2cd63658-1ba0-f111-aaad-70a8a50e7321}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="ahc_fasd" displayName="Do You Have Fetal Alcohol Spectrum Disorder (FASD)" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="2" schemaName="cp_age" displayName="Age" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="26" schemaName="Participant" displayName="Participant" parentSchemaName="contact" parentDisplayName="Client" id="{ecd7f58d-0df1-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_age" displayName="Age" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_ahcnumber" displayName="PHN Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -209,7 +299,15 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_dateofbirth" displayName="Date of Birth" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirth" displayName="Date of Birth" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_dateofbirthunknown" displayName="Date of Birth Unknown" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_dateofbirthunknown" displayName="Date of Birth Unknown" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -233,7 +331,15 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_ethnicity" displayName="Ethnicity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ethnicity" displayName="Ethnicity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_ethnicityother" displayName="Ethnicity Other" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_firstcontactdate" displayName="First Contact Date" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -257,6 +363,10 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_gender" displayName="Gender" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_gender" displayName="Gender" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
@@ -270,6 +380,10 @@
       <MissingDependency>
         <Required type="2" schemaName="cp_incomesupportnumber" displayName="Income File Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_indigenousidentity" displayName="Indigenous Identity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_indigenousidentity" displayName="Indigenous Identity" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
@@ -294,6 +408,10 @@
       <MissingDependency>
         <Required type="2" schemaName="cp_mrpnumber" displayName="MRP Number" parentSchemaName="contact" parentDisplayName="Client" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
+        <Dependent type="10" schemaName="cp_ahb_exitassessment_CaseWorkerName_cp_staff" displayName="cp_ahb_exitassessment_CaseWorkerName_cp_staff" parentSchemaName="cp_staff" parentDisplayName="Staff" />
       </MissingDependency>
       <MissingDependency>
         <Required type="2" schemaName="cp_name" displayName="Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" />
@@ -365,11 +483,47 @@
       </MissingDependency>
       <MissingDependency>
         <Required type="20" displayName="Housing Inspections" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Dependent type="60" displayName="Community Housing Exit Client Income" parentDisplayName="Client" id="{0964ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Dependent type="60" displayName="Community Housing Exit Assessment" parentDisplayName="Exit Assessment" id="{b6c7325e-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a01}" />
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
         <Required type="20" displayName="Housing Inspections - Read" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+        <Dependent type="60" displayName="Community Housing Exit Client Income" parentDisplayName="Client" id="{0964ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections - Read" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+        <Dependent type="60" displayName="Community Housing Exit Assessment" parentDisplayName="Exit Assessment" id="{b6c7325e-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections - Read" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
+        <Dependent type="60" displayName="Community Housing Exit Client Details" parentDisplayName="Client" id="{d063ec36-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="20" displayName="Housing Inspections - Read" solution="Active" id="{c4a1e0d2-6b1f-4f5e-9a70-3d2c8b7e1a02}" />
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="12 Month Follow-Up Due" displayName="12 Month Follow-Up Due" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{5286919d-8d40-f011-877a-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Boreal Clients" displayName="Active Boreal Clients" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{7eca9a04-dc46-f011-8779-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Active Intakes" displayName="Active Intakes" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{51eaa1c1-15ba-409d-b9e8-1d1e924b6099}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="Active Pattern of Use" displayName="Active Pattern of Use" parentSchemaName="cp_patternofuse" parentDisplayName="Pattern of Use" solution="Active" id="{757922d6-32ca-4de8-9a35-7c79f614d44f}" />
@@ -384,16 +538,64 @@
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="All Boreal Clients" displayName="All Boreal Clients" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{e9ba57a9-8383-f011-b4cc-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="26" schemaName="All Emergency Contacts" displayName="All Emergency Contacts" parentSchemaName="cp_cp_emergencycontact" parentDisplayName="Emergency Contact" solution="Active" id="{8b4fcbe7-7c34-4e0a-8cb1-a9bc1cc33887}" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="All Intakes" displayName="All Intakes" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{6a9d7015-c681-f011-b4cc-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="All Staff" displayName="All Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{27d918fd-9efb-f011-8407-000d3ae9a57c}" />
         <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="26" schemaName="All-Boreal-Clients" displayName="All-Boreal-Clients" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{8d0b4bff-2c79-f011-b4cc-002248afc7f3}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Boreal Building Clients" displayName="Boreal Building Clients" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{69d698dd-2858-f011-877a-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Boreal Scattered Site Clients" displayName="Boreal Scattered Site Clients" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{89366152-2958-f011-877b-002248afc7f3}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Client Summary" displayName="Client Summary" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{df55041f-8b32-f011-8c4d-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Exited Client Intakes" displayName="Exited Client Intakes" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{4cd4fe31-333b-43e9-bf66-eed6fdb528fd}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="26" schemaName="Inactive Staff" displayName="Inactive Staff" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{6f98db6e-74ec-402f-8cc1-d00bbd8b1bc7}" />
         <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Intake Lookup View" displayName="Intake Lookup View" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{a2f9e60e-59eb-4f85-bc09-1461e0fbccab}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Intakes for lookup - newest first" displayName="Intakes for lookup - newest first" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{46df9f24-ffbd-f111-a05b-7ced8da50854}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Pending Intakes" displayName="Pending Intakes" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{67fb01af-da46-f011-8779-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Quarterly Report Due" displayName="Quarterly Report Due" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{0b25e6b1-f042-f011-8779-000d3af31ea9}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="26" schemaName="Quarterly Report Schedule" displayName="Quarterly Report Schedule" parentSchemaName="ahb_intake" parentDisplayName="Intake" solution="Active" id="{868f7462-51bc-f111-aaaf-7ced8da50854}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
       </MissingDependency>
       <MissingDependency>
         <Required type="26" schemaName="Staff Lookup View" displayName="Staff Lookup View" parentSchemaName="cp_staff" parentDisplayName="Staff" solution="Active" id="{572521c4-2d79-477b-9f34-e601b159ff86}" />
@@ -408,8 +610,28 @@
         <Dependent type="80" schemaName="cp_CommunityHousingInspection" displayName="Community Housing Inspection" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="60" displayName="Information" parentDisplayName="Intake" solution="Active" id="{5d789f13-d7b3-43d0-8264-d44ac8f5d8e4}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="60" displayName="Quick View - Income" parentDisplayName="Client" solution="Active" id="{9abcf50f-6ca2-f111-aaad-70a8a50e7321}" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="ahb_agreement_rating" displayName="ahb_agreement_rating" solution="Active" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="ahb_boreal_javascript_functions" displayName="ahb_boreal_javascript_functions" solution="Active" />
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="61" schemaName="ahb_foip_notification" displayName="ahb_foip_notification" solution="Active" />
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="61" schemaName="ahb_icon_exit_assessments" displayName="ahb_icon_exit_assessments" solution="Active" />
+        <Dependent type="1" schemaName="ahb_exitassessment" displayName="Exit Assessment" />
       </MissingDependency>
       <MissingDependency>
         <Required type="61" schemaName="ahb_icon_staff" displayName="ahb_icon_staff" solution="Active" />
@@ -463,6 +685,12 @@
         <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
           <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
         </Required>
+        <Dependent type="60" displayName="Information" parentDisplayName="Income Source" id="{96010579-95de-4d9e-aaca-d4881eac51fc}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.FieldControls.ToggleControl" displayName="MscrmControls.FieldControls.ToggleControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
+        </Required>
         <Dependent type="60" displayName="Participant" parentDisplayName="Client" id="{db4217a3-fcf0-f111-a5ed-7c1e5253ff0a}" />
       </MissingDependency>
       <MissingDependency>
@@ -478,14 +706,102 @@
         <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
+        </Required>
+        <Dependent type="60" displayName="Information" parentDisplayName="Exit Assessment" id="{a5d67588-a895-4d6a-8be4-3cb925004aed}" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="66" schemaName="MscrmControls.ModelForm.ModelFormControl" displayName="MscrmControls.ModelForm.ModelFormControl" solution="BaseCustomControlsCore (9.0.2612.2003)">
+          <package appName="Base Custom Controls" version="9.0.2612.2003">BaseCustomControlsCore (9.0.2612.2003)</package>
+        </Required>
+        <Dependent type="60" displayName="Community Housing Exit Assessment" parentDisplayName="Exit Assessment" id="{b6c7325e-d7fe-f111-a2cf-7ced8da50854}" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="66" schemaName="MscrmControls.Signature.SignatureControl" displayName="MscrmControls.Signature.SignatureControl" solution="CustomControlsCore (9.2.26122.00131)">
           <package appName="Custom Controls Package" version="9.2.26122.00131">CustomControlsCore (9.2.26122.00131)</package>
         </Required>
         <Dependent type="60" displayName="Inspection" parentDisplayName="Housing Inspection" id="{7e80f607-8713-4dc7-9b01-6d13f25e251f}" />
       </MissingDependency>
       <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="ahb_housingprovidedwasappropriate" displayName="Housing Provided Was Appropriate" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="ahb_providedassistancegovernmentservices" displayName="Provided Assistance Government Services" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="ahb_supportservicesireceivedmetmyneeds" displayName="Support Services I Received Met My Needs" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="cp_connectedwithgovernmentservices" displayName="Connected With Government Services" parentSchemaName="cp_housingclientsatisfaction" parentDisplayName="Housing Client Satisfaction" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="cp_housingmetmyneeds" displayName="Housing Met My Needs" parentSchemaName="cp_housingclientsatisfaction" parentDisplayName="Housing Client Satisfaction" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_agreementrating" displayName="Agreement Rating" solution="Active" />
+        <Dependent type="2" schemaName="cp_supportservicesmetmyneeds" displayName="Support Services Met My Needs" parentSchemaName="cp_housingclientsatisfaction" parentDisplayName="Housing Client Satisfaction" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_applist" displayName="Programs" solution="Active" />
+        <Dependent type="2" schemaName="cp_programname" displayName="Program Name" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_destination" displayName="Destination" solution="Active" />
+        <Dependent type="2" schemaName="ahb_exitdestination" displayName="Exit Destination" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_familysituation" displayName="Family Situation" solution="Active" />
+        <Dependent type="2" schemaName="ahb_currentfamilysituation" displayName="Current Family Situation" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_incomereviewstatus" displayName="Income Review Status" solution="Active" />
+        <Dependent type="2" schemaName="ahb_incomereviewed" displayName="Income reviewed" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_ongoingsupportsrequired" displayName="Ongoing Supports Required" solution="Active" />
+        <Dependent type="2" schemaName="ahb_ongoingsupportsrequired" displayName="Ongoing Supports Required" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_reasonforexit" displayName="Reason For Exit" solution="Active" />
+        <Dependent type="2" schemaName="ahb_reasonforexit" displayName="Reason For Exit" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_satisfactionrating" displayName="Satisfaction Rating" solution="Active" />
+        <Dependent type="2" schemaName="ahb_satisfactionwiththeprogram" displayName="Satisfaction With The Program" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_satisfactionrating" displayName="Satisfaction Rating" solution="Active" />
+        <Dependent type="2" schemaName="cp_overallsatisfaction" displayName="Overall Satisfaction" parentSchemaName="cp_housingclientsatisfaction" parentDisplayName="Housing Client Satisfaction" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="ahb_sourcesofincome" displayName="Sources Of Income (Monthly Before Tax)" solution="Active" />
+        <Dependent type="2" schemaName="ahb_sourceofincome" displayName="Source of Income" parentSchemaName="ahb_incomesource" parentDisplayName="Income Source" />
+      </MissingDependency>
+      <MissingDependency>
         <Required type="9" schemaName="cp_irapprovalstatus" displayName="IR Approval Status" solution="Active" />
         <Dependent type="2" schemaName="cp_srapprovalstatus" displayName="SR Approval Status" parentSchemaName="cp_communityservicerequest" parentDisplayName="Community Service Request" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="cp_yes_no_nachoice" displayName="yes_no_declined_to_answer choice" solution="Active" />
+        <Dependent type="2" schemaName="ahb_areyoupregnant" displayName="Are You Pregnant" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="cp_yes_no_nachoice" displayName="yes_no_declined_to_answer choice" solution="Active" />
+        <Dependent type="2" schemaName="ahb_completedjobtrainingprograminpast3months" displayName="Completed Job Training Program In Past 3 Months" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="cp_yes_no_nachoice" displayName="yes_no_declined_to_answer choice" solution="Active" />
+        <Dependent type="2" schemaName="ahb_familysituationchangedsincelastfollowup" displayName="Family Situation Changed Since Last Follow-up" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
+      </MissingDependency>
+      <MissingDependency>
+        <Required type="9" schemaName="cp_yesno" displayName="Yes/No" solution="Active" />
+        <Dependent type="2" schemaName="ahb_canclientcompleteexitinterview" displayName="Can Client Complete Exit Interview" parentSchemaName="ahb_exitassessment" parentDisplayName="Exit Assessment" />
       </MissingDependency>
       <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">

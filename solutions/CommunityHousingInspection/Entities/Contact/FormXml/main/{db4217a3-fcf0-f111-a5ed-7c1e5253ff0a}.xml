@@ -304,6 +304,38 @@
                     </row>
                   </rows>
                 </section>
+                <section name="income" id="87f78e40-0459-43e7-b4c3-4acbcc32344c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Income" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{3b969e44-702b-4b8f-9bc6-bc27692ebd2d}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Income" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="income" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>ahb_contact_ahb_incomesource</RelationshipName>
+                            <TargetEntityType>ahb_incomesource</TargetEntityType>
+                            <ViewId>{26D63658-1BA0-F111-AAAD-70A8A50E7321}</ViewId>
+                            <ViewIds>{26D63658-1BA0-F111-AAAD-70A8A50E7321}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
                 <section name="SUMMARY_TAB_section_6" id="bd2ab267-bb11-4548-82fe-9d4efa7e54fc" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115" labelid="{c8633a0b-fae3-40f5-a931-6a31a6f65b29}">
                   <labels>
                     <label description="Emergency Contacts" languagecode="1033" />

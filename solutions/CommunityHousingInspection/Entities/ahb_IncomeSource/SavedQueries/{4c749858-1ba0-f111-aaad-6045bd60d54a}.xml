@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{4c749858-1ba0-f111-aaad-6045bd60d54a}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ahb_name" select="1" icon="1" preview="1">
+        <row name="result" id="ahb_incomesourceid">
+          <cell name="ahb_client" width="150" />
+          <cell name="ahb_sourceofincome" width="240" />
+          <cell name="ahb_reportedamount" width="110" />
+          <cell name="ahb_frequency" width="110" />
+          <cell name="ahb_startdate" width="100" />
+          <cell name="ahb_enddate" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="ahb_incomesource">
+          <attribute name="ahb_client" />
+          <attribute name="ahb_sourceofincome" />
+          <attribute name="ahb_reportedamount" />
+          <attribute name="ahb_frequency" />
+          <attribute name="ahb_startdate" />
+          <attribute name="ahb_enddate" />
+          <attribute name="ahb_incomesourceid" />
+          <filter type="and">
+            <condition attribute="ahb_startdateestimated" operator="eq" value="1" />
+          </filter>
+          <order attribute="ahb_startdate" descending="true" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.190</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Estimated start dates" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Rows whose start date was inferred rather than collected - migration clean-up worklist." languagecode="1033" />
+    </Descriptions>
+  </savedquery>
+</savedqueries>

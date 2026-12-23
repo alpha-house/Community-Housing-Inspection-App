@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{616a1978-2a40-4c79-87d6-f17350573c47}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab name="general" id="{b55dacb2-cd25-466a-a09e-5f54b7a322f2}" IsUserDefined="0" locklevel="0" showlabel="true" expanded="true">
+          <labels>
+            <label description="Client Satisfaction" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="details" id="{21b9da5e-b396-4e73-8ff0-cb421b621682}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="11" labelwidth="115">
+                  <labels>
+                    <label description="Details" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{503bed31-fbbd-4c39-ba77-8eab98ae05de}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="cp_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_client" disabled="false" />
+                      </cell>
+                      <cell id="{9c72a125-c88e-4e3c-9631-0ade66ce395c}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Exit Assessment" languagecode="1033" />
+                        </labels>
+                        <control id="cp_exitassessment" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cp_exitassessment" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="satisfaction" id="{e85917a8-34e8-4ecc-8db3-12dbbe6824a6}" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Top" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Client Satisfaction" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{44c6ebfe-dc36-4eb9-84c3-7775b2eae484}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Overall, how satisfied are you with the program?" languagecode="1033" />
+                        </labels>
+                        <control id="cp_overallsatisfaction" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_overallsatisfaction" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8dd4c27e-22b2-4388-82be-4c960f8afba2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="The housing provided to me through the program was appropriate and met my personal needs" languagecode="1033" />
+                        </labels>
+                        <control id="cp_housingmetmyneeds" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_housingmetmyneeds" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{636c0103-96d1-4b61-af2a-2cfe895e4f4f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="The support services I received from my case worker were appropriate and met my personal needs to remain housed" languagecode="1033" />
+                        </labels>
+                        <control id="cp_supportservicesmetmyneeds" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_supportservicesmetmyneeds" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{151f7eb9-9ca9-49a1-9637-09eb0997ebf5}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Through the program, I was provided with assistance to connect with the government services that I required" languagecode="1033" />
+                        </labels>
+                        <control id="cp_connectedwithgovernmentservices" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="cp_connectedwithgovernmentservices" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Housing Client Satisfaction" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{4d771ad6-a4e3-4bc1-934e-38981e2c92b9}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ahb_exitassessment" select="1" icon="1" preview="1">
+        <row name="result" id="ahb_exitassessmentid">
+          <cell name="ahb_exitassessment" width="145" />
+          <cell name="ahb_client" width="100" />
+          <cell name="ahb_programexitdate" width="145" />
+          <cell name="ahb_reasonforexit" width="131" />
+          <cell name="ahb_exitdestination" width="132" />
+          <cell name="ahb_ongoingsupportsrequired" width="198" />
+          <cell name="ahb_satisfactionwiththeprogram" width="215" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ahb_exitassessment">
+          <attribute name="ahb_exitassessmentid" />
+          <attribute name="ahb_exitassessment" />
+          <order attribute="ahb_exitassessment" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ahb_programexitdate" />
+          <attribute name="ahb_reasonforexit" />
+          <attribute name="ahb_exitdestination" />
+          <attribute name="ahb_client" />
+          <attribute name="ahb_satisfactionwiththeprogram" />
+          <attribute name="ahb_ongoingsupportsrequired" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Active Exit Assessments" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

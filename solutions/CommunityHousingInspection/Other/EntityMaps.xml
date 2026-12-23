@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityMaps xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityMap>
+    <EntitySource>ahb_exitassessment</EntitySource>
+    <EntityTarget>ahb_incomesource</EntityTarget>
+    <AttributeMaps>
+      <AttributeMap>
+        <AttributeSource>ahb_client</AttributeSource>
+        <AttributeTarget>ahb_client</AttributeTarget>
+      </AttributeMap>
+    </AttributeMaps>
+  </EntityMap>
+  <EntityMap>
+    <EntitySource>ahb_exitassessment</EntitySource>
+    <EntityTarget>cp_housingclientsatisfaction</EntityTarget>
+    <AttributeMaps>
+      <AttributeMap>
+        <AttributeSource>ahb_client</AttributeSource>
+        <AttributeTarget>cp_client</AttributeTarget>
+      </AttributeMap>
+    </AttributeMaps>
+  </EntityMap>
+</EntityMaps>

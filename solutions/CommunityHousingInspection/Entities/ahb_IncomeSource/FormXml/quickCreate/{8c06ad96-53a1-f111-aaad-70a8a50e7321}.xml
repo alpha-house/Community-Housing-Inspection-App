@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{8c06ad96-53a1-f111-aaad-70a8a50e7321}</formid>
+    <IntroducedVersion>1.0.0.190</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{eb42a2c9-af3f-4667-aaf5-a95f049e772b}" showlabel="false" name="New Tab" labelid="{f4c9e10f-7e52-483d-bac0-8571a8fea88b}">
+          <labels>
+            <label description="New Tab" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="34%">
+              <sections>
+                <section showlabel="false" columns="1" showbar="false" IsUserDefined="false" labelwidth="130" id="{48d7ba89-e18e-476c-a4dd-6aa674e2bc39}" name="tab_1_column_1_section_1" labelid="{1ebc7f6a-f0c4-463a-b8c9-843b4f95568a}">
+                  <labels>
+                    <label description="Income Source Information" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9e7e019a-8be7-4666-b881-4595ccf36f99}" locklevel="0" colspan="1" rowspan="1" labelid="{5d191b1a-db00-465b-aae8-fb742787b0d0}">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ahb_client" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c34a69a4-9ffe-4520-831f-920a3fb47f0a}" locklevel="0" colspan="1" rowspan="1" labelid="{fd9f8523-55ac-4258-ac42-8b0197392b5a}">
+                        <labels>
+                          <label description="Source of Income" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_sourceofincome" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_sourceofincome" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{2cc5754f-9da0-4143-af86-2d3de7129f37}" locklevel="0" colspan="1" rowspan="1" labelid="{7d2778c2-2e7d-449d-8d5e-eb745f49970c}">
+                        <labels>
+                          <label description="Source - other" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_sourceother" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_sourceother" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d50e4dd7-56ee-4ef1-b9f4-d62558c042ce}" locklevel="0" colspan="1" rowspan="1" labelid="{985551b6-4073-4241-9b42-80a522123058}">
+                        <labels>
+                          <label description="Reported Amount" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_reportedamount" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ahb_reportedamount" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{665b6ef4-6f2b-4592-9e8c-5b2fea51d4e9}" locklevel="0" colspan="1" rowspan="1" labelid="{83e3a024-419c-4800-9c88-f5a0306b07fd}">
+                        <labels>
+                          <label description="Frequency" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_frequency" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ahb_frequency" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{85267fea-3f43-45be-a062-d5573d3faae6}" labelid="{180d580e-cffe-42d3-9b27-dc0f2d3c572b}">
+                        <labels>
+                          <label description="Start Date" languagecode="1033" />
+                        </labels>
+                        <control id="ahb_startdate" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ahb_startdate" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{3e1be711-d02e-4d86-a4dc-1f68f793b73a}" name="tab_1_column_2_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{8b561af7-54af-4c8d-becc-29df27157b6b}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{1c20e22f-a88e-4717-939a-6dac699dc3e0}" labelid="{38a525f3-8d6b-4d22-9d64-be4b8417f449}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+            <column width="33%">
+              <sections>
+                <section id="{b68bdbb7-27b4-44b1-b486-1879a5c6d1e2}" name="tab_1_column_3_section_1" columns="1" showlabel="false" showbar="false" IsUserDefined="0" labelwidth="130" labelid="{9080248a-bec1-4176-8f4a-b4ee8f49c3d6}">
+                  <labels>
+                    <label description="New Section" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9d89d815-be36-44f3-886a-be2fcb727e99}" labelid="{628c5f1c-a2d4-4b9b-a31e-b80485fbebd5}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Role Id="{627090ff-40a3-4053-8790-584edc5be201}" />
+        <Role Id="{119f245c-3cc8-4b62-b31c-d1a046ced15d}" />
+        <Role Id="{9797e917-12d5-480a-8553-1d367337039f}" />
+        <Role Id="{65b583c0-bdde-6355-728a-3efc4bab70c7}" />
+        <Role Id="{584c22a6-f7ff-4775-a000-c0c185dd8639}" />
+        <Role Id="{57f12fb3-afc3-4e52-b9c2-fc6842abb82a}" />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Income Sources Quick Create" languagecode="1033" />
+    </LocalizedNames>
+  </systemform>
+</forms>
