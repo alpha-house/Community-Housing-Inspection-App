@@ -2,51 +2,55 @@
   "properties": {
     "connectionReferences": {
       "shared_commondataserviceforapps": {
-        "api": {
-          "name": "shared_commondataserviceforapps"
-        },
+        "runtimeSource": "embedded",
         "connection": {
           "connectionReferenceLogicalName": "ahb_sharedcommondataserviceforapps_c4d89"
         },
-        "runtimeSource": "embedded"
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
       }
     },
     "definition": {
       "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
       "contentVersion": "1.0.0.0",
       "parameters": {
-        "$authentication": {
-          "defaultValue": {},
-          "type": "SecureObject"
-        },
         "$connections": {
           "defaultValue": {},
           "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
         }
       },
       "triggers": {
         "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "93cb7397-e61e-4b47-94d6-58944dbedb1d"
+          },
           "type": "OpenApiConnectionWebhook",
           "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
             "parameters": {
               "subscriptionRequest/message": 4,
               "subscriptionRequest/entityname": "cp_communityservicerequest",
               "subscriptionRequest/scope": 4,
               "subscriptionRequest/filteringattributes": "cp_participant,cp_participantaddress"
-            },
-            "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "operationId": "SubscribeWebhookTrigger",
-              "connectionName": "shared_commondataserviceforapps"
             }
-          },
-          "metadata": {
-            "operationMetadataId": "93cb7397-e61e-4b47-94d6-58944dbedb1d"
           }
         }
       },
       "actions": {
         "Initialize_Participant_Name": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "2f6338e4-dc2d-48e8-82f6-2a2d4cde8285"
+          },
           "type": "InitializeVariable",
           "inputs": {
             "variables": [
@@ -56,11 +60,50 @@
                 "value": ""
               }
             ]
-          },
-          "runAfter": {}
+          }
         },
         "Condition_participant_is_set": {
-          "type": "If",
+          "actions": {
+            "Get_participant": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "119b0d7b-3e3d-401b-be97-c64df09bac72"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "contacts",
+                  "recordId": "@triggerOutputs()?['body/_cp_participant_value']",
+                  "$select": "fullname,cp_unitnumber,address1_line1,address1_line2,address1_city,address1_stateorprovince,address1_country,address1_postalcode"
+                }
+              }
+            },
+            "Set_Participant_Name": {
+              "runAfter": {
+                "Get_participant": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "967a5f48-a076-4c88-89b8-1feceb938f97"
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "ParticipantName",
+                "value": "@{outputs('Get_participant')?['body/fullname']}"
+              }
+            }
+          },
+          "runAfter": {
+            "Initialize_Participant_Name": [
+              "Succeeded"
+            ]
+          },
           "expression": {
             "not": {
               "equals": [
@@ -69,76 +112,61 @@
               ]
             }
           },
-          "actions": {
-            "Get_participant": {
-              "type": "OpenApiConnection",
-              "inputs": {
-                "parameters": {
-                  "entityName": "contacts",
-                  "recordId": "@triggerOutputs()?['body/_cp_participant_value']",
-                  "$select": "fullname"
-                },
-                "host": {
-                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-                  "operationId": "GetItem",
-                  "connectionName": "shared_commondataserviceforapps"
-                }
-              }
-            },
-            "Set_Participant_Name": {
-              "type": "SetVariable",
-              "inputs": {
-                "name": "ParticipantName",
-                "value": "@{outputs('Get_participant')?['body/fullname']}"
-              },
-              "runAfter": {
-                "Get_participant": [
-                  "Succeeded"
-                ]
-              }
-            }
+          "metadata": {
+            "operationMetadataId": "71e81bbd-46ec-4f96-9024-274917c1b31c"
           },
-          "else": {
-            "actions": {}
-          },
-          "runAfter": {
-            "Initialize_Participant_Name": [
-              "Succeeded"
-            ]
-          }
+          "type": "If"
         },
-        "Compose_Name": {
-          "type": "Compose",
-          "inputs": "@{variables('ParticipantName')} - @{replace(replace(coalesce(triggerOutputs()?['body/cp_participantaddress'], ''), decodeUriComponent('%0D%0A'), ', '), decodeUriComponent('%0A'), ', ')} - @{convertFromUtc(triggerOutputs()?['body/createdon'], 'Mountain Standard Time', 'yyyy-MM-dd h:mm tt')}",
+        "Client_address_parts": {
           "runAfter": {
             "Condition_participant_is_set": [
               "Succeeded"
             ]
+          },
+          "type": "Query",
+          "inputs": {
+            "from": "@createArray(trim(coalesce(outputs('Get_participant')?['body/cp_unitnumber'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line1'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line2'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_city'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_stateorprovince'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_country'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_postalcode'], '')))",
+            "where": "@not(empty(item()))"
           }
         },
-        "Update_a_row": {
-          "type": "OpenApiConnection",
-          "inputs": {
-            "parameters": {
-              "entityName": "cp_communityservicerequests",
-              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
-              "item/cp_communityservicerequestname": "@{substring(outputs('Compose_Name'), 0, min(length(outputs('Compose_Name')), 850))}"
-            },
-            "host": {
-              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
-              "operationId": "UpdateOnlyRecord",
-              "connectionName": "shared_commondataserviceforapps"
-            }
+        "Compose_Name": {
+          "runAfter": {
+            "Client_address_parts": [
+              "Succeeded"
+            ]
           },
+          "metadata": {
+            "operationMetadataId": "507a19a2-7f8b-4c1c-a006-9bfdaeac22c6"
+          },
+          "type": "Compose",
+          "inputs": "@{variables('ParticipantName')} - @{join(body('Client_address_parts'), ', ')} - @{convertFromUtc(triggerOutputs()?['body/createdon'], 'Mountain Standard Time', 'yyyy-MM-dd h:mm tt')}"
+        },
+        "Update_a_row": {
           "runAfter": {
             "Compose_Name": [
               "Succeeded"
             ]
+          },
+          "metadata": {
+            "operationMetadataId": "bf8453c2-de3f-491d-9d1a-f38690184937"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "UpdateOnlyRecord",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "cp_communityservicerequests",
+              "recordId": "@triggerOutputs()?['body/cp_communityservicerequestid']",
+              "item/cp_communityservicerequestname": "@{substring(outputs('Compose_Name'), 0, min(length(outputs('Compose_Name')), 850))}"
+            }
           }
         }
       }
     },
-    "templateName": null
+    "templateName": ""
   },
   "schemaVersion": "1.0.0.0"
 }

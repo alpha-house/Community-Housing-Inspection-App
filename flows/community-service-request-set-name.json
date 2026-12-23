@@ -76,7 +76,7 @@
                 "parameters": {
                   "entityName": "contacts",
                   "recordId": "@triggerOutputs()?['body/_cp_participant_value']",
-                  "$select": "fullname"
+                  "$select": "fullname,cp_unitnumber,address1_line1,address1_line2,address1_city,address1_stateorprovince,address1_country,address1_postalcode"
                 },
                 "host": {
                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
@@ -107,11 +107,23 @@
             ]
           }
         },
-        "Compose_Name": {
-          "type": "Compose",
-          "inputs": "@{variables('ParticipantName')} - @{replace(replace(coalesce(triggerOutputs()?['body/cp_participantaddress'], ''), decodeUriComponent('%0D%0A'), ', '), decodeUriComponent('%0A'), ', ')} - @{convertFromUtc(triggerOutputs()?['body/createdon'], 'Mountain Standard Time', 'yyyy-MM-dd h:mm tt')}",
+        "Client_address_parts": {
+          "type": "Query",
+          "inputs": {
+            "from": "@createArray(trim(coalesce(outputs('Get_participant')?['body/cp_unitnumber'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line1'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_line2'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_city'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_stateorprovince'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_country'], '')), trim(coalesce(outputs('Get_participant')?['body/address1_postalcode'], '')))",
+            "where": "@not(empty(item()))"
+          },
           "runAfter": {
             "Condition_participant_is_set": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Compose_Name": {
+          "type": "Compose",
+          "inputs": "@{variables('ParticipantName')} - @{join(body('Client_address_parts'), ', ')} - @{convertFromUtc(triggerOutputs()?['body/createdon'], 'Mountain Standard Time', 'yyyy-MM-dd h:mm tt')}",
+          "runAfter": {
+            "Client_address_parts": [
               "Succeeded"
             ]
           }
