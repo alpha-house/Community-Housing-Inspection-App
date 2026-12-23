@@ -64,7 +64,8 @@ from the live Sandbox solution (version 1.0.2.0).
 7. **Approved notification email** — when a request is approved, the flow emails
    housingservicerequests@alphahousecalgary.com plus everyone subscribed to *Service request
    approved* in **Housing Notification Settings**.
-   - The email lists the request details, who approved it, their comments and a link.
+   - The email lists the request details, who approved it, their comments and a link. The
+     participant address comes from the client record, not the address typed on the request.
    - Change individual recipients in Housing Notification Settings in the app. The shared mailbox
      is fixed in the flow (action `Email_housing_team_approved`).
 8. **Housing Notification Settings table** (`cp_housingnotificationsetting`) — who receives which
@@ -82,6 +83,10 @@ from the live Sandbox solution (version 1.0.2.0).
 12. **Removed from the solution** — Partner Organisation, Community Partner Contact, Community
     Partner Interaction, Contact Activity and Incident Report Approver tables, and most Staff forms
     and views. Importing an unmanaged solution does not delete them from the target.
+
+13. **Service request name uses the client's address** — **Community Service Request - Set Name** now
+    builds the address from the client record (unit number, street, street 2, city, province,
+    country, postal code; blanks skipped) instead of the address typed on the request.
 
 ## Before importing
 
@@ -145,9 +150,11 @@ from the live Sandbox solution (version 1.0.2.0).
 - **Email redirect is on in Sandbox** (as of 2026-12-23): the approval flow's approvals and emails
   all go to one test address. It covers only the approval flow. The exported flow file also shows
   that address as the variable's default, so check the value after importing.
-- **Two flows name service requests.** The older **Set Name - Community Service Request** and the
-  newer **Community Service Request - Set Name** are both on in Sandbox and in the solution. Turn off
-  the older one so they don't overwrite each other.
+- **Two flows can name service requests.** Keep **Community Service Request - Set Name** on and the
+  older **Set Name - Community Service Request** off (it is off in Sandbox). Check this after
+  importing; if both are on they overwrite each other.
+- **Service request names use the client's address.** If the client record has no address, that part
+  of the name is blank ("Jane Doe -  - 2026-12-23 4:23 AM").
 - **The flow edits the workbook once.** The Excel connector only reads named tables; on its
   first run the flow adds a table `CommunityHousingClients` over `A1:R1000` of the first
   worksheet. This already happened to the shared file during Sandbox testing, so UAT/Prod will
@@ -212,8 +219,8 @@ D.Se (Data@'s email) as team lead; test requests deleted afterwards:
 | Request with Team Lead or Manager | One approval, assigned only to the team lead; approved → status Approved, Approved By = D.Se, Request Approval reset |
 | Request with no Team Lead or Manager | No approval; Request Approval reset to No, requester emailed, run Cancelled |
 
-The two 2026-12-06 tests above and below cover the earlier version of the flow. The current version
-(Dec 2026 rebuild) has no test results recorded here yet.
+The two 2026-12-06 tests above and below cover the earlier version of the flow. See the 2026-12-23
+results below for the current version.
 
 **Approved notification email (2026-12-06)**, tested in Sandbox as Data@ with the recipient
 temporarily set to Data@ only (real recipients restored afterwards; test request deleted):
@@ -221,6 +228,27 @@ temporarily set to Data@ only (real recipients restored afterwards; test request
 | Test | Result |
 |---|---|
 | Request approved in Power Automate approvals | Status Approved, Approved By set; "Service Request Approved" email received with request details and link |
+
+**Service request name from client address (2026-12-23)**, tested in Sandbox with a temporary client
+and service request (deleted afterwards); all three runs succeeded:
+
+| Test | Result |
+|---|---|
+| Client with an address, Street 2 blank, different address typed on the request | "ZZTest SetNameFlow - 204, 123 Test St SW, Calgary, AB, Canada, T2P 1A1 - 2026-12-23 4:23 AM" |
+| Client with no address | Address part blank |
+| No client on the request | Name and address parts blank |
+
+**Service Request Approval, current version (2026-12-23)**, tested in Sandbox with the email redirect
+on and temporary records (deleted afterwards). Emails were received:
+
+| Test | Result |
+|---|---|
+| Client with an address, different address typed on the request; approved | Status Approved, Approved By and comments set, Request Approval reset; outcome and approved emails sent; approved email shows the client's address |
+| Needs Review, then client address added, requested again and approved | Needs Review email with comments; second approval sent; approved email shows the newly added address |
+| No client on the request; rejected | Status Rejected; outcome email sent; no approved email |
+| No Team Lead or Manager | No approval; Request Approval reset, requester emailed, run Cancelled |
+
+Not tested: the approved email when the client has no address or no client is selected.
 
 ## Rollback
 

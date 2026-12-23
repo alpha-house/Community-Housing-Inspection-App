@@ -145,7 +145,9 @@ the `CommunityHousingInspection` solution.
 - **Outcome email:** sent to the requester and the caseworker for every outcome, with the
   approver's comments and a link.
 - **Approved email:** also sent to `housingservicerequests@alphahousecalgary.com` (fixed in the
-  flow) plus everyone subscribed in Housing Notification Settings (§12).
+  flow) plus everyone subscribed in Housing Notification Settings (§12). **Participant address** is
+  read from the client record when the request is approved, using the same fields as §7; it is
+  blank if the client has no address.
 - **Failure or timeout:** `cp_requestapproval` is reset to No, the requester is emailed, and the
   run ends as Failed (`ApprovalDidNotComplete`).
 - **Email redirect:** when `cp_CHIEmailRedirect` is not `none`, the approval and every email go
@@ -154,18 +156,23 @@ the `CommunityHousingInspection` solution.
 ## 7. Primary name (`Community Service Request - Set Name` flow)
 
 Sets `cp_communityservicerequestname` to
-`<cp_participant.fullname> - <cp_participantaddress> - <createdon>`. Definition exported to
+`<cp_participant.fullname> - <client address> - <createdon>`. Definition exported to
 [`flows/community-service-request-set-name.json`](flows/community-service-request-set-name.json).
 
 - **Trigger:** `cp_communityservicerequest` added, or modified on `cp_participant` /
   `cp_participantaddress`. Writing the name doesn't touch either column, so there is no loop.
 - **Participant:** contact `fullname`; left blank if no participant is set.
-- **Address:** line breaks replaced with `, ` so the name stays on one line.
+- **Address:** read from the participant's client (`contact`) record, using the fields on the
+  *Community Housing Client Address* form in this order: `cp_unitnumber`, `address1_line1`,
+  `address1_line2`, `address1_city`, `address1_stateorprovince`, `address1_country`,
+  `address1_postalcode`. Blank fields are skipped and the rest joined with `, `. The request's own
+  `cp_participantaddress` is not used. Changing a client's address later does not rename existing
+  requests.
 - **createdon:** converted from UTC to Mountain time, formatted `yyyy-MM-dd h:mm tt`.
 - **Length:** truncated to 850 characters (column max).
 - The older `Set Name - Community Service Request` flow also writes this column on modify
-  (without createdon) and should be turned off to avoid the two flows overwriting each other.
-  As of 2026-12-23 both flows are still on in Sandbox.
+  (without createdon) and must stay off so the two flows don't overwrite each other. It is off in
+  Sandbox as of 2026-12-23.
 
 ## 8. `cp_communityhousing` (Community Housing — one row per client tenancy)
 
