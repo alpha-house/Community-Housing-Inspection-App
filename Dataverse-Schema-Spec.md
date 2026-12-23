@@ -377,6 +377,11 @@ The other questions use existing `ahb_` columns. Ongoing supports is multi-selec
   `cp_ethnicityother`, `cp_indigenousidentity`, `ahc_fasd`.
 - **Community Housing Exit Client Income**: the client's `ahb_incomesource` grid.
 
+### `Community Housing Income Source` view (`ahb_incomesource`)
+
+Income sources whose client has at least one active `cp_communityhousing` record with a blank
+`cp_programexitdate`. Each income record is listed once (`distinct`). Ended income is included.
+
 ### Form script
 
 In the shared web resource `cp_community_housing_inspection_javascript_code` (last section):

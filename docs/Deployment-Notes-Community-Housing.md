@@ -124,6 +124,9 @@ from the live Sandbox solution (version 1.0.2.0).
     - All form scripts are now in `cp_community_housing_inspection_javascript_code`. The separate
       `cp_community_housing_exit_assessment_javascript_code` was removed.
 
+18. **Community Housing Income Source view** on Income Source — lists all income, current and ended, for
+    clients shown in the default **Community Housing** view.
+
 ## Before importing
 
 - [ ] Confirm the target environment has the **Staff** table and the contact columns
@@ -252,6 +255,9 @@ from the live Sandbox solution (version 1.0.2.0).
 - **The client fill runs only when the form opens.** Choosing or changing Community Housing afterwards
   doesn't update Client, and Client can still be edited.
 
+- **The income view repeats the Community Housing view's filter** (active, no Program Exit Date). If that
+  view's filter changes, change **Community Housing Income Source** to match.
+
 ## Sandbox test results (2026-11-23)
 
 Runs started from Power Automate via Playwright as Data@alphahousecalgary.com; all succeeded.
@@ -378,6 +384,10 @@ afterwards):
 | Both forms after the old script was deleted | Open with no script errors |
 
 The first openings after publishing used the browser's cached copy of the form; later ones were correct.
+
+**Community Housing Income Source view (2026-12-23)**, tested in Sandbox: matched the income of the clients
+in the Community Housing view. A client with two housing records was listed once per income record, stayed
+while one record was open, and left when both had an exit date.
 
 ## Rollback
 
