@@ -109,36 +109,47 @@ renumbering Additional Common Areas out of the way, specifically to avoid breaki
 `cp_linenumber` matching for line items that already existed in production records before
 this change.
 
-## 6. Service request approval (`cp Service Request Approval` flow)
+## 6. Service request approval (`Service Request Approval` flow)
 
-Approval workflow for `cp_communityservicerequest`, modelled on the `Incident Report Approval
-Request` flow. The flow definition is exported to
-[`flows/cp-service-request-approval.json`](flows/cp-service-request-approval.json); all
-components below live in the `CommunityHousingInspection` solution.
+Approval workflow for `cp_communityservicerequest`. The flow definition is exported to
+[`flows/cp-service-request-approval.json`](flows/cp-service-request-approval.json); it lives in
+the `CommunityHousingInspection` solution.
 
-### Schema additions
+### Schema
 
 | Component | Name | Notes |
 |---|---|---|
-| Choice column on `cp_communityservicerequest` | `cp_srapprovalstatus` (SR Approval Status) | Uses the global `cp_irapprovalstatus` choice: `121570000` Pending Approval, `121570001` Needs Review, `121570002` Approved, `121570003` Rejected |
-| Environment variable (Text) | `cp_CSREnvironmentUrlandAppID` | Record-link prefix for the approval. Default points at the sandbox Community Housing Inspection app — **set the production value on deploy** |
+| Choice column on `cp_communityservicerequest` | `cp_srapprovalstatus` (SR Approval Status) | Uses the global `cp_irapprovalstatus` choice: `121570000` Pending Approval, `121570001` Needs Review, `121570002` Approved, `121570003` Rejected. No default value; the flow sets Pending Approval. Secured column (§13) |
+| Lookup on `cp_communityservicerequest` | `cp_teamleadormanager` → `cp_staff` | The approver. On the main form it offers only the **Service Request Approvers** view of Staff (active staff on an active `cp_servicerequestapprover` row) |
+| Table | `cp_servicerequestapprover` | The list of allowed approvers; `cp_approver` → `cp_staff` |
+| Environment variables | §14 | Record link and email redirect |
 
 ### Flow behaviour
 
-- **Trigger:** `cp_communityservicerequest` modified, filtered on `cp_requestapproval`.
-- **Gate:** continue only if the row is new (`createdon = modifiedon`) or
-  `cp_requestapproval = true` — identical to the incident report flow.
-- **Recipients:** every `cp_servicerequestapprover` row (no service matching — the flow is
-  service independent). Each `cp_approver` (→ `cp_staff`) is resolved to `cp_email` and the
-  emails are joined with `;`.
-- **Approval:** custom responses Needs Review / Approved / Rejected. Details show
-  `cp_submitterscomments`; the item link is `cp_CSREnvironmentUrlandAppID` + record id.
-- **Outcome:** writes `cp_approverscomments`, sets `cp_srapprovalstatus`, resets
-  `cp_requestapproval = false`. Needs Review also emails the comments to the record creator.
-  Unlike the incident report flow, Approved does **not** deactivate the record.
-- **Approved By:** for any outcome, the responder's email is matched to `cp_staff.cp_email`
-  and the matching staff row is written to the `cp_approvedby` lookup. If no staff row
-  matches, `cp_approvedby` is left unchanged.
+- **Trigger:** `cp_communityservicerequest` added or modified on `cp_requestapproval`, only when
+  `cp_requestapproval = true`.
+- **Requester:** the user who last modified the record (`modifiedby`).
+- **Approver:** only the selected `cp_teamleadormanager`. All of these must hold:
+  - the staff record has an email address (`cp_staff.cp_email`);
+  - the staff member is on an active `cp_servicerequestapprover` row;
+  - the email is not the requester's own.
+- **No valid approver:** `cp_requestapproval` is reset to No, the requester is emailed the
+  reason, and the run ends as Cancelled.
+- **Approval:** status is set to Pending Approval, then one approval is sent with the responses
+  Needs Review / Approved / Rejected. Reassignment is off. It times out after 14 days.
+- **Outcome (any response):** writes `cp_approverscomments` and `cp_srapprovalstatus`, and resets
+  `cp_requestapproval` to No.
+- **Approved By:** `cp_approvedby` is set to the selected team lead for any outcome. While the
+  email redirect is on, it is instead the staff record matching the responder's email, or left
+  unchanged if there is no match.
+- **Outcome email:** sent to the requester and the caseworker for every outcome, with the
+  approver's comments and a link.
+- **Approved email:** also sent to `housingservicerequests@alphahousecalgary.com` (fixed in the
+  flow) plus everyone subscribed in Housing Notification Settings (§12).
+- **Failure or timeout:** `cp_requestapproval` is reset to No, the requester is emailed, and the
+  run ends as Failed (`ApprovalDidNotComplete`).
+- **Email redirect:** when `cp_CHIEmailRedirect` is not `none`, the approval and every email go
+  only to that address, marked TEST, naming the intended recipients.
 
 ## 7. Primary name (`Community Service Request - Set Name` flow)
 
@@ -154,6 +165,7 @@ Sets `cp_communityservicerequestname` to
 - **Length:** truncated to 850 characters (column max).
 - The older `Set Name - Community Service Request` flow also writes this column on modify
   (without createdon) and should be turned off to avoid the two flows overwriting each other.
+  As of 2026-12-23 both flows are still on in Sandbox.
 
 ## 8. `cp_communityhousing` (Community Housing — one row per client tenancy)
 
@@ -255,3 +267,51 @@ registered on the `cp_communityhousinginspection` main form as the OnChange hand
 - If the client has no such record, Street Address is left as it is and the form shows an
   information notification.
 - Runs only when the participant changes, not on load, so saved inspections keep their address.
+
+## 12. `cp_housingnotificationsetting` (Housing Notification Settings)
+
+One row per person who should receive housing notifications. User-owned table, managed from the
+Community Housing Inspection app.
+
+| Column | Type | Notes |
+|---|---|---|
+| `cp_name` | Single line of text (primary) | Optional |
+| `cp_user` | Lookup → `systemuser` | Required. The person to notify |
+| `cp_notifications` | Choices (multi-select) | `121570000` Service request approved |
+
+The approval flow emails active rows that include the notification, skipping users who are
+disabled or have no email address.
+
+## 13. Column security
+
+These columns are secured. Access comes from two column security profiles in the solution:
+
+| Column | Housing - Locked Fields (Read) | Housing - Updates and Review (Edit) |
+|---|---|---|
+| `cp_communityservicerequest.cp_srapprovalstatus` | Read | Read |
+| `cp_communityservicerequest.cp_approvedby` | Read | Read |
+| `cp_communityservicerequest.cp_approverscomments` | Read | Read, create, update |
+| `cp_communityservicerequest.cp_serviceupdatestatus` | Read | Read, create, update |
+| `cp_communityservicerequest.cp_updatenotes` | Read | Read, create, update |
+| `cp_communityhousinginspection.cp_reviewstatus` | Read | Read, create, update |
+
+- Profile **members are set in each environment**. A user in neither profile sees no values in
+  these columns, unless they are a System Administrator.
+- Neither profile can update SR Approval Status or Approved By; the approval flow writes them. Its
+  Dataverse connection must therefore use an account that can update secured columns, such as a
+  System Administrator.
+- Service Update Status and Update Notes are on the service request form's **Updates** tab; Review
+  Status is on the inspection form's **Review** tab.
+
+## 14. Environment variables
+
+| Schema name | Purpose | Default |
+|---|---|---|
+| `cp_CSREnvironmentUrlandAppID` | Record-link prefix for approvals and emails (environment URL + app id) | Sandbox app link; override in every other environment |
+| `cp_CHIEmailRedirect` | Sends the approval flow's approvals and emails to one test address | `none` (off); must be `none` in Prod |
+| `cp_CHISharePointSiteUrl` | SharePoint site for the Document Upload flow | None; must be set |
+| `cp_CHIInspectionLibraryId` | Id (GUID) of the inspection document library on that site | None; must be set |
+
+`Community Housing Inspection - Document Upload` reads the two SharePoint variables, so the site
+and library are no longer fixed in the flow. The spreadsheet import flow (§10) still has a fixed
+file location.

@@ -3,7 +3,8 @@
 Solution: **Community Housing Inspection** (`CommunityHousingInspection`), unmanaged export in
 [`solutions/CommunityHousingInspection/`](../solutions/CommunityHousingInspection/). Built and
 tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
-[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §8–§11.
+[Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §6 and §8–§14. Notes updated 2026-12-23
+from the live Sandbox solution (version 1.0.2.0).
 
 ## What's new
 
@@ -50,33 +51,56 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    - Handlers in the same web resource: `registerRepairRequestCheck` (form OnLoad),
      `enforceRepairRequestOnSave` (form OnSave), `onCommunityServiceRequestChange`
      (OnChange of `cp_communityservicerequest`).
-6. **Service Request Approval sends to one approver** — the existing **Service Request Approval**
-   flow now assigns the approval only to the **Team Lead or Manager** (`cp_teamleadormanager`)
-   selected on the Community Service Request, instead of every record in Service Request Approvers.
-   - If no Team Lead or Manager is selected, or that staff member has no email, no approval is
-     sent: Request Approval is set back to No, the requester is emailed to pick a team lead and
-     try again, and the run ends as Cancelled.
-   - Needs Review / Approved / Rejected handling and **Approved By** are unchanged.
-   - The Service Request Approvers table is no longer used by the flow (its data is untouched).
-7. **Approved notification email** — when the Service Request Approval flow sets
-   **SR Approval Status = Approved** (`cp_srapprovalstatus` 121570002), it emails
-   DalalS@, Housinglocator@ and Housingliaison@alphahousecalgary.com.
-   - Subject "Service Request Approved - <request name>"; body lists the request, participant,
-     participant address/phone, caseworker/phone, date submitted, nature of damage, who approved
-     it, approver's comments and a link to the request.
-   - Sent from the flow's Office 365 connection (`ahb_sharedoffice365_75361`), in the Approved
-     branch right after the status update (action `Email_housing_team_approved`).
-   - Recipients are fixed in the flow. To change them, edit that action's **To** field.
+6. **Service Request Approval sends to one approver** — the **Service Request Approval** flow
+   assigns the approval only to the **Team Lead or Manager** (`cp_teamleadormanager`) selected on
+   the Community Service Request.
+   - That person must have an email on their Staff record, be on the **Service Request Approvers**
+     list, and not be the requester. The form only offers staff on the list.
+   - If not, no approval is sent: Request Approval is set back to No, the requester is emailed the
+     reason, and the run ends as Cancelled.
+   - Status is set to Pending Approval when the approval is sent. Approvals time out after 14 days.
+   - The requester and caseworker are emailed every outcome. If the flow fails or times out,
+     Request Approval is reset and the requester is told.
+7. **Approved notification email** — when a request is approved, the flow emails
+   housingservicerequests@alphahousecalgary.com plus everyone subscribed to *Service request
+   approved* in **Housing Notification Settings**.
+   - The email lists the request details, who approved it, their comments and a link.
+   - Change individual recipients in Housing Notification Settings in the app. The shared mailbox
+     is fixed in the flow (action `Email_housing_team_approved`).
+8. **Housing Notification Settings table** (`cp_housingnotificationsetting`) — who receives which
+   housing notification.
+9. **Locked fields** — approval status, approved by, approver's comments, service update status,
+   update notes and review status are secured columns. Two column security profiles control access:
+   - **Housing - Locked Fields (Read)** — read only.
+   - **Housing - Updates and Review (Edit)** — can edit service update status, update notes, review
+     status and approver's comments.
+10. **Environment variables** — SharePoint site and library for the Document Upload flow, and an
+    email redirect for testing. See [Dataverse-Schema-Spec.md](../Dataverse-Schema-Spec.md) §14.
+11. **App changes** — new table icons and navigation; Community Housing Inspection is now labelled
+    **Housing Inspection**; the app is assigned to the **Housing Inspections** and **Housing
+    Inspections - Read** security roles.
+12. **Removed from the solution** — Partner Organisation, Community Partner Contact, Community
+    Partner Interaction, Contact Activity and Incident Report Approver tables, and most Staff forms
+    and views. Importing an unmanaged solution does not delete them from the target.
 
 ## Before importing
 
 - [ ] Confirm the target environment has the **Staff** table and the contact columns
       `cp_hmisfilenumber`, `cp_dateofbirth`, `cp_dateofbirthunknown` (they come from other solutions).
-- [ ] Make sure every Staff record that can be chosen as **Team Lead or Manager** has an email
-      address — that is where the approval is sent.
-- [ ] Confirm the three approval-notification mailboxes (DalalS@, Housinglocator@,
-      Housingliaison@alphahousecalgary.com) exist and should receive Prod notifications. Note that
-      approving a request while testing in UAT also emails them.
+- [ ] Make sure the **Housing Inspections** and **Housing Inspections - Read** security roles exist in
+      the target. The app uses them but they are **not in the solution**, so add them to it or move
+      them separately.
+- [ ] Have the values ready for the environment variables:
+      - `cp_CSREnvironmentUrlandAppID` — the target environment's URL and app id (the default points
+        at Sandbox)
+      - `cp_CHISharePointSiteUrl` and `cp_CHIInspectionLibraryId` — no default, must be set
+      - `cp_CHIEmailRedirect` — a test address for UAT, **`none` for Prod**
+- [ ] Make sure every approver has an email address on their Staff record.
+- [ ] Confirm housingservicerequests@alphahousecalgary.com exists and should receive Prod
+      notifications.
+- [ ] Decide who belongs in each column security profile.
+- [ ] Make sure the approval flow's Dataverse connection uses an account that can update secured
+      columns, such as a System Administrator. Otherwise it can't record the outcome.
 - [ ] Make sure the account that will own the flows has access to the SharePoint site
       **AHCDocuments** → library **Community Housing Inspection** → `community_housing_clients.xlsx`.
 
@@ -86,6 +110,11 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    - **Dataverse** — `ahb_sharedcommondataserviceforapps_c4d89`
    - **Excel Online (Business) Community Housing Inspection** — `cp_sharedexcelonlinebusiness_chi01`.
      Pick a connection for an account that can open the workbook (in Sandbox this was Data@).
+   - **Office 365 Outlook** — `ahb_sharedoffice365_75361` (sends the approval flow's emails)
+   - **Approvals** — `cp_sharedapprovals_32ba0`
+   - **SharePoint** — `cp_sharedsharepointonline_93f19`
+
+   Set the environment variables listed above at the same time.
 2. Publish all customizations.
 3. Turn on **Community Housing - Set Name** and **Update Community Housing and Client Records**.
 4. In the maker portal, open Community Housing → Views → **Quick Find** and add Building Address,
@@ -97,18 +126,33 @@ tested in **Alpha House Sandbox**; target UAT, then Prod. Schema details are in
    item's **Repair Request Submitted?** to Yes, click Save and confirm it is blocked; set it back to
    No and confirm it saves. If nothing happens, the browser is still using the old script — see
    *Things to know*.
-7. Check the approval flow: confirm **Service Request Approval** is on, then submit a test request
-   with a Team Lead or Manager selected and Request Approval = Yes, and confirm only that person
-   receives the approval. Approving it also sends the approved notification to the three
-   housing mailboxes. Warn them first, or test the approval path in Prod only.
+7. Add members to the two column security profiles, and give users the Housing Inspections roles.
+   Someone in neither profile sees no values in the locked fields.
+8. Add approvers to **Service Request Approvers** and notification recipients to **Housing
+   Notification Settings**. Don't bring over the two Sandbox rows named "TEST".
+9. Check `cp_CHIEmailRedirect` before testing. In UAT, set it to a test address so approvals and
+   emails reach only that person. In Prod, confirm it is `none`.
+10. Check the approval flow: confirm **Service Request Approval** is on, then submit a test request
+    with a Team Lead or Manager from the list and Request Approval = Yes. Confirm the approval, the
+    outcome email and the approved email arrive, marked TEST if the redirect is on.
+11. Check the locked fields as a member of each profile: the read profile can't edit the Updates and
+    Review tabs, and the edit profile can.
+12. Check **Community Housing Inspection - Document Upload** creates the folder in the target
+    environment's SharePoint library.
 
 ## Things to know
 
+- **Email redirect is on in Sandbox** (as of 2026-12-23): the approval flow's approvals and emails
+  all go to one test address. It covers only the approval flow. The exported flow file also shows
+  that address as the variable's default, so check the value after importing.
+- **Two flows name service requests.** The older **Set Name - Community Service Request** and the
+  newer **Community Service Request - Set Name** are both on in Sandbox and in the solution. Turn off
+  the older one so they don't overwrite each other.
 - **The flow edits the workbook once.** The Excel connector only reads named tables; on its
   first run the flow adds a table `CommunityHousingClients` over `A1:R1000` of the first
   worksheet. This already happened to the shared file during Sandbox testing, so UAT/Prod will
   find the table and skip this step. Keep new rows inside the table (type directly under it).
-- **The file location is fixed in the flow** (site, library and file ids). If the workbook is
+- **The import file location is fixed in the import flow** (site, library and file ids). If the workbook is
   moved, renamed or replaced, the flow must be updated.
 - **Team Lead** is only set when exactly one active Staff name starts with the sheet value
   ("Roda", "James", "Dalal"). Sandbox staff names are anonymised, so it was blank in testing —
@@ -168,6 +212,9 @@ D.Se (Data@'s email) as team lead; test requests deleted afterwards:
 | Request with Team Lead or Manager | One approval, assigned only to the team lead; approved → status Approved, Approved By = D.Se, Request Approval reset |
 | Request with no Team Lead or Manager | No approval; Request Approval reset to No, requester emailed, run Cancelled |
 
+The two 2026-12-06 tests above and below cover the earlier version of the flow. The current version
+(Dec 2026 rebuild) has no test results recorded here yet.
+
 **Approved notification email (2026-12-06)**, tested in Sandbox as Data@ with the recipient
 temporarily set to Data@ only (real recipients restored afterwards; test request deleted):
 
@@ -186,7 +233,9 @@ records and the contacts created on the import date with an HMIS ID from the she
 `CommunityHousingClients` table in the workbook can be left in place (or converted back to a
 range in Excel).
 
-To go back to sending approvals to every Service Request Approver, import the previous version of
-the Service Request Approval flow (`flows/cp-service-request-approval.json` at commit `fa720c5`).
-To stop only the approved notification, delete the `Email_housing_team_approved` action from the
-flow's Approved branch.
+To go back to the previous Service Request Approval flow, import
+`flows/cp-service-request-approval.json` from commit `5825f9c` (one approver, fixed approved-email
+recipients) or `fa720c5` (every Service Request Approver). To stop only the approved notification,
+delete the `Email_housing_team_approved` action from the flow's `If_approved` condition.
+
+To unlock the secured columns, turn off column security on each one and publish.
